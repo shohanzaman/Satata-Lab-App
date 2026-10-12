@@ -2,6 +2,6 @@
  const A=window.Satata,{ $,esc,state,client,showNotice }=A;
  function render(){const rows=state.doctors;$("#doctors-table").innerHTML=rows.length?'<table class="data-table"><thead><tr><th>Name</th><th>Details</th><th>Phone</th><th>Status</th></tr></thead><tbody>'+rows.map(x=>'<tr><td><b>'+esc(x.name)+'</b></td><td>'+esc(x.degree||x.specialization||"—")+'</td><td>'+esc(x.phone||"—")+'</td><td><span class="pill">Active</span></td></tr>').join("")+'</tbody></table>':'<div class="empty-state">No doctors yet. Add a doctor to get started.</div>'}
  function open(){state.directoryType="doctors";$("#directory-title").textContent="Add Doctor";$("#directory-fields").innerHTML='<label class="full-width">Doctor Name *<input name="name" required maxlength="150"></label><label>Degree<input name="degree" maxlength="100"></label><label>Specialization<input name="specialization" maxlength="100"></label><label>Mobile Number<input name="phone" maxlength="30"></label><label class="full-width">Chamber Address<input name="address" maxlength="300"></label>';$("#directory-dialog").showModal()}
- function init(){$("#add-doctor").addEventListener("click",open);A.register("directorySaveDoctor",{});}
+ function init(){$("#add-doctor").addEventListener("click",open)}
  A.register("doctors",{init,render,open});
 })();
