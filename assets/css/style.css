@@ -14,3 +14,5 @@ body.dark{color-scheme:dark;--bg:#101a25;--surface:#172534;--surface-2:#1c2b3b;-
 .test-picker{position:relative;margin-bottom:14px}.test-picker .test-search-row{margin-bottom:0}.test-picker .test-options{position:absolute;z-index:8;top:calc(100% + 5px);left:0;right:0;display:block;max-height:260px;overflow:auto;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #102b431c}.test-picker .test-options[hidden]{display:none!important}.test-picker .test-options .test-option{width:100%;margin:3px 0}.selected-test-action{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:9px}.selected-test-action span{font-size:12px;color:var(--text);font-weight:650}.selected-test-action [hidden]{display:none!important}.selected-test-action .btn[hidden]{display:none!important}.test-picker .test-search-row{position:relative}
 
 #result-machine-field[hidden]{display:none!important}
+
+.install-app-button{white-space:nowrap;padding:9px 12px}.install-app-button[hidden]{display:none!important}@media(max-width:520px){.install-app-button{padding:8px 9px;font-size:11px}}
