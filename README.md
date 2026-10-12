@@ -57,3 +57,8 @@ Never commit a Supabase `service_role` key. Use only the browser publishable/ano
 The dependency-first design, shared data model, workflow rules, delivery phases, and release gates are documented in [docs/PATHOLOGY_SYSTEM_BLUEPRINT.md](docs/PATHOLOGY_SYSTEM_BLUEPRINT.md). The existing application is still an evolving foundation, not a fully production-validated LIS or accounting system. Reagent deductions, refunds, complete shared-centre staff scoping, signed report release, cashbook, and monthly/yearly analytics must be implemented and tested with their database policies and UI together.
 
 Before adding a migration to the target Supabase project, run the read-only [schema preflight](supabase/diagnostics/schema_preflight.sql). This identifies missing active-feature tables/columns without changing data. Compare the results against the exact migrations already run in that project; do not blindly rerun migrations or drop existing records.
+
+
+## Test groups and subgroups migration
+
+After confirming the target database already has the initial schema, run `supabase/migrations/2026-10-13_test_group_subgroup_catalog.sql`. This is additive: it creates test group/subgroup tables, adds optional taxonomy and workflow flags to the catalog, expands supported diagnostic departments, and links existing tests to groups based on their current category. It does not delete catalog rows or invoice history. Review the migration and take a database backup before running it. Verify the group tables and department/service constraints afterward. This migration does not yet activate group/subgroup editing controls in the frontend, reagent inventory, refunds, or full accounts.
