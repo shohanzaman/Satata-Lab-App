@@ -100,7 +100,28 @@
           </article>
           <article class="card"><div class="card-heading"><div><h3>Recent Results</h3><p>Results saved for your laboratory.</p></div></div><div id="results-table" class="table-wrap"><div class="empty-state">Sign in to load results.</div></div></article>
         </section>
-        <section id="view-reports" class="view" hidden><article class="card planned-panel"><span class="planned-icon">▤</span><h2>Laboratory Reports</h2><p>This module is planned for the next phase, including printable A4 reports and laboratory letterhead.</p></article></section>
+        <section id="view-reports" class="view" hidden>
+          <div class="section-intro"><div><h2>Laboratory Reports</h2><p>Load a saved report template for each billed Blood or Urine test, enter values, then save and print.</p></div><button class="btn btn-secondary" id="refresh-lab-reports">Refresh</button></div>
+          <article class="card"><div class="card-heading"><div><h3>Report Entry</h3><p>A patient may have multiple reports, one per billed test.</p></div></div>
+            <form id="lab-report-form" class="form-grid">
+              <label class="span-3">Patient / Invoice / Test *<select id="report-item-select" required><option value="">Loading billed tests…</option></select></label>
+              <div id="report-template-fields" class="form-grid three-col span-3"><div class="empty-state">Select a billed test to load its report template.</div></div>
+              <label class="span-3">Report Notes<textarea id="report-notes" rows="2" maxlength="1000" placeholder="Optional report notes"></textarea></label>
+              <div class="span-3 form-actions"><button class="btn btn-primary" id="save-print-report" type="submit">Save & Print Preview</button></div>
+            </form>
+          </article>
+          <article class="card"><div class="card-heading"><div><h3>Report Templates</h3><p>Admins can create and maintain test-wise templates. CBC is preloaded by the database migration.</p></div></div>
+            <form id="report-template-form" class="form-grid">
+              <label class="span-3">Test in Catalog *<select id="template-test-select" required><option value="">Select Blood or Urine test…</option></select></label>
+              <label>Template Title *<input id="template-title" required maxlength="150" placeholder="e.g. Complete Blood Count (CBC)"></label>
+              <label>Department *<select id="template-department"><option value="blood">Blood</option><option value="urine">Urine</option></select></label>
+              <label class="span-3">Report Parameters *<textarea id="template-fields-input" rows="8" required placeholder="One parameter per line: Key | Display name | Unit | Reference range&#10;haemoglobin | Haemoglobin (Hb) | g/dL | Lab-approved range&#10;rbc | Red Blood Cell Count (RBC) | 10^12/L | Lab-approved range"></textarea><small class="helper">Format: key | label | unit | reference range. Keep reference ranges aligned with your laboratory's approved ranges.</small></label>
+              <div class="span-3 form-actions"><button class="btn btn-primary" id="save-report-template" type="submit">Save Template</button></div>
+            </form>
+            <div id="report-templates-list" class="table-wrap"><div class="empty-state">Sign in to load templates.</div></div>
+          </article>
+          <dialog id="report-preview-dialog" class="dialog invoice-preview-dialog"><div class="card-heading"><div><h3>Laboratory Report Preview</h3><p>A4 portrait · Review before printing</p></div><button class="icon-button" id="close-report-preview" type="button" aria-label="Close preview">×</button></div><div id="report-preview-content"></div><div class="form-actions preview-actions"><button class="btn btn-secondary" id="close-report-preview-bottom" type="button">Close</button><button class="btn btn-primary" id="print-lab-report" type="button">Print A4 Report</button></div></dialog>
+        </section>
         <section id="view-accounts" class="view" hidden><article class="card planned-panel"><span class="planned-icon">৳</span><h2>Accounts</h2><p>Financial reporting and expense management will be added after invoice workflows are validated.</p></article></section>
         <section id="view-settings" class="view" hidden><article class="card"><div class="card-heading"><div><h3>Application Settings</h3><p>Supabase connection and session status.</p></div></div><div class="settings-row"><span>Backend</span><b>Supabase</b></div><div class="settings-row"><span>Hosting</span><b>Vercel</b></div><div class="settings-row"><span>Application language</span><b>English</b></div><div class="settings-row"><span>Database status</span><b id="settings-db-status">Not connected</b></div><p class="helper">Do not put a Supabase service_role key in frontend code. Use only the publishable/anon key with Row Level Security enabled.</p></article></section>
       </section>
@@ -120,6 +141,7 @@
   <script src="/assets/js/invoice.js"></script>
   <script src="/assets/js/patients.js"></script>
   <script src="/assets/js/results.js"></script>
+  <script src="/assets/js/reports.js"></script>
   <script src="/assets/js/doctors.js"></script>
   <script src="/assets/js/referrers.js"></script>
   <script src="/assets/js/app.js"></script>
