@@ -3,7 +3,7 @@
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const money=n=>new Intl.NumberFormat("en-BD",{style:"currency",currency:"BDT",minimumFractionDigits:2}).format(Number(n)||0);
-  const capitalizeWords=s=>String(s??"").split(/(\\s+)/).map(part=>{if(!part.trim())return part;return part.split(/([-’'])/).map(token=>{if(!token||token==="-"||token==="’"||token==="'")return token;if(/[A-Z]/.test(token)&&token===token.toLocaleUpperCase("en"))return token;return token.toLocaleLowerCase("en").replace(/^([a-z])/,(m)=>m.toLocaleUpperCase("en"));}).join("");}).join("");
+  const capitalizeWords=s=>String(s??"").split(/(\s+)/).map(part=>{if(!part.trim())return part;return part.split(/([-’'])/).map(token=>{if(!token||token==="-"||token==="’"||token==="'")return token;if(/[A-Z]/.test(token)&&token===token.toLocaleUpperCase("en"))return token;return token.toLocaleLowerCase("en").replace(/^([a-z])/,(m)=>m.toLocaleUpperCase("en"));}).join("");}).join("");
   const config=window.SATATA_CONFIG||{};
   const configured=!!(config.supabaseUrl&&config.supabaseAnonKey);
   const client=configured&&window.supabase?window.supabase.createClient(config.supabaseUrl,config.supabaseAnonKey):null;
