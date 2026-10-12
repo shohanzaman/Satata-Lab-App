@@ -40,3 +40,10 @@ An English-only laboratory management PWA for Blood and Urine tests, with X-Ray 
 5. Deploy this repository to Vercel as a static site.
 
 Never commit a Supabase `service_role` key. Use only the browser publishable/anon key with Row Level Security enabled. Test with non-production data before entering real patient information.
+
+
+## Invoice and referrer workflow
+- Patients & Invoices supports patient-name, patient-ID, mobile and invoice-number search, date range filters, invoice reprint, and WhatsApp invoice sharing to the linked local referrer.
+- Patient mobile and local referrer are required for new invoices; referring doctor is optional.
+- Payment responsibility can be assigned to the patient or local referrer. Run `supabase/migrations/2026-10-12_invoice_referrer_workflow.sql` after the initial schema to enable payer responsibility.
+- Local Referrers includes a date-filtered statement and WhatsApp outstanding-balance reminder. WhatsApp opens a prefilled message for the counter to review and send; it does not send silently or require a WhatsApp API integration.
