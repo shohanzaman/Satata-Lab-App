@@ -86,7 +86,20 @@
         <section id="view-test-catalog" class="view" hidden><div class="section-intro"><div><h2>Test Catalog</h2><p>Blood and Urine tests, plus invoice-only X-Ray and ECG services.</p></div><button class="btn btn-primary" id="add-catalog-item">＋ Add Test / Service</button></div><article class="card"><div class="list-toolbar"><input id="catalog-search" type="search" placeholder="Search tests..."><button class="btn btn-secondary" id="refresh-catalog">Refresh</button></div><div id="catalog-table" class="table-wrap"></div></article></section>
         <section id="view-doctors" class="view" hidden><div class="section-intro"><div><h2>Doctors</h2><p>Maintain the referring doctor directory.</p></div><button class="btn btn-primary" id="add-doctor">＋ Add Doctor</button></div><article class="card"><div id="doctors-table" class="table-wrap"></div></article></section>
         <section id="view-referrers" class="view" hidden><div class="section-intro"><div><h2>Local Referrers</h2><p>Maintain local referrers and referral details.</p></div><button class="btn btn-primary" id="add-referrer">＋ Add Referrer</button></div><article class="card"><div id="referrers-table" class="table-wrap"></div></article></section>
-        <section id="view-results" class="view" hidden><article class="card planned-panel"><span class="planned-icon">☷</span><h2>Result Entry</h2><p>This module is planned for the next phase. It will support Blood and Urine results, reference ranges, units, verification and audit history.</p></article></section>
+        <section id="view-results" class="view" hidden>
+          <div class="section-intro"><div><h2>Result Entry</h2><p>Enter and update results for Blood and Urine tests. X-Ray and ECG invoice-only items are excluded.</p></div><button class="btn btn-secondary" id="refresh-results">Refresh</button></div>
+          <article class="card"><div class="card-heading"><div><h3>Enter Test Result</h3><p>Select a billed laboratory test to enter its result.</p></div></div>
+            <form id="result-form" class="form-grid three-col">
+              <label class="span-3">Patient / Invoice / Test *<select id="result-item-select" name="invoice_item_id" required><option value="">Loading billable Blood and Urine tests…</option></select></label>
+              <label>Result Value *<input name="result_value" required maxlength="500" placeholder="Enter result"></label>
+              <label>Unit<input name="unit" maxlength="80" placeholder="e.g. g/dL, mmol/L"></label>
+              <label>Reference Range<input name="reference_range" maxlength="120" placeholder="Lab-approved reference range"></label>
+              <label class="span-3">Notes<textarea name="notes" rows="2" maxlength="1000" placeholder="Optional technical notes"></textarea></label>
+              <div class="span-3 form-actions"><button class="btn btn-primary" id="save-result" type="submit">Save Result</button></div>
+            </form>
+          </article>
+          <article class="card"><div class="card-heading"><div><h3>Recent Results</h3><p>Results saved for your laboratory.</p></div></div><div id="results-table" class="table-wrap"><div class="empty-state">Sign in to load results.</div></div></article>
+        </section>
         <section id="view-reports" class="view" hidden><article class="card planned-panel"><span class="planned-icon">▤</span><h2>Laboratory Reports</h2><p>This module is planned for the next phase, including printable A4 reports and laboratory letterhead.</p></article></section>
         <section id="view-accounts" class="view" hidden><article class="card planned-panel"><span class="planned-icon">৳</span><h2>Accounts</h2><p>Financial reporting and expense management will be added after invoice workflows are validated.</p></article></section>
         <section id="view-settings" class="view" hidden><article class="card"><div class="card-heading"><div><h3>Application Settings</h3><p>Supabase connection and session status.</p></div></div><div class="settings-row"><span>Backend</span><b>Supabase</b></div><div class="settings-row"><span>Hosting</span><b>Vercel</b></div><div class="settings-row"><span>Application language</span><b>English</b></div><div class="settings-row"><span>Database status</span><b id="settings-db-status">Not connected</b></div><p class="helper">Do not put a Supabase service_role key in frontend code. Use only the publishable/anon key with Row Level Security enabled.</p></article></section>
@@ -106,6 +119,7 @@
   <script src="/assets/js/test-catalog.js"></script>
   <script src="/assets/js/invoice.js"></script>
   <script src="/assets/js/patients.js"></script>
+  <script src="/assets/js/results.js"></script>
   <script src="/assets/js/doctors.js"></script>
   <script src="/assets/js/referrers.js"></script>
   <script src="/assets/js/app.js"></script>
