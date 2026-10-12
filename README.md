@@ -18,7 +18,8 @@ An English-only laboratory management PWA for Blood and Urine tests, with X-Ray 
 - `assets/js/test-catalog.js` — catalog loading, searching, filtering, and display
 - `assets/js/invoice.js` — patient/invoice submission, item selection, totals, and payment
 - `assets/js/patients.js` — invoice/patient listing and search
-- `assets/js/results.js` — Blood and Urine result entry and result updates
+- `assets/js/results.js` — basic Blood and Urine result entry
+- `assets/js/reports.js` — test-wise report templates, multiple patient reports, template-driven result entry, and A4 print preview
 - `assets/js/doctors.js` — doctor directory display and form
 - `assets/js/referrers.js` — local-referrer directory display and form
 - `assets/js/app.js` — application startup and shared module wiring
