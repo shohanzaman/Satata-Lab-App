@@ -62,3 +62,10 @@ Before adding a migration to the target Supabase project, run the read-only [sch
 ## Test groups and subgroups migration
 
 After confirming the target database already has the initial schema, run `supabase/migrations/2026-10-13_test_group_subgroup_catalog.sql`. This is additive: it creates test group/subgroup tables, adds optional taxonomy and workflow flags to the catalog, expands supported diagnostic departments, and links existing tests to groups based on their current category. It does not delete catalog rows or invoice history. Review the migration and take a database backup before running it. Verify the group tables and department/service constraints afterward. The Test Catalog now includes group/subgroup creation and optional group/subgroup assignment when the migration is installed. The UI detects a missing migration and keeps the existing catalog available. This phase does not implement reagent inventory, refunds, or full accounts.
+
+
+## Reagent inventory and biochemical analyzer field
+
+After reviewing and backing up the target database, run `supabase/migrations/2026-10-13_reagent_inventory_machine_name.sql` once. It adds reagent master data, batches/expiry, test-wise recipes, a stock movement ledger, `lab_results.machine_name`, expanded billable diagnostic departments, and automatic FEFO reagent consumption when a new lab result is first saved. Reagent units are explicit: Hormone kits and Haematology use pieces; Biochemistry uses microliters; Serology supports drops or pieces. A recipe must use a reagent from the matching department (or the general-purpose Other department). Insufficient non-expired stock prevents the new result and stock deduction from committing.
+
+The Reagent Inventory screen lets an Admin add reagents, receive batches, set test-wise usage quantities, review current stock and movement history. The Result Entry form requires an analyzer/machine name for Biochemistry results. This is an additive migration; do not rerun it after a successful application. Test the workflow with non-production data first.
