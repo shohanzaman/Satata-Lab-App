@@ -142,15 +142,18 @@ for each row execute function public.validate_reagent_unit();
 create or replace function public.validate_reagent_recipe()
 returns trigger language plpgsql security definer set search_path = public
 as $$
-declare v_dept text; v_unit text; v_test_user uuid; v_reagent_user uuid;
+declare v_test_dept text; v_reagent_dept text; v_unit text; v_test_user uuid; v_reagent_user uuid;
 begin
-  select department, user_id into v_dept, v_test_user from public.test_catalog where id = new.test_id;
-  select department, unit, user_id into v_dept, v_unit, v_reagent_user from public.reagents where id = new.reagent_id;
+  select department, user_id into v_test_dept, v_test_user from public.test_catalog where id = new.test_id;
+  select department, unit, user_id into v_reagent_dept, v_unit, v_reagent_user from public.reagents where id = new.reagent_id;
   if v_unit is null then raise exception 'Selected reagent does not exist.'; end if;
-  if v_test_user <> new.user_id or v_reagent_user <> new.user_id then
+  if v_test_dept is null or v_test_user <> new.user_id or v_reagent_user <> new.user_id then
     raise exception 'Test and reagent must belong to the same account.';
   end if;
-  if not public.reagent_unit_matches_department(v_dept, v_unit) then
+  if v_reagent_dept <> 'other' and v_test_dept <> v_reagent_dept then
+    raise exception 'Test department (%) must match reagent department (%).', v_test_dept, v_reagent_dept;
+  end if;
+  if not public.reagent_unit_matches_department(v_reagent_dept, v_unit) then
     raise exception 'Reagent unit is not valid for its department.';
   end if;
   return new;
@@ -219,6 +222,37 @@ $$;
 drop trigger if exists trg_consume_reagents_on_result_insert on public.lab_results;
 create trigger trg_consume_reagents_on_result_insert after insert on public.lab_results
 for each row execute function public.consume_reagents_for_lab_result();
+
+-- Atomic stock receipt: the batch and its audit-ledger movement commit together.
+create or replace function public.receive_reagent_batch(
+  p_reagent_id uuid,
+  p_batch_no text,
+  p_received_date date,
+  p_expiry_date date,
+  p_quantity numeric,
+  p_purchase_cost numeric default 0,
+  p_supplier text default null,
+  p_notes text default null
+)
+returns uuid language plpgsql security definer set search_path = public
+as $
+declare v_uid uuid := auth.uid(); v_unit text; v_batch_id uuid;
+begin
+  if v_uid is null or not public.lab_is_admin() then raise exception 'Admin permission required.'; end if;
+  select unit into v_unit from public.reagents where id = p_reagent_id and user_id = v_uid and active = true;
+  if v_unit is null then raise exception 'Select an active reagent owned by this account.'; end if;
+  if nullif(trim(p_batch_no), '') is null or p_quantity is null or p_quantity <= 0 then
+    raise exception 'Batch number and a positive quantity are required.';
+  end if;
+  insert into public.reagent_batches(user_id,reagent_id,batch_no,received_date,expiry_date,quantity_received,quantity_remaining,purchase_cost,supplier,notes)
+  values(v_uid,p_reagent_id,trim(p_batch_no),coalesce(p_received_date,current_date),p_expiry_date,p_quantity,p_quantity,coalesce(p_purchase_cost,0),nullif(trim(p_supplier),''),nullif(trim(p_notes),''))
+  returning id into v_batch_id;
+  insert into public.reagent_stock_movements(user_id,reagent_id,batch_id,movement_type,quantity_delta,unit,reference_table,reference_id,note,created_by)
+  values(v_uid,p_reagent_id,v_batch_id,'purchase',p_quantity,v_unit,'reagent_batches',v_batch_id::text,'Stock receipt',v_uid);
+  return v_batch_id;
+end;
+$;
+grant execute on function public.receive_reagent_batch(uuid,text,date,date,numeric,numeric,text,text) to authenticated;
 
 comment on column public.lab_results.machine_name is 'Analyzer/instrument name recorded with the biochemical result.';
 comment on table public.reagents is 'Reagent master; supported units are piece, microliter, and drop.';
