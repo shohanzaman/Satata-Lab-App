@@ -1,22 +1,39 @@
 # Satata Lab App
 
-A new English-only laboratory management PWA for Blood and Urine testing, with X-Ray and ECG available as invoice-only services.
+An English-only laboratory management PWA for Blood and Urine tests, with X-Ray and ECG available as invoice-only services.
 
 ## Stack
 - Static PWA frontend (HTML, CSS, JavaScript)
 - Supabase Auth and PostgreSQL with Row Level Security
 - Vercel deployment from the `main` branch
 
+## Frontend structure
+- `index.html` — semantic page shell and script/style links only
+- `assets/css/style.css` — responsive layout, components, and light/dark themes
+- `assets/js/config.js` — Supabase URL and browser publishable key
+- `assets/js/core.js` — shared state, utilities, Supabase client, and common guards
+- `assets/js/auth.js` — sign-in, staff account creation, and sign-out
+- `assets/js/navigation.js` — sidebar navigation and theme switching
+- `assets/js/dashboard.js` — dashboard statistics
+- `assets/js/test-catalog.js` — catalog loading, searching, filtering, and display
+- `assets/js/invoice.js` — patient/invoice submission, item selection, totals, and payment
+- `assets/js/patients.js` — invoice/patient listing and search
+- `assets/js/doctors.js` — doctor directory display and form
+- `assets/js/referrers.js` — local-referrer directory display and form
+- `assets/js/app.js` — application startup and shared module wiring
+- `manifest.json` and `sw.js` — installable PWA metadata and shell caching
+
 ## Current scope
-- One-screen patient registration + searchable test/service selection + invoice
-- Blood and Urine test catalog and future result/report workflow
-- Doctors and Local Referrers
-- X-Ray and ECG invoice-only services (no report or stock workflow)
+- Single form for patient registration, multiple tests/services, invoice totals, and payment
+- Blood and Urine test catalog
+- X-Ray and ECG invoice-only services; no imaging reports or imaging stock module
+- Separate Doctors and Local Referrers directories
+- Result entry, printable lab reports, catalog editing, and accounts remain future work
 
 ## Setup
-1. Create/configure a Supabase project.
-2. Run the SQL migration in `supabase/migrations/` in the Supabase SQL Editor.
-3. Configure the Supabase URL and publishable/anon key in `assets/js/config.js`.
+1. Run `supabase/migrations/2026-10-12_initial_lab_schema.sql` in the Supabase SQL Editor for the new project.
+2. Create the owner account, then promote it to `admin` as described in `supabase/SETUP.md`.
+3. Add the initial test catalog with actual rates.
 4. Deploy this repository to Vercel as a static site.
 
-Never commit a Supabase `service_role` key. This project is a foundation and should be tested with a non-production Supabase project before real patient data is entered.
+Never commit a Supabase `service_role` key. Use only the browser publishable/anon key with Row Level Security enabled. Test with non-production data before entering real patient information.
