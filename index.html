@@ -21,6 +21,7 @@
       <div class="nav-label">LABORATORY</div>
       <button class="nav-item" data-view="test-catalog"><span>⌕</span> Test Catalog</button>
       <button class="nav-item" data-view="results"><span>☷</span> Result Entry</button>
+      <button class="nav-item" data-view="reagents"><span>⚗</span> Reagent Inventory</button>
       <button class="nav-item" data-view="reports"><span>▤</span> Lab Reports</button>
       <div class="nav-label">DIRECTORY & FINANCE</div>
       <button class="nav-item" data-view="doctors"><span>✚</span> Doctors</button>
@@ -95,11 +96,50 @@
               <label>Result Value *<input name="result_value" required maxlength="500" placeholder="Enter result"></label>
               <label>Unit<input name="unit" maxlength="80" placeholder="e.g. g/dL, mmol/L"></label>
               <label>Reference Range<input name="reference_range" maxlength="120" placeholder="Lab-approved reference range"></label>
+              <label id="result-machine-field" hidden>Analyzer / Machine Name<input name="machine_name" maxlength="150" placeholder="e.g. Mindray BS-200"></label>
               <label class="span-3">Notes<textarea name="notes" rows="2" maxlength="1000" placeholder="Optional technical notes"></textarea></label>
               <div class="span-3 form-actions"><button class="btn btn-primary" id="save-result" type="submit">Save Result</button></div>
             </form>
           </article>
           <article class="card"><div class="card-heading"><div><h3>Recent Results</h3><p>Results saved for your laboratory.</p></div></div><div id="results-table" class="table-wrap"><div class="empty-state">Sign in to load results.</div></div></article>
+        </section>
+        <section id="view-reagents" class="view" hidden>
+          <div class="section-intro"><div><h2>Reagent Inventory</h2><p>Track reagent stock by unit, batch and expiry; define per-test consumption for automatic deduction when results are first saved.</p></div><button class="btn btn-secondary" id="refresh-reagents">Refresh</button></div>
+          <article class="card"><div class="card-heading"><div><h3>Add Reagent</h3><p>Choose units according to the department: Hormone/Hematology = piece, Biochemistry = microliter, Serology = drop or piece.</p></div></div>
+            <form id="reagent-form" class="form-grid three-col">
+              <label>Reagent / Kit Name *<input name="name" maxlength="150" required placeholder="e.g. TSH reagent kit"></label>
+              <label>Department *<select name="department" required><option value="hormone">Hormone</option><option value="biochemistry">Biochemistry</option><option value="serology">Serology</option><option value="blood">Haematology</option><option value="other">Other</option></select></label>
+              <label>Stock Unit *<select name="unit" required><option value="piece">Piece / Kit</option><option value="microliter">Microliter (µL)</option><option value="drop">Drop</option></select></label>
+              <label>Low Stock Alert Threshold<input name="low_stock_threshold" type="number" min="0" step="0.001" value="0" required></label>
+              <label class="span-3">Notes<input name="notes" maxlength="500" placeholder="Optional reagent notes"></label>
+              <div class="span-3 form-actions"><button type="submit" class="btn btn-primary" id="save-reagent">Save Reagent</button></div>
+            </form>
+          </article>
+          <article class="card"><div class="card-heading"><div><h3>Receive Stock / Add Batch</h3><p>Every delivery gets its own batch number and expiry date. Expired stock is excluded from automatic deduction.</p></div></div>
+            <form id="reagent-batch-form" class="form-grid three-col">
+              <label>Reagent *<select name="reagent_id" id="batch-reagent" required><option value="">Add a reagent first</option></select></label>
+              <label>Batch / Lot Number *<input name="batch_no" maxlength="100" required placeholder="Supplier batch number"></label>
+              <label>Received Date *<input name="received_date" type="date" required></label>
+              <label>Expiry Date<input name="expiry_date" type="date"></label>
+              <label>Quantity Received *<input name="quantity_received" type="number" min="0.001" step="0.001" required placeholder="e.g. 1000"></label>
+              <label>Purchase Cost (৳)<input name="purchase_cost" type="number" min="0" step="0.01" value="0"></label>
+              <label>Supplier<input name="supplier" maxlength="150" placeholder="Optional supplier"></label>
+              <label class="span-3">Notes<input name="notes" maxlength="500" placeholder="Optional batch notes"></label>
+              <div class="span-3 form-actions"><button type="submit" class="btn btn-primary" id="save-reagent-batch">Receive Stock</button></div>
+            </form>
+          </article>
+          <article class="card"><div class="card-heading"><div><h3>Test-wise Consumption Recipe</h3><p>Set the amount used for one test. A saved new result deducts quantity × invoice quantity from non-expired batches (earliest expiry first).</p></div></div>
+            <form id="reagent-recipe-form" class="form-grid three-col">
+              <label>Diagnostic Test *<select name="test_id" id="recipe-test" required><option value="">Loading tests…</option></select></label>
+              <label>Reagent *<select name="reagent_id" id="recipe-reagent" required><option value="">Select reagent</option></select></label>
+              <label>Quantity per Test *<input name="quantity_per_test" type="number" min="0.001" step="0.001" required placeholder="e.g. 5"></label>
+              <label class="span-3">Notes<input name="notes" maxlength="500" placeholder="Optional usage notes"></label>
+              <div class="span-3 form-actions"><button type="submit" class="btn btn-primary" id="save-reagent-recipe">Save Consumption Recipe</button></div>
+            </form>
+            <div id="reagent-recipes-table" class="table-wrap"><div class="empty-state">Sign in to load recipes.</div></div>
+          </article>
+          <article class="card"><div class="card-heading"><div><h3>Current Stock</h3><p>On-hand quantity is calculated from all reagent batches.</p></div></div><div id="reagent-stock-table" class="table-wrap"><div class="empty-state">Sign in to load reagent stock.</div></div></article>
+          <article class="card"><div class="card-heading"><div><h3>Stock Movement Ledger</h3><p>Receipts and automatic test consumption are recorded for traceability.</p></div></div><div id="reagent-movements-table" class="table-wrap"><div class="empty-state">Sign in to load stock movements.</div></div></article>
         </section>
         <section id="view-reports" class="view" hidden>
           <div class="section-intro"><div><h2>Laboratory Reports</h2><p>Load a saved report template for each billed Blood or Urine test, enter values, then save and print.</p></div><button class="btn btn-secondary" id="refresh-lab-reports">Refresh</button></div>
