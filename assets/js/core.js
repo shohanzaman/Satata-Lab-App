@@ -2,7 +2,7 @@
   "use strict";
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const money=n=>new Intl.NumberFormat("en-BD",{style:"currency",currency:"BDT",minimumFractionDigits:2}).format(Number(n)||0);
+  const money=n=>new Intl.NumberFormat("en-BD",{style:"currency",currency:"BDT",minimumFractionDigits:2}).format(Number(n)||0);\n  const capitalizeWords=s=>String(s??"").toLocaleLowerCase("en").replace(/\\b([a-z])/g,m=>m.toLocaleUpperCase("en"));
   const config=window.SATATA_CONFIG||{};
   const configured=!!(config.supabaseUrl&&config.supabaseAnonKey);
   const client=configured&&window.supabase?window.supabase.createClient(config.supabaseUrl,config.supabaseAnonKey):null;
@@ -11,7 +11,7 @@
   const setBusy=(button,busy,label)=>{if(!button)return;button.disabled=busy;if(busy){button.dataset.label=button.textContent;button.textContent=label||"Please wait..."}else if(button.dataset.label){button.textContent=button.dataset.label;delete button.dataset.label}};
   const requireClient=()=>{if(!client)throw new Error("Supabase is not configured. Check assets/js/config.js.");if(!state.session)throw new Error("Please sign in first.");if(!navigator.onLine)throw new Error("Internet connection required. Nothing was saved.");};
   async function query(table,columns="*"){requireClient();const {data,error}=await client.from(table).select(columns);if(error)throw error;return data||[]}
-  const A={$, $$, esc, money, client, configured, state, showNotice, setBusy, requireClient, query, modules:{}, register(name,mod){this.modules[name]=mod;}};
+  const A={$, $, esc, money, capitalizeWords, client, configured, state, showNotice, setBusy, requireClient, query, modules:{}, register(name,mod){this.modules[name]=mod;}};
   window.Satata=A;
   window.addEventListener("online",()=>showNotice("Internet connection restored. You can retry cloud actions."));
   window.addEventListener("offline",()=>{const b=$("#connection-banner");if(b)b.hidden=false;showNotice("You're offline. Cloud actions are disabled until the connection returns.","info");});
