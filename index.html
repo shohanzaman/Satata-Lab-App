@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1677b8">
+  <meta name="description" content="Satata Lab — Blood and Urine Laboratory Management">
+  <title>Satata Lab | Laboratory Management</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div id="connection-banner" class="connection-banner" hidden>You're offline. Changes cannot be saved to the cloud until the internet connection returns.</div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Satata Lab home"><span class="brand-mark">SL</span><span><b>Satata Lab</b><small>Laboratory Management</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-item" data-view="new-invoice"><span>＋</span> New Patient & Invoice</button>
+      <button class="nav-item" data-view="patients"><span>♙</span> Patients & Invoices</button>
+      <div class="nav-label">LABORATORY</div>
+      <button class="nav-item" data-view="test-catalog"><span>⌕</span> Test Catalog</button>
+      <button class="nav-item" data-view="results"><span>☷</span> Result Entry <em>Planned</em></button>
+      <button class="nav-item" data-view="reports"><span>▤</span> Lab Reports <em>Planned</em></button>
+      <div class="nav-label">DIRECTORY & FINANCE</div>
+      <button class="nav-item" data-view="doctors"><span>✚</span> Doctors</button>
+      <button class="nav-item" data-view="referrers"><span>♧</span> Local Referrers</button>
+      <button class="nav-item" data-view="accounts"><span>৳</span> Accounts <em>Planned</em></button>
+      <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      <div class="sidebar-footer"><span class="status-dot"></span><span id="auth-status">Not connected</span><button id="sign-out" class="text-button" hidden>Sign out</button></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button><div><div class="eyebrow">SATATA DIAGNOSTICS</div><h1 id="page-title">Dashboard</h1></div><div class="top-actions"><span id="today-label"></span><button id="theme-toggle" class="icon-button" aria-label="Toggle theme">◐</button></div></header>
+      <section id="auth-panel" class="auth-panel card">
+        <div class="auth-copy"><span class="brand-mark">SL</span><h2>Welcome to Satata Lab</h2><p>Sign in to manage patients, tests and invoices securely.</p></div>
+        <form id="auth-form" class="form-grid">
+          <label>Email address<input id="auth-email" type="email" autocomplete="username" placeholder="you@clinic.com" required></label>
+          <label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="Enter password" required></label>
+          <button class="btn btn-primary full-width" type="submit">Sign in</button>
+          <button class="btn btn-secondary full-width" id="create-account" type="button">Create staff account</button>
+          <p class="helper full-width">Configure Supabase in <code>assets/js/config.js</code> before signing in.</p>
+        </form>
+      </section>
+      <section id="app-content" hidden>
+        <div id="notice" class="notice" role="status" hidden></div>
+        <section id="view-dashboard" class="view">
+          <div class="welcome-row"><div><h2>Good day 👋</h2><p class="muted">Here is your laboratory overview.</p></div><button class="btn btn-primary" data-go="new-invoice">＋ New Patient & Invoice</button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon blue">♙</span><span class="stat-label">Today's Patients</span><strong id="stat-patients">—</strong><small>Registered today</small></article>
+            <article class="stat-card"><span class="stat-icon teal">▤</span><span class="stat-label">Invoices Today</span><strong id="stat-invoices">—</strong><small>Created today</small></article>
+            <article class="stat-card"><span class="stat-icon violet">৳</span><span class="stat-label">Collected Today</span><strong id="stat-collected">৳ —</strong><small>Recorded payments</small></article>
+            <article class="stat-card"><span class="stat-icon amber">◷</span><span class="stat-label">Outstanding Due</span><strong id="stat-due">৳ —</strong><small>Unpaid balances</small></article>
+          </div>
+          <article class="card"><div class="card-heading"><div><h3>Quick Actions</h3><p>Start a common task.</p></div></div><div class="quick-actions"><button class="quick-action" data-go="new-invoice"><span>＋</span><b>Register Patient</b><small>Create an invoice</small></button><button class="quick-action" data-go="test-catalog"><span>⌕</span><b>Browse Test Catalog</b><small>Find tests and rates</small></button><button class="quick-action" data-go="doctors"><span>✚</span><b>Manage Doctors</b><small>Update doctor directory</small></button><button class="quick-action" data-go="referrers"><span>♧</span><b>Manage Referrers</b><small>Update local referrers</small></button></div></article>
+          <article class="card"><div class="card-heading"><div><h3>Recent Invoices</h3><p>Latest invoices saved to the cloud.</p></div><button class="btn btn-secondary btn-small" data-go="patients">View all</button></div><div id="recent-invoices" class="table-wrap"><div class="empty-state">Sign in and configure Supabase to load invoices.</div></div></article>
+        </section>
+        <section id="view-new-invoice" class="view" hidden>
+          <div class="section-intro"><div><h2>Patient Registration & Invoice</h2><p>Register the patient, add tests and services, and record payment in one form.</p></div><span class="pill">Single-step workflow</span></div>
+          <form id="invoice-form">
+            <article class="card form-card"><div class="card-heading"><div><h3>Patient Information</h3><p>Fields marked * are required.</p></div><span class="step-badge">01</span></div>
+              <div class="form-grid three-col">
+                <label>Patient Name *<input name="patient_name" required maxlength="150" placeholder="Enter full name"></label>
+                <label>Age<input name="age" maxlength="30" placeholder="e.g. 34 years"></label>
+                <label>Gender<select name="gender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+                <label>Mobile Number<input name="phone" type="tel" maxlength="30" placeholder="01XXXXXXXXX"></label>
+                <label>Referring Doctor<select name="doctor_id" id="doctor-select"><option value="">Select doctor (optional)</option></select></label>
+                <label>Local Referrer<select name="referrer_id" id="referrer-select"><option value="">Select local referrer (optional)</option></select></label>
+                <label class="span-3">Address<input name="address" maxlength="300" placeholder="Patient address (optional)"></label>
+                <label class="span-3">Clinical Notes<textarea name="notes" rows="2" maxlength="1000" placeholder="Optional notes"></textarea></label>
+              </div>
+            </article>
+            <article class="card form-card"><div class="card-heading"><div><h3>Tests & Services</h3><p>Search by test name, code or category. Select multiple items.</p></div><span class="step-badge">02</span></div>
+              <div class="test-search-row"><div class="search-box"><span>⌕</span><input id="test-search" type="search" placeholder="Search test name or code..." autocomplete="off"><button type="button" id="clear-search" aria-label="Clear search">×</button></div><select id="test-category" aria-label="Filter by category"><option value="">All categories</option><option>Haematology</option><option>Biochemistry</option><option>Serology</option><option>Immunology</option><option>Urine</option><option>Other Blood Tests</option><option>Invoice-only</option></select></div>
+              <div id="test-options" class="test-options"><div class="empty-state">Sign in to load the test catalog.</div></div>
+              <div class="selected-heading"><h4>Selected Items</h4><span id="selected-count" class="pill">0 items</span></div>
+              <div id="selected-tests" class="selected-tests"><div class="empty-state compact">No tests or services selected yet.</div></div>
+            </article>
+            <article class="card form-card"><div class="card-heading"><div><h3>Invoice & Payment</h3><p>Amounts are calculated automatically.</p></div><span class="step-badge">03</span></div>
+              <div class="invoice-bottom"><div class="form-grid two-col"><label>Discount (৳)<input id="discount-input" type="number" min="0" step="0.01" value="0"></label><label>Payment Method<select id="payment-method"><option value="cash">Cash</option><option value="mobile_banking">Mobile Banking</option><option value="card">Card</option><option value="bank_transfer">Bank Transfer</option><option value="other">Other</option></select></label><label>Paid Amount (৳)<input id="paid-input" type="number" min="0" step="0.01" value="0"></label></div>
+                <div class="totals-panel"><div><span>Subtotal</span><b id="subtotal">৳ 0.00</b></div><div><span>Discount</span><b id="discount-total">− ৳ 0.00</b></div><div class="grand-total"><span>Total Amount</span><strong id="grand-total">৳ 0.00</strong></div><div><span>Paid Amount</span><b id="paid-total">৳ 0.00</b></div><div class="due-row"><span>Due Amount</span><strong id="due-total">৳ 0.00</strong></div></div></div>
+              <div class="form-actions"><button type="button" class="btn btn-secondary" id="reset-invoice">Clear Form</button><button type="submit" class="btn btn-primary" id="save-invoice">Save Patient & Invoice</button></div>
+            </article>
+          </form>
+        </section>
+        <section id="view-patients" class="view" hidden><div class="section-intro"><div><h2>Patients & Invoices</h2><p>Search patient records and review invoice totals.</p></div><button class="btn btn-primary" data-go="new-invoice">＋ New Invoice</button></div><article class="card"><div class="list-toolbar"><input id="patient-search" type="search" placeholder="Search patient, phone or invoice number..."><button class="btn btn-secondary" id="refresh-patients">Refresh</button></div><div id="patients-table" class="table-wrap"><div class="empty-state">Sign in to load patients.</div></div></article></section>
+        <section id="view-test-catalog" class="view" hidden><div class="section-intro"><div><h2>Test Catalog</h2><p>Blood and Urine tests, plus invoice-only X-Ray and ECG services.</p></div></div><article class="card"><div class="list-toolbar"><input id="catalog-search" type="search" placeholder="Search tests..."><button class="btn btn-secondary" id="refresh-catalog">Refresh</button></div><div id="catalog-table" class="table-wrap"></div></article></section>
+        <section id="view-doctors" class="view" hidden><div class="section-intro"><div><h2>Doctors</h2><p>Maintain the referring doctor directory.</p></div><button class="btn btn-primary" id="add-doctor">＋ Add Doctor</button></div><article class="card"><div id="doctors-table" class="table-wrap"></div></article></section>
+        <section id="view-referrers" class="view" hidden><div class="section-intro"><div><h2>Local Referrers</h2><p>Maintain local referrers and referral details.</p></div><button class="btn btn-primary" id="add-referrer">＋ Add Referrer</button></div><article class="card"><div id="referrers-table" class="table-wrap"></div></article></section>
+        <section id="view-results" class="view" hidden><article class="card planned-panel"><span class="planned-icon">☷</span><h2>Result Entry</h2><p>This module is planned for the next phase. It will support Blood and Urine results, reference ranges, units, verification and audit history.</p></article></section>
+        <section id="view-reports" class="view" hidden><article class="card planned-panel"><span class="planned-icon">▤</span><h2>Laboratory Reports</h2><p>This module is planned for the next phase, including printable A4 reports and laboratory letterhead.</p></article></section>
+        <section id="view-accounts" class="view" hidden><article class="card planned-panel"><span class="planned-icon">৳</span><h2>Accounts</h2><p>Financial reporting and expense management will be added after invoice workflows are validated.</p></article></section>
+        <section id="view-settings" class="view" hidden><article class="card"><div class="card-heading"><div><h3>Application Settings</h3><p>Supabase connection and session status.</p></div></div><div class="settings-row"><span>Backend</span><b>Supabase</b></div><div class="settings-row"><span>Hosting</span><b>Vercel</b></div><div class="settings-row"><span>Application language</span><b>English</b></div><div class="settings-row"><span>Database status</span><b id="settings-db-status">Not connected</b></div><p class="helper">Do not put a Supabase service_role key in frontend code. Use only the publishable/anon key with Row Level Security enabled.</p></article></section>
+      </section>
+      <footer class="app-footer">Satata Lab · Laboratory Management <span>Secure cloud workspace</span></footer>
+    </main>
+  </div>
+  <dialog id="directory-dialog" class="dialog"><form id="directory-form" method="dialog"><div class="card-heading"><h3 id="directory-title">Add record</h3><button type="button" id="close-dialog" class="icon-button">×</button></div><div id="directory-fields" class="form-grid"></div><div class="form-actions"><button type="button" class="btn btn-secondary" id="cancel-dialog">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div></form></dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>
