@@ -47,3 +47,6 @@ Never commit a Supabase `service_role` key. Use only the browser publishable/ano
 - Patient mobile and local referrer are required for new invoices; referring doctor is optional.
 - Payment responsibility can be assigned to the patient or local referrer. Run `supabase/migrations/2026-10-12_invoice_referrer_workflow.sql` after the initial schema to enable payer responsibility.
 - Local Referrers includes a date-filtered statement and WhatsApp outstanding-balance reminder. WhatsApp opens a prefilled message for the counter to review and send; it does not send silently or require a WhatsApp API integration.
+
+
+- To persist an optional selected doctor's name as a snapshot on the patient record, run `supabase/migrations/2026-10-12_doctor_name_snapshot.sql`. It adds `patients.doctor_name`, backfills existing records where possible, and updates the invoice RPC to validate and save the selected doctor name.
