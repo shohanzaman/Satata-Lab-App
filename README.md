@@ -50,3 +50,10 @@ Never commit a Supabase `service_role` key. Use only the browser publishable/ano
 
 
 - To persist an optional selected doctor's name as a snapshot on the patient record, run `supabase/migrations/2026-10-12_doctor_name_snapshot.sql`. It adds `patients.doctor_name`, backfills existing records where possible, and updates the invoice RPC to validate and save the selected doctor name.
+
+
+## Integrated Pathology System Roadmap
+
+The dependency-first design, shared data model, workflow rules, delivery phases, and release gates are documented in [docs/PATHOLOGY_SYSTEM_BLUEPRINT.md](docs/PATHOLOGY_SYSTEM_BLUEPRINT.md). The existing application is still an evolving foundation, not a fully production-validated LIS or accounting system. Reagent deductions, refunds, complete shared-centre staff scoping, signed report release, cashbook, and monthly/yearly analytics must be implemented and tested with their database policies and UI together.
+
+Before adding a migration to the target Supabase project, run the read-only [schema preflight](supabase/diagnostics/schema_preflight.sql). This identifies missing active-feature tables/columns without changing data. Compare the results against the exact migrations already run in that project; do not blindly rerun migrations or drop existing records.
