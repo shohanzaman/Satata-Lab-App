@@ -34,8 +34,9 @@ An English-only laboratory management PWA for Blood and Urine tests, with X-Ray 
 
 ## Setup
 1. Run `supabase/migrations/2026-10-12_initial_lab_schema.sql` in the Supabase SQL Editor for the new project.
-2. Create the owner account, then promote it to `admin` as described in `supabase/SETUP.md`.
-3. Add the initial test catalog with actual rates.
-4. Deploy this repository to Vercel as a static site.
+2. After the initial schema exists, run `supabase/migrations/2026-10-12_report_templates.sql` to add report templates and preload CBC parameters.
+3. Create the owner account, then promote it to `admin` as described in `supabase/SETUP.md`.
+4. Add the initial test catalog with actual rates.
+5. Deploy this repository to Vercel as a static site.
 
 Never commit a Supabase `service_role` key. Use only the browser publishable/anon key with Row Level Security enabled. Test with non-production data before entering real patient information.
