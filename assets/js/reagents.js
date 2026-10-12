@@ -89,7 +89,7 @@
     $("#reagent-form").elements.department.addEventListener("change",e=>{const d=e.target.value,u=$("#reagent-form").elements.unit;u.innerHTML=d==="serology"?'<option value="drop">Drop</option><option value="piece">Piece</option>':d==="biochemistry"?'<option value="microliter">Microliter (µL)</option>':d==="other"?'<option value="piece">Piece</option><option value="microliter">Microliter (µL)</option><option value="drop">Drop</option>':'<option value="piece">Piece / Kit</option>'});
     $("#reagent-form").addEventListener("submit",saveReagent);$("#reagent-batch-form").addEventListener("submit",receiveBatch);$("#reagent-recipe-form").addEventListener("submit",saveRecipe);$("#refresh-reagents").addEventListener("click",load);
     $("#reagent-recipes-table").addEventListener("click",e=>{const b=e.target.closest("[data-disable-recipe]");if(b)disableRecipe(b.dataset.disableRecipe)});
-    A.register("reagents",{init,load});
+
   }
   A.register("reagents",{init,load});
 })();
