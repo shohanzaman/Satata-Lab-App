@@ -26,7 +26,7 @@ create table if not exists public.lab_report_values (
   user_id uuid not null default auth.uid() references auth.users(id),
   invoice_item_id uuid not null references public.invoice_items(id) on delete cascade,
   template_id uuid not null references public.lab_report_templates(id),
-  values jsonb not null default '{}'::jsonb,
+  result_values jsonb not null default '{}'::jsonb,
   status text not null default 'entered' check (status in ('entered','verified','released')),
   entered_by uuid references auth.users(id),
   entered_at timestamptz not null default now(),
@@ -65,10 +65,10 @@ begin
    where active=true and (name ilike '%CBC%' or code ilike '%CBC%') and department='blood'
  loop
    insert into public.lab_report_templates(user_id,test_id,title,department)
-   values(t.user_id,t.id,'Complete Blood Count (CBC)','blood')
+   result_values(t.user_id,t.id,'Complete Blood Count (CBC)','blood')
    on conflict(user_id,test_id) do update set title=excluded.title
    returning id into template_uuid;
-   insert into public.lab_report_template_fields(template_id,field_key,label,unit,reference_range,display_order) values
+   insert into public.lab_report_template_fields(template_id,field_key,label,unit,reference_range,display_order) result_values
     (template_uuid,'haemoglobin','Haemoglobin (Hb)','g/dL','',1),
     (template_uuid,'rbc','Red Blood Cell Count (RBC)','10^12/L','',2),
     (template_uuid,'haematocrit','Haematocrit (HCT)','%','',3),
