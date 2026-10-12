@@ -70,9 +70,10 @@
               </div>
             </article>
             <article class="card form-card"><div class="card-heading"><div><h3>Tests & Services</h3><p>Search by test name, code or category. Select multiple items.</p></div><span class="step-badge">02</span></div>
-              <div class="test-search-row"><div class="search-box"><span>⌕</span><input id="test-search" type="search" placeholder="Search test name or code..." autocomplete="off"><button type="button" id="clear-search" aria-label="Clear search">×</button></div><select id="test-category" aria-label="Filter by category"><option value="">All categories</option><option>Haematology</option><option>Biochemistry</option><option>Serology</option><option>Immunology</option><option>Urine</option><option>Other Blood Tests</option><option>Invoice-only</option></select></div>
-              <div id="test-options" class="test-options"><div class="empty-state">Sign in to load the test catalog.</div></div>
-              <div class="selected-heading"><h4>Selected Items</h4><span id="selected-count" class="pill">0 items</span></div>
+              <div class="test-picker"><div class="test-search-row"><div class="search-box"><span>⌕</span><input id="test-search" type="search" placeholder="Search test name or code..." autocomplete="off"><button type="button" id="clear-search" aria-label="Clear search">×</button></div><select id="test-category" aria-label="Filter by category"><option value="">All categories</option><option>Haematology</option><option>Biochemistry</option><option>Serology</option><option>Immunology</option><option>Urine</option><option>Other Blood Tests</option><option>Invoice-only</option></select></div>
+              <div id="test-options" class="test-options" hidden><div class="empty-state">Type to search the database.</div></div>
+              <div class="selected-test-action"><span id="selected-test-label" hidden></span><button type="button" id="add-selected-test" class="btn btn-primary" hidden>Add Test</button></div></div>
+              <div class="selected-heading"><h4>Invoice Items</h4><span id="selected-count" class="pill">0 items</span></div>
               <div id="selected-tests" class="selected-tests"><div class="empty-state compact">No tests or services selected yet.</div></div>
             </article>
             <article class="card form-card"><div class="card-heading"><div><h3>Invoice & Payment</h3><p>Amounts are calculated automatically.</p></div><span class="step-badge">03</span></div>
