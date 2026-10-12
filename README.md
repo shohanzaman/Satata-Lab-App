@@ -30,7 +30,7 @@ An English-only laboratory management PWA for Blood and Urine tests, with X-Ray 
 - Blood and Urine test catalog
 - X-Ray and ECG invoice-only services; no imaging reports or imaging stock module
 - Separate Doctors and Local Referrers directories
-- Result entry, printable lab reports, catalog editing, and accounts remain future work
+- Result entry and printable Blood/Urine reports are available; the reagent inventory and analyzer-name field are added by the reagent migration. Refunds and full accounts remain future work
 
 ## Setup
 1. Run `supabase/migrations/2026-10-12_initial_lab_schema.sql` in the Supabase SQL Editor for the new project.
@@ -54,7 +54,7 @@ Never commit a Supabase `service_role` key. Use only the browser publishable/ano
 
 ## Integrated Pathology System Roadmap
 
-The dependency-first design, shared data model, workflow rules, delivery phases, and release gates are documented in [docs/PATHOLOGY_SYSTEM_BLUEPRINT.md](docs/PATHOLOGY_SYSTEM_BLUEPRINT.md). The existing application is still an evolving foundation, not a fully production-validated LIS or accounting system. Reagent deductions, refunds, complete shared-centre staff scoping, signed report release, cashbook, and monthly/yearly analytics must be implemented and tested with their database policies and UI together.
+The dependency-first design, shared data model, workflow rules, delivery phases, and release gates are documented in [docs/PATHOLOGY_SYSTEM_BLUEPRINT.md](docs/PATHOLOGY_SYSTEM_BLUEPRINT.md). The existing application is still an evolving foundation, not a fully production-validated LIS or accounting system. Reagent inventory and test-wise deduction are now implemented as a first phase; refunds, complete shared-centre staff scoping, signed report release, cashbook, and monthly/yearly analytics remain to be implemented and tested with their database policies and UI together.
 
 Before adding a migration to the target Supabase project, run the read-only [schema preflight](supabase/diagnostics/schema_preflight.sql). This identifies missing active-feature tables/columns without changing data. Compare the results against the exact migrations already run in that project; do not blindly rerun migrations or drop existing records.
 
