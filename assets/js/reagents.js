@@ -1,0 +1,95 @@
+(() => {
+  "use strict";
+  const A=window.Satata,{ $,esc,money,state,client,showNotice,setBusy,requireClient }=A;
+  let reagents=[],batches=[],recipes=[],tests=[],movements=[];
+  const unitLabel=u=>({piece:"piece",microliter:"µL",drop:"drop"}[u]||u||"—");
+  const deptLabel=d=>({blood:"Haematology",biochemistry:"Biochemistry",serology:"Serology",hormone:"Hormone",other:"Other"}[d]||d||"—");
+  const totalFor=id=>batches.filter(b=>b.reagent_id===id).reduce((n,b)=>n+Number(b.quantity_remaining||0),0);
+  const availableFor=id=>batches.filter(b=>b.reagent_id===id&&(!b.expiry_date||b.expiry_date>=new Date().toISOString().slice(0,10))).reduce((n,b)=>n+Number(b.quantity_remaining||0),0);
+  const reagentById=id=>reagents.find(r=>r.id===id)||{};
+  const testById=id=>tests.find(t=>t.id===id)||{};
+  function renderSelectors(){
+    const batch=$("#batch-reagent"),recipeReagent=$("#recipe-reagent"),recipeTest=$("#recipe-test");
+    batch.innerHTML='<option value="">Select reagent</option>'+reagents.filter(r=>r.active).map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+' · '+esc(unitLabel(r.unit))+'</option>').join("");
+    recipeReagent.innerHTML='<option value="">Select reagent</option>'+reagents.filter(r=>r.active).map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+' · '+esc(deptLabel(r.department))+' · '+esc(unitLabel(r.unit))+'</option>').join("");
+    recipeTest.innerHTML='<option value="">Select diagnostic test</option>'+tests.filter(t=>t.active&&t.service_type==="lab_test").map(t=>'<option value="'+esc(t.id)+'">'+esc(t.name)+' · '+esc(deptLabel(t.department))+'</option>').join("");
+  }
+  function renderStock(){
+    const rows=reagents.map(r=>{const total=totalFor(r.id),available=availableFor(r.id),low=available<=Number(r.low_stock_threshold||0);return '<tr><td><b>'+esc(r.name)+'</b><small>'+esc(r.notes||"")+'</small></td><td>'+esc(deptLabel(r.department))+'</td><td>'+esc(unitLabel(r.unit))+'</td><td>'+esc(total.toFixed(3).replace(/\.000$/,""))+'</td><td>'+esc(available.toFixed(3).replace(/\.000$/,""))+'</td><td>'+esc(Number(r.low_stock_threshold||0))+' '+esc(unitLabel(r.unit))+'</td><td><span class="pill">'+(low?'Low stock':'In stock')+'</span></td></tr>'}).join("");
+    $("#reagent-stock-table").innerHTML=rows?'<table class="data-table"><thead><tr><th>Reagent / Kit</th><th>Department</th><th>Unit</th><th>Total Remaining</th><th>Usable (non-expired)</th><th>Alert Threshold</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div class="empty-state">No reagents yet. Add your first reagent above.</div>';
+  }
+  function renderRecipes(){
+    const rows=recipes.map(r=>{const t=testById(r.test_id),g=reagentById(r.reagent_id);return '<tr><td><b>'+esc(t.name||"Unknown test")+'</b><small>'+esc(deptLabel(t.department))+'</small></td><td>'+esc(g.name||"Unknown reagent")+'</td><td>'+esc(Number(r.quantity_per_test))+' '+esc(unitLabel(g.unit))+'</td><td>'+esc(r.active?"Active":"Inactive")+'</td><td><button class="btn btn-secondary btn-small" type="button" data-disable-recipe="'+esc(r.id)+'" '+(!r.active?'disabled':'')+'>Disable</button></td></tr>'}).join("");
+    $("#reagent-recipes-table").innerHTML=rows?'<table class="data-table"><thead><tr><th>Test</th><th>Reagent</th><th>Use per test</th><th>Status</th><th>Action</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div class="empty-state">No consumption recipes configured yet.</div>';
+  }
+  function renderMovements(){
+    const rows=movements.map(m=>{const r=reagentById(m.reagent_id);return '<tr><td>'+esc(new Date(m.created_at).toLocaleString("en-GB"))+'</td><td>'+esc(r.name||"Reagent")+'</td><td>'+esc(m.movement_type)+'</td><td>'+esc(Number(m.quantity_delta))+' '+esc(unitLabel(m.unit))+'</td><td>'+esc(m.batch_id?batches.find(b=>b.id===m.batch_id)?.batch_no||"—":"—")+'</td><td>'+esc(m.note||"")+'</td></tr>'}).join("");
+    $("#reagent-movements-table").innerHTML=rows?'<table class="data-table"><thead><tr><th>Date</th><th>Reagent</th><th>Movement</th><th>Quantity</th><th>Batch</th><th>Reference / Note</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div class="empty-state">No stock movements recorded.</div>';
+  }
+  async function load(){
+    if(!client||!state.session)return;
+    try{
+      requireClient();
+      const qs=await Promise.all([
+        client.from("reagents").select("id,name,department,unit,low_stock_threshold,active,notes,created_at").order("name"),
+        client.from("reagent_batches").select("id,reagent_id,batch_no,received_date,expiry_date,quantity_received,quantity_remaining,purchase_cost,supplier,created_at").order("expiry_date",{ascending:true}),
+        client.from("reagent_test_recipes").select("id,test_id,reagent_id,quantity_per_test,active,notes").order("created_at",{ascending:false}),
+        client.from("test_catalog").select("id,name,code,department,service_type,active").eq("active",true).order("name"),
+        client.from("reagent_stock_movements").select("id,reagent_id,batch_id,movement_type,quantity_delta,unit,reference_table,reference_id,note,created_at").order("created_at",{ascending:false}).limit(200)
+      ]);
+      for(const q of qs)if(q.error)throw q.error;
+      [reagents,batches,recipes,tests,movements]=qs.map(q=>q.data||[]);
+      renderSelectors();renderStock();renderRecipes();renderMovements();
+    }catch(err){
+      const msg=err.message||"Could not load reagent inventory.";
+      ["#reagent-stock-table","#reagent-recipes-table","#reagent-movements-table"].forEach(sel=>$(sel).innerHTML='<div class="empty-state">Inventory is not ready: '+esc(msg)+'. Run the reagent migration once, then refresh.</div>');
+      showNotice(msg,"error");
+    }
+  }
+  async function saveReagent(e){
+    e.preventDefault();const form=e.currentTarget,btn=$("#save-reagent");
+    try{
+      requireClient();const f=new FormData(form),department=String(f.get("department")),unit=String(f.get("unit"));
+      const allowed=department==="hormone"||department==="blood"?unit==="piece":department==="biochemistry"?unit==="microliter":department==="serology"?["drop","piece"].includes(unit):true;
+      if(!allowed)throw new Error("Unit does not match department. Hormone/Haematology: piece; Biochemistry: microliter; Serology: drop or piece.");
+      const name=A.capitalizeWords(String(f.get("name")||"").trim());if(!name)throw new Error("Reagent name is required.");
+      setBusy(btn,true,"Saving…");
+      const q=await client.from("reagents").insert({user_id:state.session.user.id,name,department,unit,low_stock_threshold:Number(f.get("low_stock_threshold")||0),notes:String(f.get("notes")||"").trim()||null,active:true});
+      if(q.error)throw q.error;form.reset();form.elements.low_stock_threshold.value="0";await load();showNotice("Reagent added.");
+    }catch(err){showNotice(err.message||"Could not save reagent.","error")}finally{setBusy(btn,false)}
+  }
+  async function receiveBatch(e){
+    e.preventDefault();const form=e.currentTarget,btn=$("#save-reagent-batch");
+    try{
+      requireClient();const f=new FormData(form),reagentId=String(f.get("reagent_id")||"");if(!reagentById(reagentId).id)throw new Error("Select a valid reagent.");
+      const quantity=Number(f.get("quantity_received")),cost=Number(f.get("purchase_cost")||0);if(!Number.isFinite(quantity)||quantity<=0)throw new Error("Quantity must be greater than zero.");
+      const expiry=String(f.get("expiry_date")||"")||null;if(expiry&&expiry<String(f.get("received_date")||new Date().toISOString().slice(0,10)))throw new Error("Expiry date cannot be earlier than received date.");
+      setBusy(btn,true,"Receiving stock…");
+      const q=await client.rpc("receive_reagent_batch",{p_reagent_id:reagentId,p_batch_no:String(f.get("batch_no")||"").trim(),p_received_date:String(f.get("received_date")||"")||null,p_expiry_date:expiry,p_quantity:quantity,p_purchase_cost:cost,p_supplier:String(f.get("supplier")||"").trim()||null,p_notes:String(f.get("notes")||"").trim()||null});
+      if(q.error)throw q.error;form.reset();form.elements.received_date.value=new Date().toISOString().slice(0,10);form.elements.purchase_cost.value="0";await load();showNotice("Stock batch received and movement ledger updated.");
+    }catch(err){showNotice(err.message||"Could not receive stock.","error")}finally{setBusy(btn,false)}
+  }
+  async function saveRecipe(e){
+    e.preventDefault();const form=e.currentTarget,btn=$("#save-reagent-recipe");
+    try{
+      requireClient();const f=new FormData(form),testId=String(f.get("test_id")||""),reagentId=String(f.get("reagent_id")||""),quantity=Number(f.get("quantity_per_test"));
+      const test=testById(testId),reagent=reagentById(reagentId);if(!test.id||!reagent.id)throw new Error("Select both a test and reagent.");
+      if(reagent.department!=="other"&&test.department!==reagent.department)throw new Error("Test and reagent departments must match.");
+      if(!Number.isFinite(quantity)||quantity<=0)throw new Error("Usage quantity must be greater than zero.");
+      setBusy(btn,true,"Saving recipe…");
+      const q=await client.from("reagent_test_recipes").upsert({user_id:state.session.user.id,test_id:testId,reagent_id:reagentId,quantity_per_test:quantity,active:true,notes:String(f.get("notes")||"").trim()||null},{onConflict:"user_id,test_id,reagent_id"});
+      if(q.error)throw q.error;form.reset();await load();showNotice("Test-wise reagent recipe saved.");
+    }catch(err){showNotice(err.message||"Could not save recipe.","error")}finally{setBusy(btn,false)}
+  }
+  async function disableRecipe(id){
+    try{requireClient();const r=recipes.find(x=>x.id===id);if(!r)return;if(!confirm("Disable this consumption recipe? Historical stock movements will remain unchanged."))return;const q=await client.from("reagent_test_recipes").update({active:false}).eq("id",id);if(q.error)throw q.error;await load();showNotice("Recipe disabled; stock history retained.")}catch(err){showNotice(err.message||"Could not disable recipe.","error")}
+  }
+  function init(){
+    const today=new Date().toISOString().slice(0,10);$("#reagent-batch-form").elements.received_date.value=today;
+    $("#reagent-form").elements.department.addEventListener("change",e=>{const d=e.target.value,u=$("#reagent-form").elements.unit;u.innerHTML=d==="serology"?'<option value="drop">Drop</option><option value="piece">Piece</option>':d==="biochemistry"?'<option value="microliter">Microliter (µL)</option>':d==="other"?'<option value="piece">Piece</option><option value="microliter">Microliter (µL)</option><option value="drop">Drop</option>':'<option value="piece">Piece / Kit</option>'});
+    $("#reagent-form").addEventListener("submit",saveReagent);$("#reagent-batch-form").addEventListener("submit",receiveBatch);$("#reagent-recipe-form").addEventListener("submit",saveRecipe);$("#refresh-reagents").addEventListener("click",load);
+    $("#reagent-recipes-table").addEventListener("click",e=>{const b=e.target.closest("[data-disable-recipe]");if(b)disableRecipe(b.dataset.disableRecipe)});
+    A.register("reagents",{init,load});
+  }
+  A.register("reagents",{init,load});
+})();
