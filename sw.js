@@ -1,9 +1,9 @@
-const CACHE_NAME = "satata-lab-shell-v14";
+const CACHE_NAME = "satata-lab-shell-v15";
 const SHELL = [
   "/", "/index.html", "/manifest.json", "/assets/css/style.css",
   "/assets/js/config.js", "/assets/js/core.js", "/assets/js/auth.js",
   "/assets/js/navigation.js", "/assets/js/dashboard.js", "/assets/js/invoice.js",
-  "/assets/js/patients.js", "/assets/js/results.js", "/assets/js/reports.js", "/assets/js/test-catalog.js", "/assets/js/doctors.js",
+  "/assets/js/patients.js", "/assets/js/results.js", "/assets/js/reagents.js", "/assets/js/reports.js", "/assets/js/test-catalog.js", "/assets/js/doctors.js",
   "/assets/js/referrers.js", "/assets/js/app.js"
 ];
 self.addEventListener("install", event => {
