@@ -235,7 +235,7 @@ create or replace function public.receive_reagent_batch(
   p_notes text default null
 )
 returns uuid language plpgsql security definer set search_path = public
-as $
+as $$
 declare v_uid uuid := auth.uid(); v_unit text; v_batch_id uuid;
 begin
   if v_uid is null or not public.lab_is_admin() then raise exception 'Admin permission required.'; end if;
@@ -251,7 +251,7 @@ begin
   values(v_uid,p_reagent_id,v_batch_id,'purchase',p_quantity,v_unit,'reagent_batches',v_batch_id::text,'Stock receipt',v_uid);
   return v_batch_id;
 end;
-$;
+$$;
 grant execute on function public.receive_reagent_batch(uuid,text,date,date,numeric,numeric,text,text) to authenticated;
 
 comment on column public.lab_results.machine_name is 'Analyzer/instrument name recorded with the biochemical result.';
