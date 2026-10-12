@@ -1,0 +1,11 @@
+{
+  "name": "Satata Lab - Laboratory Management",
+  "short_name": "Satata Lab",
+  "description": "Blood and Urine Laboratory Management",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f7fb",
+  "theme_color": "#1677b8",
+  "orientation": "any",
+  "icons": []
+}
