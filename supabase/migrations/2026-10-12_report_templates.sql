@@ -65,10 +65,10 @@ begin
    where active=true and (name ilike '%CBC%' or code ilike '%CBC%') and department='blood'
  loop
    insert into public.lab_report_templates(user_id,test_id,title,department)
-   result_values(t.user_id,t.id,'Complete Blood Count (CBC)','blood')
+  values(t.user_id,t.id,'Complete Blood Count (CBC)','blood')
    on conflict(user_id,test_id) do update set title=excluded.title
    returning id into template_uuid;
-   insert into public.lab_report_template_fields(template_id,field_key,label,unit,reference_range,display_order) result_values
+   insert into public.lab_report_template_fields(template_id,field_key,label,unit,reference_range,display_order) values
     (template_uuid,'haemoglobin','Haemoglobin (Hb)','g/dL','',1),
     (template_uuid,'rbc','Red Blood Cell Count (RBC)','10^12/L','',2),
     (template_uuid,'haematocrit','Haematocrit (HCT)','%','',3),
