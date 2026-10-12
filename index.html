@@ -38,7 +38,7 @@
           <label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="Enter password" required></label>
           <button class="btn btn-primary full-width" type="submit">Sign in</button>
           <button class="btn btn-secondary full-width" id="create-account" type="button">Create staff account</button>
-          <p class="helper full-width">Configure Supabase in <code>assets/js/config.js</code> before signing in.</p>
+          <p id="auth-helper" class="helper full-width">Checking application configuration…</p>
         </form>
       </section>
       <section id="app-content" hidden>
@@ -52,7 +52,7 @@
             <article class="stat-card"><span class="stat-icon amber">◷</span><span class="stat-label">Outstanding Due</span><strong id="stat-due">৳ —</strong><small>Unpaid balances</small></article>
           </div>
           <article class="card"><div class="card-heading"><div><h3>Quick Actions</h3><p>Start a common task.</p></div></div><div class="quick-actions"><button class="quick-action" data-go="new-invoice"><span>＋</span><b>Register Patient</b><small>Create an invoice</small></button><button class="quick-action" data-go="test-catalog"><span>⌕</span><b>Browse Test Catalog</b><small>Find tests and rates</small></button><button class="quick-action" data-go="doctors"><span>✚</span><b>Manage Doctors</b><small>Update doctor directory</small></button><button class="quick-action" data-go="referrers"><span>♧</span><b>Manage Referrers</b><small>Update local referrers</small></button></div></article>
-          <article class="card"><div class="card-heading"><div><h3>Recent Invoices</h3><p>Latest invoices saved to the cloud.</p></div><button class="btn btn-secondary btn-small" data-go="patients">View all</button></div><div id="recent-invoices" class="table-wrap"><div class="empty-state">Sign in and configure Supabase to load invoices.</div></div></article>
+          <article class="card"><div class="card-heading"><div><h3>Recent Invoices</h3><p>Latest invoices saved to the cloud.</p></div><button class="btn btn-secondary btn-small" data-go="patients">View all</button></div><div id="recent-invoices" class="table-wrap"><div class="empty-state">Sign in to load invoices.</div></div></article>
         </section>
         <section id="view-new-invoice" class="view" hidden>
           <div class="section-intro"><div><h2>Patient Registration & Invoice</h2><p>Register the patient, add tests and services, and record payment in one form.</p></div><span class="pill">Single-step workflow</span></div>
