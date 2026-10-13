@@ -2,11 +2,12 @@
 -- Additive and re-runnable. Does not modify existing test codes or invoice history.
 -- Prerequisites: base schema, 2026-10-13_test_group_subgroup_catalog.sql,
 -- and the migration that creates lab_report_templates/lab_report_template_fields.
+-- Safety: seed only active admin accounts; never seed every auth.users account.
 begin;
 
 insert into public.test_groups(user_id,name,code,display_order)
 select u.id,v.name,v.code,v.ord
-from auth.users u cross join (values
+from public.user_profiles u cross join (values
 ('Haematology', 'HAEMATOLOGY', 10),
 ('Serology', 'SEROLOGY', 20),
 ('Urine & Stool', 'URINE_STOOL', 30),
@@ -17,6 +18,7 @@ from auth.users u cross join (values
 ('Invoice-only', 'INVOICE_ONLY', 80),
 ('Cytology & Histopathology', 'CYTOLOGY_HISTOPATHOLOGY', 90)
 ) v(name,code,ord)
+where u.role = 'admin' and u.active = true
 on conflict (user_id,name) do nothing;
 
 insert into public.test_subgroups(user_id,group_id,name,code,display_order)
@@ -66,6 +68,7 @@ from public.test_groups g join (values
 ('Biochemistry', 'Iron & Nutritional Markers', 420),
 ('Cytology & Histopathology', 'Histopathology', 430)
 ) v(group_name,sub_name,ord) on g.name=v.group_name
+where g.user_id in (select id from public.user_profiles where role = 'admin' and active = true)
 on conflict (group_id,name) do nothing;
 
 with data as (select * from (values
@@ -125,8 +128,10 @@ with data as (select * from (values
 ('54', 'Dope Test', 'Serology', 'Toxicology & Drug Screening', 1350, 'serology'),
 ('55', 'HBs Ag (ELISA)', 'Serology', 'Hepatitis Tests', 1200, 'serology'),
 ('56', 'HBs Ag ICT', 'Serology', 'Hepatitis Tests', 300, 'serology'),
-('57', 'HCV ICT / ELISA', 'Serology', 'Hepatitis Tests', 400, 'serology'),
-('58', 'Anti HCV / ELISA', 'Serology', 'Hepatitis Tests', 600, 'serology'),
+('57-ICT', 'HCV ICT', 'Serology', 'Hepatitis Tests', 400, 'serology'),
+('57-ELISA', 'HCV ELISA', 'Serology', 'Hepatitis Tests', 1200, 'serology'),
+('58-ICT', 'Anti HCV ICT', 'Serology', 'Hepatitis Tests', 600, 'serology'),
+('58-ELISA', 'Anti HCV ELISA', 'Serology', 'Hepatitis Tests', 1400, 'serology'),
 ('59', 'HIV ICT', 'Serology', 'HIV Tests', 600, 'serology'),
 ('60', 'HIV 1 & 2', 'Serology', 'HIV Tests', 1200, 'serology'),
 ('61', 'ICT Dengue NS1 (Govt. Rate)', 'Serology', 'Dengue Tests', 300, 'serology'),
@@ -152,8 +157,10 @@ with data as (select * from (values
 ('81', 'S. CA-125', 'Immunology', 'Tumour Markers', 1300, 'immunology'),
 ('82', 'Aldehyde Test', 'Serology', 'Serology & Immunology', 400, 'serology'),
 ('83', 'Hb Electrophoresis', 'Haematology', 'Haemoglobin Studies', 1800, 'blood'),
-('84', 'Anti H. Pylori IgG / ELISA', 'Serology', 'H. Pylori Tests', 1200, 'serology'),
-('85', 'Anti H. Pylori IgM / ELISA', 'Serology', 'H. Pylori Tests', 1200, 'serology'),
+('84-ICT', 'Anti H. pylori IgG ICT', 'Serology', 'H. Pylori Tests', 1200, 'serology'),
+('84-ELISA', 'Anti H. pylori IgG ELISA', 'Serology', 'H. Pylori Tests', 2000, 'serology'),
+('85-ICT', 'Anti H. pylori IgM ICT', 'Serology', 'H. Pylori Tests', 1200, 'serology'),
+('85-ELISA', 'Anti H. pylori IgM ELISA', 'Serology', 'H. Pylori Tests', 2000, 'serology'),
 ('86', 'Pus for C/S', 'Microbiology', 'Culture & Sensitivity', 1000, 'microbiology'),
 ('87', 'Blood for C/S', 'Microbiology', 'Culture & Sensitivity', 1500, 'microbiology'),
 ('88', 'Vitamin B-12', 'Biochemistry', 'Vitamins & Nutrition', 3500, 'biochemistry'),
@@ -176,18 +183,20 @@ case when d.department='ecg_invoice' then 'invoice_only' else 'lab_test' end,
 d.department,true,
 case when d.department='urine' then 'Urine' when d.department='stool' then 'Stool' when d.department='microbiology' then 'As specified' when d.department='cytology' or d.department='histopathology' then 'Tissue / aspirate' else 'Blood' end,
 g.id,s.id,d.department <> 'ecg_invoice',false
-from auth.users u cross join data d
+from public.user_profiles u cross join data d
 join public.test_groups g on g.user_id=u.id and g.name=d.group_name
 join public.test_subgroups s on s.user_id=u.id and s.group_id=g.id and s.name=d.subgroup_name
-where not exists(select 1 from public.test_catalog old where old.user_id=u.id and old.code=d.code);
+where u.role = 'admin' and u.active = true
+  and not exists(select 1 from public.test_catalog old where old.user_id=u.id and old.code=d.code);
 
 -- Create a usable starter report template for each seeded laboratory test.
 -- The result field is intentionally generic; test-specific structured parameters can be added by an administrator.
 insert into public.lab_report_templates(user_id,test_id,title,department,active)
 select tc.user_id,tc.id,tc.name,tc.department,true
 from public.test_catalog tc
-where tc.code in ('01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48','49','50','51','52','53','54','55','56','57','58','59','60','61','62','63','64','65','66','67','68','69','70','71','72','73','74','75','76','77','78','79','80','81','82','83','84','85','86','87','88','89','90','91','93','94','95','96','97','98','99','100')
-and not exists(select 1 from public.lab_report_templates rt where rt.user_id=tc.user_id and rt.test_id=tc.id);
+where (tc.code in ('01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48','49','50','51','52','53','54','55','56','57','58','59','60','61','62','63','64','65','66','67','68','69','70','71','72','73','74','75','76','77','78','79','80','81','82','83','84','85','86','87','88','89','90','91','93','94','95','96','97','98','99','100') or tc.code in ('57-ICT','57-ELISA','58-ICT','58-ELISA','84-ICT','84-ELISA','85-ICT','85-ELISA'))
+and tc.user_id in (select id from public.user_profiles where role = 'admin' and active = true)
+  and not exists(select 1 from public.lab_report_templates rt where rt.user_id=tc.user_id and rt.test_id=tc.id);
 
 with field_seed(test_code,field_key,label,unit,display_order) as (values
   ('01','hb','Haemoglobin','g/dL',1),('01','rbc','RBC Count','million/µL',2),('01','hct','Haematocrit','%',3),('01','mcv','MCV','fL',4),('01','mch','MCH','pg',5),('01','mchc','MCHC','g/dL',6),('01','wbc','Total WBC Count','/µL',7),('01','neutrophils','Neutrophils','%',8),('01','lymphocytes','Lymphocytes','%',9),('01','monocytes','Monocytes','%',10),('01','eosinophils','Eosinophils','%',11),('01','basophils','Basophils','%',12),('01','platelets','Platelet Count','/µL',13),
@@ -208,8 +217,9 @@ select rt.id,coalesce(fs.field_key,'result'),coalesce(fs.label,'Result'),fs.unit
 from public.lab_report_templates rt
 join public.test_catalog tc on tc.id=rt.test_id and tc.user_id=rt.user_id
 left join field_seed fs on fs.test_code=tc.code
-where tc.code in ('01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48','49','50','51','52','53','54','55','56','57','58','59','60','61','62','63','64','65','66','67','68','69','70','71','72','73','74','75','76','77','78','79','80','81','82','83','84','85','86','87','88','89','90','91','93','94','95','96','97','98','99','100')
-and not exists(select 1 from public.lab_report_template_fields f where f.template_id=rt.id);
+where (tc.code in ('01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48','49','50','51','52','53','54','55','56','57','58','59','60','61','62','63','64','65','66','67','68','69','70','71','72','73','74','75','76','77','78','79','80','81','82','83','84','85','86','87','88','89','90','91','93','94','95','96','97','98','99','100') or tc.code in ('57-ICT','57-ELISA','58-ICT','58-ELISA','84-ICT','84-ELISA','85-ICT','85-ELISA'))
+and tc.user_id in (select id from public.user_profiles where role = 'admin' and active = true)
+  and not exists(select 1 from public.lab_report_template_fields f where f.template_id=rt.id);
 
 
 commit;
