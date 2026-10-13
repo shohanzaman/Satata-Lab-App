@@ -143,26 +143,25 @@
           <article class="card"><div class="card-heading"><div><h3>Stock Movement Ledger</h3><p>Receipts and automatic test consumption are recorded for traceability.</p></div></div><div id="reagent-movements-table" class="table-wrap"><div class="empty-state">Sign in to load stock movements.</div></div></article>
         </section>
         <section id="view-reports" class="view" hidden>
-          <div class="section-intro"><div><h2>Laboratory Reports</h2><p>Load a saved report template for each billed Blood or Urine test, enter values, then save and print.</p></div><button class="btn btn-secondary" id="refresh-lab-reports">Refresh</button></div>
-          <article class="card"><div class="card-heading"><div><h3>Report Entry</h3><p>A patient may have multiple reports, one per billed test.</p></div></div>
-            <form id="lab-report-form" class="form-grid">
-              <label class="span-3">Patient / Invoice / Test *<select id="report-item-select" required><option value="">Loading billed tests…</option></select></label>
-              <div id="report-template-fields" class="form-grid three-col span-3"><div class="empty-state">Select a billed test to load its report template.</div></div>
-              <label class="span-3">Report Notes<textarea id="report-notes" rows="2" maxlength="1000" placeholder="Optional report notes"></textarea></label>
-              <div class="span-3 form-actions"><button class="btn btn-primary" id="save-print-report" type="submit">Save & Print Preview</button></div>
+          <div class="section-intro"><div><h2>Laboratory Reports</h2><p>Select one invoice to enter all billed laboratory tests together. Save reports, then print all or by subgroup.</p></div><button class="btn btn-secondary" id="refresh-lab-reports" type="button">Refresh</button></div>
+          <article class="card"><div class="card-heading"><div><h3>Invoice Report Entry</h3><p>Each test keeps its own template and saved result record.</p></div></div>
+            <form id="lab-report-form">
+              <div class="form-grid"><label class="span-3">Patient / Invoice *<select id="report-invoice-select" required><option value="">Loading invoices…</option></select></label></div>
+              <div id="report-invoice-tests"><div class="empty-state">Select a patient invoice to load all its laboratory tests.</div></div>
+              <div id="report-print-actions" class="form-actions report-print-actions"></div>
             </form>
           </article>
-          <article class="card"><div class="card-heading"><div><h3>Report Templates</h3><p>Admins can create and maintain test-wise templates. CBC is preloaded by the database migration.</p></div></div>
+          <article class="card"><div class="card-heading"><div><h3>Report Templates</h3><p>Maintain test-wise parameters and reference ranges. Use Edit to change existing templates.</p></div></div>
             <form id="report-template-form" class="form-grid">
-              <label class="span-3">Test in Catalog *<select id="template-test-select" required><option value="">Select Blood or Urine test…</option></select></label>
+              <label class="span-3">Test in Catalog *<select id="template-test-select" required><option value="">Select laboratory test…</option></select></label>
               <label>Template Title *<input id="template-title" required maxlength="150" placeholder="e.g. Complete Blood Count (CBC)"></label>
-              <label>Department *<select id="template-department"><option value="blood">Blood</option><option value="urine">Urine</option></select></label>
-              <label class="span-3">Report Parameters *<textarea id="template-fields-input" rows="8" required placeholder="One parameter per line: Key | Display name | Unit | Reference range&#10;haemoglobin | Haemoglobin (Hb) | g/dL | Lab-approved range&#10;rbc | Red Blood Cell Count (RBC) | 10^12/L | Lab-approved range"></textarea><small class="helper">Format: key | label | unit | reference range. Keep reference ranges aligned with your laboratory's approved ranges.</small></label>
+              <label>Department *<select id="template-department"><option value="blood">Blood</option><option value="urine">Urine</option><option value="biochemistry">Biochemistry</option><option value="serology">Serology</option><option value="hormone">Hormone</option><option value="immunology">Immunology</option><option value="microbiology">Microbiology</option><option value="stool">Stool</option><option value="cytology">Cytology</option><option value="histopathology">Histopathology</option></select></label>
+              <label class="span-3">Report Parameters *<textarea id="template-fields-input" rows="8" required placeholder="One parameter per line: Key | Display name | Unit | Reference range&#10;haemoglobin | Haemoglobin (Hb) | g/dL | Male 13.0–18.0; Female 12.0–16.0"></textarea><small class="helper">Format: key | label | unit | reference range. Reference intervals must be checked against your analyser, reagent insert, and laboratory-approved SOP.</small></label>
               <div class="span-3 form-actions"><button class="btn btn-primary" id="save-report-template" type="submit">Save Template</button></div>
             </form>
             <div id="report-templates-list" class="table-wrap"><div class="empty-state">Sign in to load templates.</div></div>
           </article>
-          <dialog id="report-preview-dialog" class="dialog invoice-preview-dialog"><div class="card-heading"><div><h3>Laboratory Report Preview</h3><p>A4 portrait · Review before printing</p></div><button class="icon-button" id="close-report-preview" type="button" aria-label="Close preview">×</button></div><div id="report-preview-content"></div><div class="form-actions preview-actions"><button class="btn btn-secondary" id="close-report-preview-bottom" type="button">Close</button><button class="btn btn-primary" id="print-lab-report" type="button">Print A4 Report</button></div></dialog>
+          <dialog id="report-preview-dialog" class="dialog invoice-preview-dialog"><div class="card-heading"><div><h3>Laboratory Report Preview</h3><p>A4 portrait · One report per page</p></div><button class="icon-button" id="close-report-preview" type="button" aria-label="Close preview">×</button></div><div id="report-preview-content"></div><div class="form-actions preview-actions"><button class="btn btn-secondary" id="close-report-preview-bottom" type="button">Close</button><button class="btn btn-primary" id="print-lab-report" type="button">Print A4 Reports</button></div></dialog>
         </section>
         <section id="view-accounts" class="view" hidden><article class="card planned-panel"><span class="planned-icon">৳</span><h2>Accounts</h2><p>Financial reporting and expense management will be added after invoice workflows are validated.</p></article></section>
         <section id="view-settings" class="view" hidden><article class="card"><div class="card-heading"><div><h3>Application Settings</h3><p>Supabase connection and session status.</p></div></div><div class="settings-row"><span>Backend</span><b>Supabase</b></div><div class="settings-row"><span>Hosting</span><b>Vercel</b></div><div class="settings-row"><span>Application language</span><b>English</b></div><div class="settings-row"><span>Database status</span><b id="settings-db-status">Not connected</b></div><p class="helper">Do not put a Supabase service_role key in frontend code. Use only the publishable/anon key with Row Level Security enabled.</p></article></section>
