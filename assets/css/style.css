@@ -18,3 +18,15 @@ body.dark{color-scheme:dark;--bg:#101a25;--surface:#172534;--surface-2:#1c2b3b;-
 .install-app-button{white-space:nowrap;padding:9px 12px}.install-app-button[hidden]{display:none!important}@media(max-width:520px){.install-app-button{padding:8px 9px;font-size:11px}}
 
 @media print{body.print-invoice-mode #invoice-preview-dialog{break-inside:auto!important;page-break-inside:auto!important}body.print-invoice-mode #print-invoice-sheet{break-inside:avoid-page!important;page-break-inside:avoid!important}body.print-report-mode #report-preview-dialog{break-inside:auto!important;page-break-inside:auto!important}body.print-report-mode .lab-report-sheet{break-after:page;page-break-after:always;break-inside:auto!important;page-break-inside:auto!important}body.print-report-mode .lab-report-sheet:last-child{break-after:auto;page-break-after:auto}body.print-report-mode .lab-report-values tr{break-inside:avoid;page-break-inside:avoid}}
+
+/* Multi-test invoice report entry and grouped print controls. */
+.report-test-card{border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;background:var(--surface)}
+.report-test-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.report-test-heading h4{font-size:14px;margin:0 0 4px}.report-test-heading p{margin:0}
+.report-test-fields{margin-bottom:12px}.report-notes-label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:650}
+.report-notes-label textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);padding:10px;font:inherit;font-weight:400}
+.report-print-actions{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px}
+.report-print-actions .btn{white-space:normal}
+body.print-report-mode #report-preview-content .lab-report-sheet{break-after:page;page-break-after:always}
+body.print-report-mode #report-preview-content .lab-report-sheet:last-child{break-after:auto;page-break-after:auto}
+@media(max-width:520px){.report-test-card{padding:12px}.report-test-heading{flex-direction:column}.report-print-actions{flex-direction:column}.report-print-actions .btn{width:100%}}
