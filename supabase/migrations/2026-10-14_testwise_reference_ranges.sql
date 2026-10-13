@@ -87,7 +87,12 @@ with ranges(test_code, field_key, reference_range) as (values
  ('94','result','150–400 ×10^9/L'),('95','result','Male approx. 65–175; female 50–170 µg/dL; method-dependent'),
  ('96','result','Negative / trace; method-dependent'),('97','result','Negative / non-reactive; method-specific'),('98','result','Negative / non-reactive; method-specific'),
  ('99','result','Histopathology interpretation; no numeric reference interval'),
- ('100','result','Morning cortisol interval is time- and assay-dependent; use laboratory-specific range')
+ ('100','result','Morning cortisol interval is time- and assay-dependent; use laboratory-specific range'),
+ ('02','result','Peripheral blood film morphology: interpret against laboratory morphology criteria; no single numeric interval'),
+ ('07','result','Negative; use the specific malaria ICT kit cut-off and microscopy/confirmatory protocol'),
+ ('10','result','Negative in non-pregnant individuals; kit-specific sensitivity and cut-off apply'),
+ ('11','result','No growth of clinically significant pathogen; interpret with culture and sensitivity'),
+ ('24','result','Confirm the exact analyte and method represented by CUS before applying a reference interval')
 )
 update public.lab_report_template_fields f
 set reference_range=r.reference_range
