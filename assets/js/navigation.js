@@ -1,29 +1,63 @@
 (() => {
-  const A=window.Satata,{ $, $$ }=A;
+  "use strict";
+  const A=window.Satata;
+  if(!A)return;
+  const {$,$$}=A;
   const titles={dashboard:"Dashboard","new-invoice":"New Patient & Invoice",patients:"Patients & Invoices","test-catalog":"Test Catalog",doctors:"Doctors",referrers:"Local Referrers",results:"Result Entry",reports:"Lab Reports",reagents:"Reagent Inventory",accounts:"Accounts",settings:"Settings"};
-  function closeSidebar(){$("#sidebar").classList.remove("open");$("#sidebar-overlay").classList.remove("open");document.body.classList.remove("sidebar-open");$("#mobile-menu").setAttribute("aria-expanded","false");}
-  function openSidebar(){if(window.matchMedia("(min-width: 821px)").matches)return;$("#sidebar").classList.add("open");$("#sidebar-overlay").classList.add("open");document.body.classList.add("sidebar-open");$("#mobile-menu").setAttribute("aria-expanded","true");}
-  function go(view){$(".view").forEach(v=>v.hidden=v.id!=="view-"+view);$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("#page-title").textContent=titles[view]||"Dashboard";closeSidebar();const m=A.modules;if(view==="patients")m.patients.load();if(view==="test-catalog")m.catalog.render();if(view==="doctors")m.doctors.render();if(view==="referrers")m.referrers.render();if(view==="results")m.results.load();if(view==="reports")m.reports.load();if(view==="reagents")m.reagents.load();}
+  let initialized=false;
+  function closeSidebar(){
+    const sidebar=$("#sidebar"),overlay=$("#sidebar-overlay"),menu=$("#mobile-menu");
+    sidebar?.classList.remove("open");overlay?.classList.remove("open");document.body.classList.remove("sidebar-open");
+    menu?.setAttribute("aria-expanded","false");
+  }
+  function openSidebar(){
+    if(window.matchMedia("(min-width: 821px)").matches)return;
+    $("#sidebar")?.classList.add("open");$("#sidebar-overlay")?.classList.add("open");document.body.classList.add("sidebar-open");
+    $("#mobile-menu")?.setAttribute("aria-expanded","true");
+  }
+  function go(view){
+    const target=$("#view-"+view);
+    if(!target){A.showNotice?.("This section is not available in the current app version. Refresh the app and try again.","error");return;}
+    $$(".view").forEach(v=>{v.hidden=v!==target;});
+    $$(".nav-item[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+    const heading=$("#page-title");if(heading)heading.textContent=titles[view]||"Dashboard";
+    closeSidebar();
+    // Navigation must succeed even if a section's data refresh fails.
+    try{
+      const m=A.modules||{};
+      if(view==="patients")m.patients?.load?.();
+      else if(view==="test-catalog")m.catalog?.render?.();
+      else if(view==="doctors")m.doctors?.render?.();
+      else if(view==="referrers")m.referrers?.render?.();
+      else if(view==="results")m.results?.load?.();
+      else if(view==="reports")m.reports?.load?.();
+      else if(view==="reagents")m.reagents?.load?.();
+      else if(view==="dashboard")m.dashboard?.render?.();
+    }catch(err){console.error("Satata navigation section refresh failed:",err);A.showNotice?.("Section opened, but its data could not refresh. Check the connection and try Refresh.","error");}
+  }
+  function handleDocumentClick(e){
+    const target=e.target instanceof Element?e.target:null;if(!target)return;
+    const item=target.closest(".nav-item[data-view]");
+    if(item){e.preventDefault();go(item.dataset.view);return;}
+    const shortcut=target.closest("[data-go]");
+    if(shortcut){e.preventDefault();go(shortcut.dataset.go);return;}
+    const sidebar=$("#sidebar"),menu=$("#mobile-menu");
+    if(sidebar?.classList.contains("open")&&!target.closest("#sidebar")&&!target.closest("#mobile-menu"))closeSidebar();
+  }
   function init(){
+    if(initialized)return;initialized=true;
     A.go=go;
-    const sidebar=$("#sidebar"), menu=$("#mobile-menu"), overlay=$("#sidebar-overlay");
-    sidebar.addEventListener("click",e=>{
-      const item=e.target.closest(".nav-item[data-view]");
-      if(!item)return;
-      e.preventDefault();
-      go(item.dataset.view);
-    });
-    document.addEventListener("click",e=>{
-      const shortcut=e.target.closest("[data-go]");
-      if(shortcut){e.preventDefault();go(shortcut.dataset.go);return;}
-      if(sidebar.classList.contains("open")&&!e.target.closest("#sidebar")&&!e.target.closest("#mobile-menu"))closeSidebar();
-    });
-    menu.addEventListener("click",e=>{e.preventDefault();sidebar.classList.contains("open")?closeSidebar():openSidebar();});
-    overlay.addEventListener("click",e=>{e.preventDefault();closeSidebar();});
+    // Capture-phase delegation survives child handlers and works for touch-generated clicks.
+    document.addEventListener("click",handleDocumentClick,true);
+    $("#mobile-menu")?.addEventListener("click",e=>{e.preventDefault();$("#sidebar")?.classList.contains("open")?closeSidebar():openSidebar();});
+    $("#sidebar-overlay")?.addEventListener("click",e=>{e.preventDefault();closeSidebar();});
     document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSidebar();});
     window.addEventListener("resize",()=>{if(window.matchMedia("(min-width: 821px)").matches)closeSidebar();});
-    $("#theme-toggle").addEventListener("click",()=>{document.body.classList.toggle("dark");localStorage.setItem("satata-theme",document.body.classList.contains("dark")?"dark":"light");});
-    if(localStorage.getItem("satata-theme")==="dark")document.body.classList.add("dark");
+    $("#theme-toggle")?.addEventListener("click",()=>{document.body.classList.toggle("dark");try{localStorage.setItem("satata-theme",document.body.classList.contains("dark")?"dark":"light");}catch(_){}});
+    try{if(localStorage.getItem("satata-theme")==="dark")document.body.classList.add("dark");}catch(_){}
   }
   A.register("navigation",{init,go});
+  // Initialize independently of the main app boot sequence so a failure in another
+  // module cannot silently leave every sidebar item inert.
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
