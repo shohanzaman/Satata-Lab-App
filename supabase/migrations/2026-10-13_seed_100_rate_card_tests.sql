@@ -189,11 +189,27 @@ from public.test_catalog tc
 where tc.code in ('01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48','49','50','51','52','53','54','55','56','57','58','59','60','61','62','63','64','65','66','67','68','69','70','71','72','73','74','75','76','77','78','79','80','81','82','83','84','85','86','87','88','89','90','91','93','94','95','96','97','98','99','100')
 and not exists(select 1 from public.lab_report_templates rt where rt.user_id=tc.user_id and rt.test_id=tc.id);
 
+with field_seed(test_code,field_key,label,unit,display_order) as (values
+  ('01','hb','Haemoglobin','g/dL',1),('01','rbc','RBC Count','million/µL',2),('01','hct','Haematocrit','%',3),('01','mcv','MCV','fL',4),('01','mch','MCH','pg',5),('01','mchc','MCHC','g/dL',6),('01','wbc','Total WBC Count','/µL',7),('01','neutrophils','Neutrophils','%',8),('01','lymphocytes','Lymphocytes','%',9),('01','monocytes','Monocytes','%',10),('01','eosinophils','Eosinophils','%',11),('01','basophils','Basophils','%',12),('01','platelets','Platelet Count','/µL',13),
+  ('09','colour','Colour','',1),('09','appearance','Appearance','',2),('09','specific_gravity','Specific Gravity','',3),('09','ph','pH','',4),('09','protein','Protein','',5),('09','glucose','Glucose','',6),('09','ketone','Ketone','',7),('09','rbc_urine','RBC / HPF','/HPF',8),('09','pus_cells','Pus Cells','/HPF',9),('09','epithelial_cells','Epithelial Cells','/HPF',10),('09','casts','Casts','',11),('09','crystals','Crystals','',12),
+  ('32','total_cholesterol','Total Cholesterol','mg/dL',1),('32','triglycerides','Triglycerides','mg/dL',2),('32','hdl','HDL Cholesterol','mg/dL',3),('32','ldl','LDL Cholesterol','mg/dL',4),('32','vldl','VLDL Cholesterol','mg/dL',5),
+  ('26','sgpt','SGPT / ALT','U/L',1),('26','sgot','SGOT / AST','U/L',2),
+  ('70','t3','T3','ng/mL',1),('70','t4','T4','µg/dL',2),('70','tsh','TSH','µIU/mL',3),
+  ('72','ft3','FT3','pg/mL',1),('72','ft4','FT4','ng/dL',2),
+  ('37','sodium','Sodium','mmol/L',1),('37','potassium','Potassium','mmol/L',2),('37','chloride','Chloride','mmol/L',3),('37','bicarbonate','Bicarbonate','mmol/L',4),
+  ('22','fasting_glucose','Fasting Glucose','mg/dL',1),('22','2hr_glucose','2-hour Glucose','mg/dL',2),
+  ('03','tc','Total Count','/µL',1),('03','dc','Differential Count','%',2),('03','hb3','Haemoglobin','g/dL',3),('03','esr','ESR','mm/hr',4),
+  ('08','bt','Bleeding Time','min',1),('08','ct','Clotting Time','min',2),
+  ('64','pt','Prothrombin Time','seconds',1),('64','inr','INR','',2),
+  ('12','abo','ABO Group','',1),('12','rh','Rh Type','',2)
+)
 insert into public.lab_report_template_fields(template_id,field_key,label,unit,reference_range,display_order)
-select rt.id,'result','Result',null,null,1
+select rt.id,coalesce(fs.field_key,'result'),coalesce(fs.label,'Result'),fs.unit,null,coalesce(fs.display_order,1)
 from public.lab_report_templates rt
 join public.test_catalog tc on tc.id=rt.test_id and tc.user_id=rt.user_id
+left join field_seed fs on fs.test_code=tc.code
 where tc.code in ('01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48','49','50','51','52','53','54','55','56','57','58','59','60','61','62','63','64','65','66','67','68','69','70','71','72','73','74','75','76','77','78','79','80','81','82','83','84','85','86','87','88','89','90','91','93','94','95','96','97','98','99','100')
 and not exists(select 1 from public.lab_report_template_fields f where f.template_id=rt.id);
+
 
 commit;
