@@ -1,13 +1,12 @@
--- Seed the 100-test catalogue from the supplied Satata Diagnostics rate card.
--- Additive and re-runnable: existing catalog rows, invoice items, and saved reports are preserved.
--- Run after the initial schema, test group/subgroup migration, and report-template migration.
+-- Satata Lab: seed the 100-test rate card supplied by the user.
+-- Additive and re-runnable. Does not modify existing test codes or invoice history.
+-- Prerequisites: base schema, 2026-10-13_test_group_subgroup_catalog.sql,
+-- and the migration that creates lab_report_templates/lab_report_template_fields.
 begin;
 
-with users as (select id as user_id from auth.users),
-group_seed as (
-  insert into public.test_groups(user_id,name,code,display_order)
-  select u.user_id, v.name, v.code, v.display_order
-  from users u cross join (values
+insert into public.test_groups(user_id,name,code,display_order)
+select u.id,v.name,v.code,v.ord
+from auth.users u cross join (values
 ('Haematology', 'HAEMATOLOGY', 10),
 ('Serology', 'SEROLOGY', 20),
 ('Urine & Stool', 'URINE_STOOL', 30),
@@ -17,15 +16,12 @@ group_seed as (
 ('Hormone', 'HORMONE', 70),
 ('Invoice-only', 'INVOICE_ONLY', 80),
 ('Cytology & Histopathology', 'CYTOLOGY_HISTOPATHOLOGY', 90)
-  ) as v(name,code,display_order)
-  on conflict (user_id,name) do update set code=coalesce(public.test_groups.code,excluded.code)
-  returning id,user_id,name
-),
-groups_all as (select id,user_id,name from public.test_groups),
-sub_seed as (
-  insert into public.test_subgroups(user_id,group_id,name,code,display_order)
-  select g.user_id,g.id,v.sub_name,upper(regexp_replace(v.sub_name,'[^A-Za-z0-9]+','_','g')),v.display_order
-  from groups_all g join (values
+) v(name,code,ord)
+on conflict (user_id,name) do nothing;
+
+insert into public.test_subgroups(user_id,group_id,name,code,display_order)
+select g.user_id,g.id,v.sub_name,upper(regexp_replace(v.sub_name,'[^A-Za-z0-9]+','_','g')),v.ord
+from public.test_groups g join (values
 ('Haematology', 'Complete Blood Count', 10),
 ('Haematology', 'Peripheral Blood Film', 20),
 ('Haematology', 'Haematology Profile', 30),
@@ -69,13 +65,10 @@ sub_seed as (
 ('Cytology & Histopathology', 'Cytology', 410),
 ('Biochemistry', 'Iron & Nutritional Markers', 420),
 ('Cytology & Histopathology', 'Histopathology', 430)
-  ) v(group_name,sub_name,display_order) on v.group_name=g.name
-  on conflict (group_id,name) do update set code=coalesce(public.test_subgroups.code,excluded.code)
-  returning id,user_id,group_id,name
-),
-sub_all as (select s.id,s.user_id,s.group_id,s.name,g.name as group_name from public.test_subgroups s join public.test_groups g on g.id=s.group_id and g.user_id=s.user_id),
-seed_data as (
-  select * from (values
+) v(group_name,sub_name,ord) on g.name=v.group_name
+on conflict (group_id,name) do nothing;
+
+with data as (select * from (values
 ('01', 'CBC (C.C)', 'Haematology', 'Complete Blood Count', 400, 'blood'),
 ('02', 'PBF', 'Haematology', 'Peripheral Blood Film', 500, 'blood'),
 ('03', 'TC, DC, Hb% ESR', 'Haematology', 'Haematology Profile', 300, 'blood'),
@@ -176,37 +169,31 @@ seed_data as (
 ('98', 'Triple Antigen', 'Serology', 'Serology & Immunology', 1200, 'serology'),
 ('99', 'Breast Lump', 'Cytology & Histopathology', 'Histopathology', 3000, 'histopathology'),
 ('100', 'Morning Cortisol', 'Hormone', 'Adrenal & Pituitary Hormones', 1200, 'hormone')
-  ) v(code,name,group_name,subgroup_name,price,department)
-),
-inserted_tests as (
-  insert into public.test_catalog(user_id,code,name,category,price,service_type,department,active,specimen,group_id,subgroup_id,report_enabled,inventory_tracked)
-  select u.user_id,d.code,d.name,d.group_name,d.price,
-    case when d.department='ecg_invoice' then 'invoice_only' else 'lab_test' end,
-    d.department,true,
-    case when d.department='urine' then 'Urine' when d.department='stool' then 'Stool' when d.department='microbiology' then 'As specified' when d.department='cytology' then 'Tissue / aspirate' else 'Blood' end,
-    g.id,s.id,
-    d.department <> 'ecg_invoice',false
-  from users u cross join seed_data d
-  join groups_all g on g.user_id=u.user_id and g.name=d.group_name
-  join sub_all s on s.user_id=u.user_id and s.group_id=g.id and s.name=d.subgroup_name
-  where not exists (select 1 from public.test_catalog old where old.user_id=u.user_id and old.code=d.code)
-  returning id,user_id,code,name,department
-),
-test_rows as (
-  select tc.id,tc.user_id,tc.code,tc.name,tc.department
-  from public.test_catalog tc join seed_data d on d.code=tc.code and d.name=tc.name
-),
-template_seed as (
-  insert into public.lab_report_templates(user_id,test_id,title,department,active)
-  select t.user_id,t.id,t.name,
-    case when t.department='ecg_invoice' then 'imaging' else t.department end,true
-  from test_rows t
-  where t.department <> 'ecg_invoice'
-    and not exists(select 1 from public.lab_report_templates x where x.user_id=t.user_id and x.test_id=t.id)
-  returning id,user_id,test_id
-)
+) v(code,name,group_name,subgroup_name,price,department)
+insert into public.test_catalog(user_id,code,name,category,price,service_type,department,active,specimen,group_id,subgroup_id,report_enabled,inventory_tracked)
+select u.id,d.code,d.name,d.group_name,d.price,
+case when d.department='ecg_invoice' then 'invoice_only' else 'lab_test' end,
+d.department,true,
+case when d.department='urine' then 'Urine' when d.department='stool' then 'Stool' when d.department='microbiology' then 'As specified' when d.department='cytology' or d.department='histopathology' then 'Tissue / aspirate' else 'Blood' end,
+g.id,s.id,d.department <> 'ecg_invoice',false
+from auth.users u cross join data d
+join public.test_groups g on g.user_id=u.id and g.name=d.group_name
+join public.test_subgroups s on s.user_id=u.id and s.group_id=g.id and s.name=d.subgroup_name
+where not exists(select 1 from public.test_catalog old where old.user_id=u.id and old.code=d.code);
+
+-- Create a usable starter report template for each seeded laboratory test.
+-- The result field is intentionally generic; test-specific structured parameters can be added by an administrator.
+insert into public.lab_report_templates(user_id,test_id,title,department,active)
+select tc.user_id,tc.id,tc.name,tc.department,true
+from public.test_catalog tc
+where tc.code in ('01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48','49','50','51','52','53','54','55','56','57','58','59','60','61','62','63','64','65','66','67','68','69','70','71','72','73','74','75','76','77','78','79','80','81','82','83','84','85','86','87','88','89','90','91','93','94','95','96','97','98','99','100')
+and not exists(select 1 from public.lab_report_templates rt where rt.user_id=tc.user_id and rt.test_id=tc.id);
+
 insert into public.lab_report_template_fields(template_id,field_key,label,unit,reference_range,display_order)
-select ts.id,'result','Result',null,null,1 from template_seed ts
-where not exists(select 1 from public.lab_report_template_fields f where f.template_id=ts.id);
+select rt.id,'result','Result',null,null,1
+from public.lab_report_templates rt
+join public.test_catalog tc on tc.id=rt.test_id and tc.user_id=rt.user_id
+where tc.code in ('01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48','49','50','51','52','53','54','55','56','57','58','59','60','61','62','63','64','65','66','67','68','69','70','71','72','73','74','75','76','77','78','79','80','81','82','83','84','85','86','87','88','89','90','91','93','94','95','96','97','98','99','100')
+and not exists(select 1 from public.lab_report_template_fields f where f.template_id=rt.id);
 
 commit;
