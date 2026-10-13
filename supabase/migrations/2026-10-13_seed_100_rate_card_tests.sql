@@ -176,7 +176,7 @@ with data as (select * from (values
 ('98', 'Triple Antigen', 'Serology', 'Serology & Immunology', 1200, 'serology'),
 ('99', 'Breast Lump', 'Cytology & Histopathology', 'Histopathology', 3000, 'histopathology'),
 ('100', 'Morning Cortisol', 'Hormone', 'Adrenal & Pituitary Hormones', 1200, 'hormone')
-) v(code,name,group_name,subgroup_name,price,department)
+) v(code,name,group_name,subgroup_name,price,department))
 insert into public.test_catalog(user_id,code,name,category,price,service_type,department,active,specimen,group_id,subgroup_id,report_enabled,inventory_tracked)
 select u.id,d.code,d.name,d.group_name,d.price,
 case when d.department='ecg_invoice' then 'invoice_only' else 'lab_test' end,
