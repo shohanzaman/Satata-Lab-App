@@ -6,14 +6,20 @@
   function go(view){$(".view").forEach(v=>v.hidden=v.id!=="view-"+view);$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("#page-title").textContent=titles[view]||"Dashboard";closeSidebar();const m=A.modules;if(view==="patients")m.patients.load();if(view==="test-catalog")m.catalog.render();if(view==="doctors")m.doctors.render();if(view==="referrers")m.referrers.render();if(view==="results")m.results.load();if(view==="reports")m.reports.load();if(view==="reagents")m.reagents.load();}
   function init(){
     A.go=go;
+    const sidebar=$("#sidebar"), menu=$("#mobile-menu"), overlay=$("#sidebar-overlay");
+    sidebar.addEventListener("click",e=>{
+      const item=e.target.closest(".nav-item[data-view]");
+      if(!item)return;
+      e.preventDefault();
+      go(item.dataset.view);
+    });
     document.addEventListener("click",e=>{
-      const item=e.target.closest("#sidebar .nav-item[data-view]");
       const shortcut=e.target.closest("[data-go]");
-      if(item){e.preventDefault();e.stopPropagation();go(item.dataset.view);return;}
-      if(shortcut){e.preventDefault();go(shortcut.dataset.go);}
-    },true);
-    $("#mobile-menu").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();$("#sidebar").classList.contains("open")?closeSidebar():openSidebar();});
-    $("#sidebar-overlay").addEventListener("click",e=>{e.preventDefault();closeSidebar();});
+      if(shortcut){e.preventDefault();go(shortcut.dataset.go);return;}
+      if(sidebar.classList.contains("open")&&!e.target.closest("#sidebar")&&!e.target.closest("#mobile-menu"))closeSidebar();
+    });
+    menu.addEventListener("click",e=>{e.preventDefault();sidebar.classList.contains("open")?closeSidebar():openSidebar();});
+    overlay.addEventListener("click",e=>{e.preventDefault();closeSidebar();});
     document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSidebar();});
     window.addEventListener("resize",()=>{if(window.matchMedia("(min-width: 821px)").matches)closeSidebar();});
     $("#theme-toggle").addEventListener("click",()=>{document.body.classList.toggle("dark");localStorage.setItem("satata-theme",document.body.classList.contains("dark")?"dark":"light");});
