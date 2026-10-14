@@ -407,6 +407,37 @@ body.print-report-mode #lab-report-print-root .lab-report-signatures{
 .lab-report-code-qr{background:#fff!important;overflow:hidden!important}
 .lab-report-code-qr img{display:block!important;object-fit:contain!important;width:68px!important;height:68px!important}
 
+
+/* Fix subgroup frame: keep subgroup labels borderless and remove the outer frame from each subgroup's result table. Keep only row separators and column headers framed. */
+.lab-report-values.lab-report-section-table,
+body.print-report-mode #lab-report-print-root .lab-report-values.lab-report-section-table {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+.lab-report-values.lab-report-section-table tbody td,
+body.print-report-mode #lab-report-print-root .lab-report-values.lab-report-section-table tbody td {
+  border-left: 0 !important;
+  border-right: 0 !important;
+}
+.lab-report-values.lab-report-section-table tbody tr:not(.report-comment-row) td,
+body.print-report-mode #lab-report-print-root .lab-report-values.lab-report-section-table tbody tr:not(.report-comment-row) td {
+  border-top: 1px dotted #aaa !important;
+  border-bottom: 1px dotted #aaa !important;
+}
+.lab-report-values.lab-report-section-table tbody tr.report-comment-row td,
+body.print-report-mode #lab-report-print-root .lab-report-values.lab-report-section-table tbody tr.report-comment-row td {
+  border: 1px dotted #aaa !important;
+}
+.lab-report-end-report,
+body.print-report-mode #lab-report-print-root .lab-report-end-report {
+  border: 0 !important;
+  border-top: 0 !important;
+  background: transparent !important;
+}
+
 /* Subgroup headings are now outside result tables, so table borders cannot cross them. */
 .lab-report-column-header,.lab-report-section-table{
   width:100%!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important;margin:0!important;
