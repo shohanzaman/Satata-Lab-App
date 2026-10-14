@@ -21,7 +21,7 @@
     $$(".view").forEach(v=>{v.hidden=v!==target;});
     $(".nav-item[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view&&(view!=="settings"||b.dataset.settingsPage===(settingsPage||"templates"))));
     if(view==="settings")applySettingsPage(settingsPage||"templates");
-    const heading=$("#page-title");if(heading)heading.textContent=titles[view]||"Dashboard";
+    const heading=$("#page-title");if(heading)heading.textContent=view==="settings"?({templates:"Report Templates",configuration:"Report Configuration",ultrasound:"Ultrasound Signatory",application:"Application Settings"}[settingsPage||"templates"]||"Settings"):(titles[view]||"Dashboard");
     closeSidebar();
     // Navigation must succeed even if a section's data refresh fails.
     try{
