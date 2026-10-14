@@ -18,7 +18,7 @@
   function go(view,settingsPage){
     const target=$("#view-"+view);
     if(!target){A.showNotice?.("This section is not available in the current app version. Refresh the app and try again.","error");return;}
-    $(".view").forEach(v=>{v.hidden=true;});target.hidden=false;
+    $$(".view").forEach(v=>{v.hidden=true;});target.hidden=false;
     $$(".nav-item[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view&&(view!=="settings"||b.dataset.settingsPage===(settingsPage||"templates"))));
     if(view==="settings")applySettingsPage(settingsPage||"templates");
     const heading=$("#page-title");if(heading)heading.textContent=view==="settings"?({templates:"Report Templates",configuration:"Report Configuration",ultrasound:"Ultrasound Signatory",application:"Application Settings"}[settingsPage||"templates"]||"Settings"):(titles[view]||"Dashboard");
