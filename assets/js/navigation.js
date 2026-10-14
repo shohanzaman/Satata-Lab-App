@@ -31,7 +31,7 @@
       else if(view==="doctors")m.doctors?.render?.();
       else if(view==="referrers")m.referrers?.render?.();
       else if(view==="results")m.results?.load?.();
-      else if(view==="reports"||view==="ultrasound-reports"||view==="settings")m.reports?.load?.();
+      else if(view==="reports"||view==="ultrasound-reports")m.reports?.load?.();
       else if(view==="reagents")m.reagents?.load?.();
       else if(view==="dashboard")m.dashboard?.render?.();
     }catch(err){console.error("Satata navigation section refresh failed:",err);A.showNotice?.("Section opened, but its data could not refresh. Check the connection and try Refresh.","error");}
@@ -39,7 +39,10 @@
   function applySettingsPage(page){
     const allowed=["templates","configuration","ultrasound","application"];
     const selected=allowed.includes(page)?page:"templates";
-    allowed.forEach(name=>{const panel=$("#settings-page-"+name);if(panel)panel.hidden=name!==selected;});
+    // Update every settings panel explicitly; do not couple submenu rendering to report-data loading.
+    for(const name of allowed){const panel=$("#settings-page-"+name);if(panel)panel.hidden=(name!==selected);}
+    const activePanel=$("#settings-page-"+selected);
+    if(activePanel)activePanel.hidden=false;
     const labels={templates:"Report Templates",configuration:"Report Configuration",ultrasound:"Ultrasound Signatory",application:"Application Settings"};
     const heading=$("#page-title");if(heading)heading.textContent=labels[selected]||"Settings";
   }
