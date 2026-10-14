@@ -81,3 +81,24 @@ body.print-report-mode #report-preview-content .lab-report-sheet:last-child{brea
  body.print-report-mode #report-preview-content .lab-report-sheet:last-child{break-after:auto;page-break-after:auto}
  body.print-report-mode .lab-report-values .report-subgroup-row{break-after:avoid;page-break-after:avoid}
 }
+
+/* Refined reference-style report spacing and alignment. */
+.lab-report-sheet{padding:0!important;min-height:0!important;position:relative}
+.lab-report-top-spacer{height:1.5in;min-height:1.5in;width:100%}
+.lab-report-header{border-bottom:0!important;padding-bottom:0!important;margin-bottom:0!important;text-align:left!important}
+.lab-report-patient-box{text-align:left!important;margin:0 0 12px!important;align-items:start}
+.lab-report-info-grid{text-align:left!important}
+.lab-report-info-grid>div{justify-items:start!important;text-align:left!important;grid-template-columns:100px minmax(0,1fr)!important}
+.lab-report-info-grid span,.lab-report-info-grid b,.lab-report-referrer span,.lab-report-referrer b{text-align:left!important}
+.lab-report-referrer{justify-items:start!important;text-align:left!important}
+.lab-report-title{text-align:center!important;margin:12px 0 14px!important;border-bottom:2px solid #222;padding-bottom:10px}
+.lab-report-signatures{margin-top:0!important;padding-top:0!important;position:relative;min-height:42px}
+@media print{
+ @page{size:A4 portrait;margin:0.5in}
+ body.print-report-mode #report-preview-content .lab-report-sheet{padding:0!important;min-height:0!important;position:relative}
+ body.print-report-mode .lab-report-top-spacer{height:1.5in!important;min-height:1.5in!important}
+ body.print-report-mode .lab-report-patient-box{margin-bottom:10px!important}
+ body.print-report-mode .lab-report-signatures{position:fixed;left:0;right:0;bottom:0.5in;margin:0!important;padding:0 0 0!important;min-height:38px!important;background:#fff}
+ body.print-report-mode .lab-report-signatures>div{max-width:42%}
+ body.print-report-mode .lab-report-title{margin:10px 0 12px!important}
+}
