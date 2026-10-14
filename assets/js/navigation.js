@@ -30,7 +30,7 @@
       else if(view==="doctors")m.doctors?.render?.();
       else if(view==="referrers")m.referrers?.render?.();
       else if(view==="results")m.results?.load?.();
-      else if(view==="reports")m.reports?.load?.();
+      else if(view==="reports"||view==="settings")m.reports?.load?.();
       else if(view==="reagents")m.reagents?.load?.();
       else if(view==="dashboard")m.dashboard?.render?.();
     }catch(err){console.error("Satata navigation section refresh failed:",err);A.showNotice?.("Section opened, but its data could not refresh. Check the connection and try Refresh.","error");}
