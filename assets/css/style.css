@@ -237,3 +237,21 @@ body.print-report-mode .lab-report-values tbody td.report-result-cell{
  body.print-report-mode #lab-report-print-root .lab-report-values .report-subgroup-row td{border:0!important}
  body.print-invoice-mode #lab-invoice-print-root #print-invoice-sheet{display:block!important;position:static!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;overflow:visible!important;break-before:auto!important;break-after:auto!important;page-break-before:auto!important;page-break-after:auto!important;break-inside:auto!important;page-break-inside:auto!important}
 }
+
+
+/* Requested report table rules: keep the outside frame and horizontal row rules only. */
+.lab-report-values tbody td:nth-child(1){border-right:0!important}
+.lab-report-values tbody td:nth-child(3){border-left:0!important}
+.lab-report-values tbody td.report-result-cell{border-top:1px dotted #777!important;border-bottom:1px dotted #777!important;border-left:0!important;border-right:0!important;outline:0!important;box-shadow:none!important;background:#fff!important}
+.lab-report-signatures{margin-top:auto!important;padding-top:8px!important}
+.lab-report-authorized-block{margin-bottom:.5in!important;break-inside:avoid!important;page-break-inside:avoid!important}
+.lab-report-signatory-name{font-weight:800!important}
+@media print{
+ body.print-report-mode #lab-report-print-root .lab-report-sheet{display:flex!important;flex-direction:column!important;min-height:10.7in!important;height:auto!important;position:static!important;break-before:auto!important;page-break-before:auto!important;break-after:page!important;page-break-after:always!important;padding-top:var(--report-top-space,1.5in)!important;padding-right:var(--report-right-space,.5in)!important;padding-bottom:var(--report-bottom-space,.5in)!important;padding-left:var(--report-left-space,.5in)!important}
+ body.print-report-mode #lab-report-print-root .lab-report-sheet:last-child{break-after:auto!important;page-break-after:auto!important}
+ body.print-report-mode #lab-report-print-root .lab-report-signatures{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;margin-top:auto!important;padding-top:8px!important}
+ body.print-report-mode #lab-report-print-root .lab-report-authorized-block{margin-bottom:.5in!important}
+ body.print-report-mode #lab-report-print-root .lab-report-values tbody td:nth-child(1){border-right:0!important}
+ body.print-report-mode #lab-report-print-root .lab-report-values tbody td:nth-child(2){border-top:1px dotted #777!important;border-bottom:1px dotted #777!important;border-left:0!important;border-right:0!important;outline:0!important;box-shadow:none!important}
+ body.print-report-mode #lab-report-print-root .lab-report-values tbody td:nth-child(3){border-left:0!important}
+}
