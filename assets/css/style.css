@@ -124,3 +124,20 @@ body.print-report-mode #report-preview-content .lab-report-sheet:last-child{brea
  body.print-report-mode .lab-report-header,body.print-report-mode .lab-report-values{break-inside:auto!important;page-break-inside:auto!important}
  body.print-report-mode .lab-report-values tr{break-inside:avoid!important;page-break-inside:avoid!important}
 }
+
+/* Final blank-page fix: let each group report use natural content height. */
+@media print{
+ @page{size:A4 portrait;margin:8mm}
+ html,body{height:auto!important;min-height:0!important;overflow:visible!important}
+ body.print-report-mode #report-preview-dialog{position:static!important;inset:auto!important;display:block!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+ body.print-report-mode #report-preview-content{display:block!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important}
+ body.print-report-mode #report-preview-content .lab-report-sheet{display:block!important;box-sizing:border-box!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding-top:var(--report-top-space,1.5in)!important;padding-right:var(--report-right-space,.5in)!important;padding-bottom:var(--report-bottom-space,.5in)!important;padding-left:var(--report-left-space,.5in)!important;overflow:visible!important;position:static!important;break-inside:auto!important;page-break-inside:auto!important;break-after:auto!important;page-break-after:auto!important}
+ body.print-report-mode #report-preview-content .lab-report-sheet:not(:first-child){break-before:page!important;page-break-before:always!important}
+ body.print-report-mode #report-preview-content .lab-report-sheet:first-child{break-before:auto!important;page-break-before:auto!important}
+ body.print-report-mode #report-preview-content .lab-report-sheet:last-child{break-after:auto!important;page-break-after:auto!important}
+ body.print-report-mode .lab-report-top-spacer{height:0!important;min-height:0!important;position:relative!important}
+ body.print-report-mode .lab-report-signatures{display:flex!important;position:static!important;left:auto!important;right:auto!important;bottom:auto!important;min-height:0!important;margin-top:24px!important;padding-top:8px!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ body.print-report-mode .lab-report-values,body.print-report-mode .lab-report-values tbody{overflow:visible!important}
+ body.print-report-mode .lab-report-values tr{break-inside:avoid!important;page-break-inside:avoid!important}
+ body.print-report-mode #report-preview-dialog>.card-heading,body.print-report-mode #report-preview-dialog>.preview-actions{display:none!important}
+}
