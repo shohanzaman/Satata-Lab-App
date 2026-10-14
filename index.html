@@ -33,6 +33,7 @@
       <button class="nav-item settings-subitem" data-view="settings" data-settings-page="configuration"><span>⚙</span> Report Configuration</button>
       <button class="nav-item settings-subitem" data-view="settings" data-settings-page="ultrasound"><span>✎</span> Ultrasound Signatory</button>
       <button class="nav-item settings-subitem" data-view="settings" data-settings-page="application"><span>⌘</span> Application Settings</button>
+      <button class="nav-item settings-subitem" data-view="settings" data-settings-page="invoice"><span>▣</span> Invoice Settings</button>
       <div class="sidebar-footer"><span class="status-dot"></span><span id="auth-status">Not connected</span><button id="sign-out" class="text-button" hidden>Sign out</button></div>
     </aside>
     <button type="button" id="sidebar-overlay" class="sidebar-overlay" aria-label="Close menu" tabindex="-1"></button>
@@ -67,7 +68,7 @@
             <article class="card form-card"><div class="card-heading"><div><h3>Patient Information</h3><p>Fields marked * are required.</p></div><span class="step-badge">01</span></div>
               <div class="form-grid three-col">
                 <label>Patient Name *<input name="patient_name" required maxlength="150" placeholder="Enter full name"></label>
-                <label>Age<input name="age" maxlength="30" placeholder="e.g. 34 years"></label>
+                <label>Date of Birth<input name="date_of_birth" id="invoice-dob" type="date" max="2026-10-14"></label><label>Age (Years / Months / Days)<input name="age" id="invoice-age" maxlength="60" placeholder="Auto-calculated from date of birth"></label>
                 <label>Gender<select name="gender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></label>
                 <label>Mobile Number (Optional)<input name="phone" type="tel" maxlength="30" placeholder="01XXXXXXXXX"></label>
                 <label>Referring Doctor (Optional)<select name="doctor_id" id="doctor-select"><option value="">Select doctor (optional)</option></select></label>
@@ -171,7 +172,7 @@
           </article>
         </section>
         <section id="view-accounts" class="view" hidden><article class="card planned-panel"><span class="planned-icon">৳</span><h2>Accounts</h2><p>Financial reporting and expense management will be added after invoice workflows are validated.</p></article></section>
-        <section id="view-settings" class="view" hidden><div id="settings-page-application" class="settings-page" hidden>
+        <section id="view-settings" class="view" hidden><div id="settings-page-invoice" class="settings-page" hidden><article class="card"><div class="card-heading"><div><h3>Invoice Settings</h3><p>Configure the printed invoice header and footer. Settings are saved in this browser.</p></div></div><form id="invoice-settings-form" class="form-grid"><label class="span-3">Institution Name *<input id="invoice-center-name" maxlength="180" required value="maa nursing home and diagnostic center"></label><label class="span-3">Address *<input id="invoice-center-address" maxlength="250" required value="sadar hospital road Chuadanga"></label><label class="span-3">Mobile Numbers *<input id="invoice-center-mobile" maxlength="100" required value="01711-482011, 01740-959497"></label><label>Default Delivery Date<input id="invoice-delivery-date" type="date"></label><label>Default Delivery Time<input id="invoice-delivery-time" type="time"></label><label class="span-3">Custom Invoice Footer<input id="invoice-custom-footer" maxlength="500" placeholder="e.g. Please bring this invoice when collecting reports."></label><div class="span-3 form-actions"><button class="btn btn-primary" type="submit">Save Invoice Settings</button></div></form></article></div><div id="settings-page-application" class="settings-page" hidden>
 <article class="card"><div class="card-heading"><div><h3>Application Settings</h3><p>Supabase connection and session status.</p></div></div><div class="settings-row"><span>Backend</span><b>Supabase</b></div><div class="settings-row"><span>Hosting</span><b>Vercel</b></div><div class="settings-row"><span>Application language</span><b>English</b></div><div class="settings-row"><span>Database status</span><b id="settings-db-status">Not connected</b></div><p class="helper">Do not put a Supabase service_role key in frontend code. Use only the publishable/anon key with Row Level Security enabled.</p></article>
           </div>
 <div id="settings-page-ultrasound" class="settings-page" hidden>
