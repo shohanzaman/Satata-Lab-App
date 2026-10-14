@@ -176,6 +176,11 @@
         </section>
         <section id="view-reports" class="view" hidden>
           <div class="section-intro"><div><h2>Laboratory Reports</h2><p>Select one invoice to enter all billed laboratory tests together. Save reports, then print all or by subgroup.</p></div><button class="btn btn-secondary" id="refresh-lab-reports" type="button">Refresh</button></div>
+          <section class="card report-debug-card" id="report-debug-card">
+            <div class="card-heading"><div><h3>Report Diagnostics</h3><p>Check why invoices or referring doctor details are missing. Patient names and phone numbers are not included.</p></div><button class="btn btn-secondary btn-small" type="button" id="run-report-diagnostics">Check</button></div>
+            <div class="form-actions"><button class="btn btn-secondary btn-small" type="button" id="copy-report-diagnostics">Copy Debug Info</button><span class="muted" id="report-debug-status">Ready to check</span></div>
+            <textarea id="report-debug-output" rows="8" readonly placeholder="Tap Check to collect diagnostics."></textarea>
+          </section>
           <article class="card"><div class="card-heading"><div><h3>Invoice Report Entry</h3><p>Each test keeps its own template and saved result record.</p></div></div>
             <form id="lab-report-form">
               <div class="list-toolbar report-filters"><label class="date-filter-label">Report Date<input id="report-date-filter" type="date"></label><input id="report-search" type="search" placeholder="Search patient, patient ID or invoice…"><button class="btn btn-secondary" id="search-reports" type="button">Search</button></div>
