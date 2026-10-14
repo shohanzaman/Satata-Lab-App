@@ -47,11 +47,9 @@
       // Do not make Supabase data requests inside onAuthStateChange: the auth lock can
       // block those requests. Update UI synchronously, then refresh data after the callback returns.
       client.auth.onAuthStateChange((_event,session)=>{
+        // Session UI only. Data loading is owned by afterAuth() to avoid duplicate
+        // concurrent Supabase queries while auth state transitions are in progress.
         setAuthUI(session);
-        if(session)window.setTimeout(async()=>{
-          try{await window.Satata.modules.app.loadAll();await window.Satata.modules.reports?.load?.()}
-          catch(err){console.error("Post-auth data refresh failed:",err);authMessage(err.message||"Signed in, but app data could not refresh.","error")}
-        },0);
       });
     }else setAuthUI(null);
   }
