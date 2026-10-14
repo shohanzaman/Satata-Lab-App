@@ -141,3 +141,26 @@ body.print-report-mode #report-preview-content .lab-report-sheet:last-child{brea
  body.print-report-mode .lab-report-values tr{break-inside:avoid!important;page-break-inside:avoid!important}
  body.print-report-mode #report-preview-dialog>.card-heading,body.print-report-mode #report-preview-dialog>.preview-actions{display:none!important}
 }
+
+/* Sample-matched laboratory result table: crisp outer frame, balanced columns, dotted result rows. */
+.lab-report-values{width:100%!important;border-collapse:collapse!important;border-spacing:0!important;table-layout:fixed!important;margin:8px 0 12px!important;border:1.2px solid #333!important;color:#111!important;background:#fff!important;font-size:9.2pt!important;line-height:1.25!important}
+.lab-report-values thead{display:table-header-group}
+.lab-report-values thead tr{break-inside:avoid!important;page-break-inside:avoid!important}
+.lab-report-values thead th{border:1px solid #333!important;background:#fff!important;color:#111!important;font-weight:800!important;text-align:center!important;vertical-align:middle!important;padding:5px 6px!important}
+.lab-report-values thead th:nth-child(1),.lab-report-values tbody td:nth-child(1){width:30%!important}
+.lab-report-values thead th:nth-child(2),.lab-report-values tbody td:nth-child(2){width:25%!important}
+.lab-report-values thead th:nth-child(3),.lab-report-values tbody td:nth-child(3){width:45%!important}
+.lab-report-values tbody td{border:1px dotted #777!important;padding:4px 6px!important;vertical-align:middle!important;overflow-wrap:anywhere!important;background:#fff!important;color:#111!important}
+.lab-report-values tbody td:nth-child(1){text-align:left!important;font-weight:600!important}
+.lab-report-values tbody td:nth-child(2),.lab-report-values tbody td:nth-child(3){text-align:center!important}
+.lab-report-values .report-subgroup-row td{border-top:0!important;border-bottom:0!important;border-left:0!important;border-right:0!important;padding:8px 0 3px!important;font-size:10.5pt!important;font-weight:800!important;text-align:left!important;line-height:1.2!important;background:#fff!important}
+.lab-report-values .report-subgroup-row:first-child td{padding-top:6px!important}
+.lab-report-values .report-comment-row td{border:1px dotted #777!important;text-align:left!important;font-weight:400!important;padding:5px 6px!important}
+.lab-report-values .abnormal-result td{font-weight:800!important}
+@media print{
+ body.print-report-mode .lab-report-values{width:100%!important;border:1.2px solid #333!important;border-collapse:collapse!important;table-layout:fixed!important;font-size:9pt!important;margin:8px 0 12px!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-report-mode .lab-report-values thead th{border:1px solid #333!important;padding:5px 6px!important}
+ body.print-report-mode .lab-report-values tbody td{border:1px dotted #777!important;padding:4px 6px!important}
+ body.print-report-mode .lab-report-values .report-subgroup-row td{border-left:0!important;border-right:0!important;border-bottom:0!important;border-top:0!important;padding:8px 0 3px!important}
+ body.print-report-mode .lab-report-values .report-comment-row td{border:1px dotted #777!important}
+}
