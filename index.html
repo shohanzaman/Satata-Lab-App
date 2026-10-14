@@ -28,7 +28,11 @@
       <button class="nav-item" data-view="doctors"><span>✚</span> Doctors</button>
       <button class="nav-item" data-view="referrers"><span>♧</span> Local Referrers</button>
       <button class="nav-item" data-view="accounts"><span>৳</span> Accounts <em>Planned</em></button>
-      <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      <div class="nav-label">SETTINGS</div>
+      <button class="nav-item settings-subitem active" data-view="settings" data-settings-page="templates"><span>▤</span> Report Templates</button>
+      <button class="nav-item settings-subitem" data-view="settings" data-settings-page="configuration"><span>⚙</span> Report Configuration</button>
+      <button class="nav-item settings-subitem" data-view="settings" data-settings-page="ultrasound"><span>✎</span> Ultrasound Signatory</button>
+      <button class="nav-item settings-subitem" data-view="settings" data-settings-page="application"><span>⌘</span> Application Settings</button>
       <div class="sidebar-footer"><span class="status-dot"></span><span id="auth-status">Not connected</span><button id="sign-out" class="text-button" hidden>Sign out</button></div>
     </aside>
     <button type="button" id="sidebar-overlay" class="sidebar-overlay" aria-label="Close menu" tabindex="-1"></button>
@@ -165,8 +169,11 @@
           </article>
         </section>
         <section id="view-accounts" class="view" hidden><article class="card planned-panel"><span class="planned-icon">৳</span><h2>Accounts</h2><p>Financial reporting and expense management will be added after invoice workflows are validated.</p></article></section>
-        <section id="view-settings" class="view" hidden><article class="card"><div class="card-heading"><div><h3>Application Settings</h3><p>Supabase connection and session status.</p></div></div><div class="settings-row"><span>Backend</span><b>Supabase</b></div><div class="settings-row"><span>Hosting</span><b>Vercel</b></div><div class="settings-row"><span>Application language</span><b>English</b></div><div class="settings-row"><span>Database status</span><b id="settings-db-status">Not connected</b></div><p class="helper">Do not put a Supabase service_role key in frontend code. Use only the publishable/anon key with Row Level Security enabled.</p></article>
-          <article class="card"><div class="card-heading"><div><h3>Ultrasound Signatory</h3><p>Ultrasound reports use these details only; laboratory staff/technologist signature details are not printed on ultrasound reports.</p></div></div>
+        <section id="view-settings" class="view" hidden><div id="settings-page-application" class="settings-page" hidden>
+<article class="card"><div class="card-heading"><div><h3>Application Settings</h3><p>Supabase connection and session status.</p></div></div><div class="settings-row"><span>Backend</span><b>Supabase</b></div><div class="settings-row"><span>Hosting</span><b>Vercel</b></div><div class="settings-row"><span>Application language</span><b>English</b></div><div class="settings-row"><span>Database status</span><b id="settings-db-status">Not connected</b></div><p class="helper">Do not put a Supabase service_role key in frontend code. Use only the publishable/anon key with Row Level Security enabled.</p></article>
+          </div>
+<div id="settings-page-ultrasound" class="settings-page" hidden>
+<article class="card"><div class="card-heading"><div><h3>Ultrasound Signatory</h3><p>Ultrasound reports use these details only; laboratory staff/technologist signature details are not printed on ultrasound reports.</p></div></div>
             <form id="sonologist-settings-form" class="form-grid">
               <label>Sonologist Name *<input id="layout-sonologist-name" maxlength="150" placeholder="Full name of reporting sonologist" required></label>
               <label>Qualification / Registration<input id="layout-sonologist-credentials" maxlength="180" placeholder="e.g. MBBS, DMU, BMDC Reg. No."></label>
@@ -174,7 +181,9 @@
               <div class="span-3 form-actions"><button type="submit" class="btn btn-primary" id="save-sonologist-settings">Save Ultrasound Signatory</button><button type="button" class="btn btn-secondary" id="clear-sonologist-signature">Clear Sonologist Signature</button></div>
             </form>
           </article>
-          <div class="section-intro"><div><h2>Report Configuration</h2><p>Manage report layout, authorized signature, footer information and test-wise report templates here.</p></div></div>
+          </div>
+<div id="settings-page-configuration" class="settings-page" hidden>
+<div class="section-intro"><div><h2>Report Configuration</h2><p>Manage report layout, authorized signature, footer information and test-wise report templates here.</p></div></div>
           <article class="card"><div class="card-heading"><div><h3>Report Layout Settings</h3><p>Configure print spacing and which header/footer details appear. Settings are saved in this browser.</p></div></div>
             <form id="report-layout-settings" class="form-grid">
               <label>Header Blank Space (inches)<input id="layout-header-space" type="number" min="0" max="3" step="0.1" value="1.5" required></label>
@@ -197,7 +206,9 @@
               <div class="span-3 form-actions"><button class="btn btn-primary" type="submit">Save Layout Settings</button><button class="btn btn-secondary" id="reset-report-layout" type="button">Reset Defaults</button></div>
             </form>
           </article>
-          <article class="card"><div class="card-heading"><div><h3>Report Templates</h3><p>Maintain test-wise parameters and reference ranges. Use Edit to change existing templates.</p></div></div>
+          </div>
+<div id="settings-page-templates" class="settings-page">
+<article class="card"><div class="card-heading"><div><h3>Report Templates</h3><p>Maintain test-wise parameters and reference ranges. Use Edit to change existing templates.</p></div></div>
             <form id="report-template-form" class="form-grid">
               <label class="span-3">Test in Catalog *<select id="template-test-select" required><option value="">Select laboratory test…</option></select></label>
               <label>Template Title *<input id="template-title" required maxlength="150" placeholder="e.g. Complete Blood Count (CBC)"></label>
@@ -207,6 +218,7 @@
             </form>
             <div id="report-templates-list" class="table-wrap"><div class="empty-state">Sign in to load templates.</div></div>
           </article>
+</div>
 </section>
       </section>
       <footer class="app-footer">Satata Lab · Laboratory Management <span>Secure cloud workspace</span></footer>
