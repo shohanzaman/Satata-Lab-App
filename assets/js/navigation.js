@@ -15,11 +15,12 @@
     $("#sidebar")?.classList.add("open");$("#sidebar-overlay")?.classList.add("open");document.body.classList.add("sidebar-open");
     $("#mobile-menu")?.setAttribute("aria-expanded","true");
   }
-  function go(view){
+  function go(view,settingsPage){
     const target=$("#view-"+view);
     if(!target){A.showNotice?.("This section is not available in the current app version. Refresh the app and try again.","error");return;}
     $$(".view").forEach(v=>{v.hidden=v!==target;});
-    $$(".nav-item[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+    $(".nav-item[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view&&(view!=="settings"||b.dataset.settingsPage===(settingsPage||"templates"))));
+    if(view==="settings")applySettingsPage(settingsPage||"templates");
     const heading=$("#page-title");if(heading)heading.textContent=titles[view]||"Dashboard";
     closeSidebar();
     // Navigation must succeed even if a section's data refresh fails.
@@ -35,10 +36,17 @@
       else if(view==="dashboard")m.dashboard?.render?.();
     }catch(err){console.error("Satata navigation section refresh failed:",err);A.showNotice?.("Section opened, but its data could not refresh. Check the connection and try Refresh.","error");}
   }
+  function applySettingsPage(page){
+    const allowed=["templates","configuration","ultrasound","application"];
+    const selected=allowed.includes(page)?page:"templates";
+    allowed.forEach(name=>{const panel=$("#settings-page-"+name);if(panel)panel.hidden=name!==selected;});
+    const labels={templates:"Report Templates",configuration:"Report Configuration",ultrasound:"Ultrasound Signatory",application:"Application Settings"};
+    const heading=$("#page-title");if(heading)heading.textContent=labels[selected]||"Settings";
+  }
   function handleDocumentClick(e){
     const target=e.target instanceof Element?e.target:null;if(!target)return;
     const item=target.closest(".nav-item[data-view]");
-    if(item){e.preventDefault();go(item.dataset.view);return;}
+    if(item){e.preventDefault();go(item.dataset.view,item.dataset.settingsPage);return;}
     const shortcut=target.closest("[data-go]");
     if(shortcut){e.preventDefault();go(shortcut.dataset.go);return;}
     const sidebar=$("#sidebar"),menu=$("#mobile-menu");
