@@ -45,7 +45,7 @@
  const getFields=t=>fields.filter(f=>f.template_id===t?.id).sort((a,b)=>a.display_order-b.display_order);
  const getInvoice=id=>invoices.find(v=>v.id===id)||{};
  const getPatient=inv=>patients.find(p=>p.id===inv.patient_id)||{};
- function compactAge(value){const s=String(value||"").trim();const m=s.match(/^(\\d+)\\s*years?\\s*(\\d+)\\s*months?\\s*(\\d+)\\s*days?$/i);return m?`${m[1]}Y ${String(Number(m[2])).padStart(2,"0")}M ${String(Number(m[3])).padStart(2,"0")} D`:s;}
+ function compactAge(value){const s=String(value||"").trim();const m=s.match(/^(\d+)\s*years?\s*(\d+)\s*months?\s*(\d+)\s*days?$/i);return m?`${m[1]}Y ${String(Number(m[2])).padStart(2,"0")}M ${String(Number(m[3])).padStart(2,"0")} D`:s;}
  const getTest=item=>catalog.find(t=>t.id===item.test_id)||{};
  const groupName=item=>{const t=getTest(item),g=groups.find(v=>v.id===t.group_id);return g?.name||t.category||item.department||"Other tests"};
  const subgroupName=item=>{const t=getTest(item),sg=subgroups.find(s=>s.id===t.subgroup_id&&s.group_id===t.group_id);return sg?.name||""};
