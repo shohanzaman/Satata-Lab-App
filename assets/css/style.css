@@ -308,3 +308,23 @@ body.print-report-mode #lab-report-print-root .lab-report-values tbody tr.report
  body.print-report-mode #lab-report-print-root .lab-report-signatures{margin-top:auto!important;padding-top:18px!important;transform:translateY(.08in)!important}
  body.print-report-mode #lab-report-print-root .lab-report-electronic-signature{max-width:165px!important;height:36px!important;margin:8px 0 4px!important}
 }
+
+
+/* Final report-print refinements requested from the sample printout. */
+.lab-report-sheet,body.print-report-mode #lab-report-print-root .lab-report-sheet{border:0!important;outline:0!important;box-shadow:none!important;background:#fff!important}
+.lab-report-referrer,body.print-report-mode #lab-report-print-root .lab-report-referrer{border-top:0!important;padding-top:2px!important}
+.lab-report-referrer-details{display:flex!important;flex-direction:row!important;align-items:baseline!important;flex-wrap:wrap!important;column-gap:5px!important;row-gap:0!important}
+.lab-report-referrer-name{font-weight:800!important}
+.lab-report-doctor-designation{display:inline!important;font-size:8.5pt!important;font-weight:300!important;color:#555!important}
+.lab-report-doctor-specialization{display:inline!important;font-size:8.5pt!important;font-weight:800!important;color:#111!important}
+.lab-report-values,body.print-report-mode #lab-report-print-root .lab-report-values{border:1px solid #aaa!important;outline:0!important;box-shadow:none!important;border-collapse:collapse!important}
+.lab-report-values thead th,body.print-report-mode #lab-report-print-root .lab-report-values thead th{border:1px solid #aaa!important}
+.lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) td,body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) td{border-top:1px dotted #aaa!important;border-bottom:1px dotted #aaa!important;border-left:0!important;border-right:0!important;outline:0!important;box-shadow:none!important}
+.lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) td:first-child,body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) td:first-child{border-left:1px dotted #aaa!important}
+.lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) td:last-child,body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) td:last-child{border-right:1px dotted #aaa!important}
+.lab-report-values tbody tr.report-subgroup-row td,body.print-report-mode #lab-report-print-root .lab-report-values tbody tr.report-subgroup-row td{border:0!important;outline:0!important;box-shadow:none!important;background:#fff!important}
+@media print{
+ body.print-report-mode #lab-report-print-root .lab-report-sheet{border:0!important;outline:0!important;box-shadow:none!important}
+ body.print-report-mode #lab-report-print-root .lab-report-referrer{border-top:0!important}
+ body.print-report-mode #lab-report-print-root .lab-report-values{border:1px solid #aaa!important;outline:0!important;box-shadow:none!important}
+}
