@@ -68,3 +68,6 @@ body.print-report-mode #report-preview-content .lab-report-sheet:last-child{brea
  body.print-report-mode .lab-report-test-block>h3{font-size:10pt!important}
  body.print-report-mode .lab-report-signatures{margin-top:30px!important}
 }
+
+.lab-report-code-qr{width:68px;height:68px;display:flex;align-items:center;justify-content:center;background:#fff}.lab-report-code-qr img,.lab-report-code-qr canvas{max-width:68px;max-height:68px}.lab-report-code-qr.qr-fallback{font-size:12px;font-weight:800;overflow-wrap:anywhere;text-align:center}
+@media print{body.print-report-mode .lab-report-code-qr{width:68px!important;height:68px!important}body.print-report-mode .lab-report-code-qr img,body.print-report-mode .lab-report-code-qr canvas{max-width:68px!important;max-height:68px!important}}
