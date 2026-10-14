@@ -13,6 +13,9 @@
   const requireClient=()=>{if(!client)throw new Error("Supabase is not configured. Check assets/js/config.js.");if(!state.session)throw new Error("Please sign in first.");if(!navigator.onLine)throw new Error("Internet connection required. Nothing was saved.");};
   async function query(table,columns="*"){requireClient();const {data,error}=await client.from(table).select(columns);if(error)throw error;return data||[]}
   const A={$, $$, esc, money, capitalizeWords, client, configured, state, showNotice, setBusy, requireClient, query, modules:{}, register(name,mod){this.modules[name]=mod;}};
+  window.__satataReportRuntimeErrors=window.__satataReportRuntimeErrors||[];
+  window.addEventListener("error",e=>{const item={message:String(e.message||"Script error"),file:String(e.filename||"").split("/").pop(),line:e.lineno||0,column:e.colno||0};window.__satataReportRuntimeErrors.push(item);if(window.__satataReportRuntimeErrors.length>15)window.__satataReportRuntimeErrors.shift();});
+  window.addEventListener("unhandledrejection",e=>{window.__satataReportRuntimeErrors=window.__satataReportRuntimeErrors||[];window.__satataReportRuntimeErrors.push({message:String(e.reason?.message||e.reason||"Unhandled rejection")});if(window.__satataReportRuntimeErrors.length>15)window.__satataReportRuntimeErrors.shift();});
   window.Satata=A;
   window.addEventListener("online",()=>showNotice("Internet connection restored. You can retry cloud actions."));
   window.addEventListener("offline",()=>{const b=$("#connection-banner");if(b)b.hidden=false;showNotice("You're offline. Cloud actions are disabled until the connection returns.","info");});
