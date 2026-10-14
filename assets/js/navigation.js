@@ -21,7 +21,7 @@
     $$(".view").forEach(v=>{v.hidden=true;});target.hidden=false;
     $$(".nav-item[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view&&(view!=="settings"||b.dataset.settingsPage===(settingsPage||"templates"))));
     if(view==="settings")applySettingsPage(settingsPage||"templates");
-    const heading=$("#page-title");if(heading)heading.textContent=view==="settings"?({templates:"Report Templates",configuration:"Report Configuration",ultrasound:"Ultrasound Signatory",application:"Application Settings"}[settingsPage||"templates"]||"Settings"):(titles[view]||"Dashboard");
+    const heading=$("#page-title");if(heading)heading.textContent=view==="settings"?({templates:"Report Templates",configuration:"Report Configuration",ultrasound:"Ultrasound Signatory",application:"Application Settings",invoice:"Invoice Settings"}[settingsPage||"templates"]||"Settings"):(titles[view]||"Dashboard");
     closeSidebar();
     // Navigation must succeed even if a section's data refresh fails.
     try{
@@ -37,13 +37,13 @@
     }catch(err){console.error("Satata navigation section refresh failed:",err);A.showNotice?.("Section opened, but its data could not refresh. Check the connection and try Refresh.","error");}
   }
   function applySettingsPage(page){
-    const allowed=["templates","configuration","ultrasound","application"];
+    const allowed=["templates","configuration","ultrasound","application","invoice"];
     const selected=allowed.includes(page)?page:"templates";
     // Update every settings panel explicitly; do not couple submenu rendering to report-data loading.
     for(const name of allowed){const panel=$("#settings-page-"+name);if(panel)panel.hidden=(name!==selected);}
     const activePanel=$("#settings-page-"+selected);
     if(activePanel)activePanel.hidden=false;
-    const labels={templates:"Report Templates",configuration:"Report Configuration",ultrasound:"Ultrasound Signatory",application:"Application Settings"};
+    const labels={templates:"Report Templates",configuration:"Report Configuration",ultrasound:"Ultrasound Signatory",application:"Application Settings",invoice:"Invoice Settings"};
     const heading=$("#page-title");if(heading)heading.textContent=labels[selected]||"Settings";
   }
   function handleDocumentClick(e){
