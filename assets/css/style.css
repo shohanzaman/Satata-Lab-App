@@ -266,3 +266,10 @@ body.dark{--bg:#101a25;--surface:#172534;--surface-2:#1c2b3b;--text:#e6edf5;--mu
 .btn-printed{background:#18794e!important;border-color:#18794e!important;color:#fff!important;box-shadow:0 0 0 1px #18794e22}
 .btn-printed::after{content:"";}
 .ultrasound-signatory{margin-left:auto!important;min-width:220px!important}
+
+
+/* Settings submenu: clear hierarchy and scalable nested pages. */
+.settings-subitem{padding-left:18px!important;font-size:12px!important;border-radius:8px!important;margin:1px 0!important}
+.settings-subitem>span{font-size:15px!important;width:18px!important}
+.settings-subitem.active{background:#ffffff20!important;box-shadow:inset 3px 0 #7dd3fc!important;color:#fff!important}
+.settings-page[hidden]{display:none!important}
