@@ -217,3 +217,23 @@ body.print-report-mode #report-preview-content .lab-report-sheet:last-child{brea
 body.print-report-mode .lab-report-values tbody td.report-result-cell{
  border:0!important;border-color:transparent!important;outline:0!important;box-shadow:none!important;background:transparent!important;
 }
+
+/* Print only the dedicated cloned page; avoids modal/top-layer and hidden-shell pagination bugs. */
+@media print{
+ body.print-report-mode> :not(#lab-report-print-root),
+ body.print-invoice-mode> :not(#lab-invoice-print-root){display:none!important}
+ body.print-report-mode #lab-report-print-root,
+ body.print-invoice-mode #lab-invoice-print-root{display:block!important;visibility:visible!important;position:static!important;float:none!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#111!important}
+ body.print-report-mode #lab-report-print-root *,
+ body.print-invoice-mode #lab-invoice-print-root *{visibility:visible!important}
+ body.print-report-mode #lab-report-print-root .lab-report-sheet{display:block!important;position:static!important;box-sizing:border-box!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding-top:var(--report-top-space,1.5in)!important;padding-right:var(--report-right-space,.5in)!important;padding-bottom:var(--report-bottom-space,.5in)!important;padding-left:var(--report-left-space,.5in)!important;overflow:visible!important;break-before:auto!important;page-break-before:auto!important;break-after:page!important;page-break-after:always!important;break-inside:auto!important;page-break-inside:auto!important}
+ body.print-report-mode #lab-report-print-root .lab-report-sheet:last-child{break-after:auto!important;page-break-after:auto!important}
+ body.print-report-mode #lab-report-print-root .lab-report-top-spacer{height:0!important;min-height:0!important}
+ body.print-report-mode #lab-report-print-root .lab-report-signatures{display:flex!important;position:static!important;margin-top:24px!important;padding-top:8px!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ body.print-report-mode #lab-report-print-root .lab-report-values{width:100%!important;border:1px solid #333!important;border-collapse:collapse!important}
+ body.print-report-mode #lab-report-print-root .lab-report-values thead th{border-top:1px solid #333!important;border-bottom:1px solid #333!important;border-left:0!important;border-right:0!important}
+ body.print-report-mode #lab-report-print-root .lab-report-values tbody td{border-top:1px dotted #777!important;border-bottom:1px dotted #777!important;border-left:0!important;border-right:0!important}
+ body.print-report-mode #lab-report-print-root .lab-report-values tbody td.report-result-cell{border:0!important;outline:0!important;box-shadow:none!important}
+ body.print-report-mode #lab-report-print-root .lab-report-values .report-subgroup-row td{border:0!important}
+ body.print-invoice-mode #lab-invoice-print-root #print-invoice-sheet{display:block!important;position:static!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;overflow:visible!important;break-before:auto!important;break-after:auto!important;page-break-before:auto!important;page-break-after:auto!important;break-inside:auto!important;page-break-inside:auto!important}
+}
