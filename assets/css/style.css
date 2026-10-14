@@ -492,3 +492,24 @@ body.print-report-mode #lab-report-print-root .lab-report-values.lab-report-sect
 body.dark .consumables-picker{background:linear-gradient(135deg,var(--surface),var(--surface-2))}
 body.dark .consumables-checkbox-grid label:has(input:checked){background:#1a3547}
 @media(max-width:520px){.consumables-picker{padding:13px 10px 11px}.consumables-checkbox-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.consumables-checkbox-grid label{padding:10px 8px;font-size:11px;gap:7px;overflow-wrap:anywhere}.consumables-checkbox-grid input[type=checkbox]{width:17px;height:17px;min-width:17px;min-height:17px}}
+
+/* FINAL OVERRIDE: subgroup headings are outside their result tables; those tables must never draw a left/right frame in screen preview or print. */
+.lab-report-values.lab-report-section-table,
+body.print-report-mode #lab-report-print-root table.lab-report-values.lab-report-section-table {
+  border: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.lab-report-values.lab-report-section-table tbody td,
+body.print-report-mode #lab-report-print-root table.lab-report-values.lab-report-section-table tbody td,
+.lab-report-values.lab-report-section-table tbody td:first-child,
+.lab-report-values.lab-report-section-table tbody td:last-child,
+body.print-report-mode #lab-report-print-root table.lab-report-values.lab-report-section-table tbody td:first-child,
+body.print-report-mode #lab-report-print-root table.lab-report-values.lab-report-section-table tbody td:last-child {
+  border-left: 0 !important;
+  border-right: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
