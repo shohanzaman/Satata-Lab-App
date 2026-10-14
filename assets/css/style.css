@@ -35,7 +35,7 @@ body.print-report-mode #report-preview-content .lab-report-sheet:last-child{brea
 .lab-report-sheet{background:#fff;color:#111;padding:10mm;min-height:250mm;font-family:Arial,Helvetica,sans-serif;font-size:10pt;line-height:1.25}
 .lab-report-brand{text-align:center;font-size:21pt;font-weight:800;letter-spacing:.8px;color:#111}
 .lab-report-subtitle{text-align:center;font-size:9pt;margin-bottom:10px}
-.lab-report-patient-box{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:5px 10px;border:1.4px solid #555;padding:7px;margin:10px 0 18px}
+.lab-report-patient-box{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:5px 12px;border:1.4px solid #555;padding:7px;margin:10px 0 18px}
 .lab-report-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px}
 .lab-report-info-grid>div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:5px;align-items:start}
 .lab-report-info-grid span,.lab-report-referrer span{white-space:nowrap}
@@ -57,7 +57,7 @@ body.print-report-mode #report-preview-content .lab-report-sheet:last-child{brea
 .lab-report-signatures{display:flex;justify-content:space-between;gap:30px;margin-top:48px;padding-top:12px;font-size:9pt;break-inside:avoid;page-break-inside:avoid}
 .lab-report-signatures>div{display:flex;flex-direction:column;min-width:35%;gap:3px}
 .lab-report-signatures>div:last-child{text-align:left}
-@media(max-width:650px){.lab-report-sheet{padding:12px}.lab-report-info-grid{grid-template-columns:1fr}.lab-report-info-grid>div{grid-template-columns:92px 1fr}.lab-report-patient-box{grid-template-columns:minmax(0,1fr) 60px}.lab-report-referrer{grid-template-columns:92px 1fr}.lab-report-signatures{gap:12px;font-size:8pt}}
+@media(max-width:650px){.lab-report-sheet{padding:12px}.lab-report-info-grid{grid-template-columns:1fr}.lab-report-info-grid>div{grid-template-columns:92px minmax(0,1fr)}.lab-report-patient-box{grid-template-columns:minmax(0,1fr) 92px;gap:5px 10px}.lab-report-referrer{grid-column:1/-1;grid-template-columns:92px minmax(0,1fr)}.lab-report-signatures{gap:12px;font-size:8pt}}
 @media print{
  body.print-report-mode #report-preview-content .lab-report-sheet{padding:0!important;min-height:0!important;font-size:9pt!important;color:#111!important}
  body.print-report-mode .lab-report-brand{font-size:19pt!important}
@@ -69,8 +69,8 @@ body.print-report-mode #report-preview-content .lab-report-sheet:last-child{brea
  body.print-report-mode .lab-report-signatures{margin-top:30px!important}
 }
 
-.lab-report-code-qr{width:68px;height:68px;display:flex;align-items:center;justify-content:center;background:#fff}.lab-report-code-qr img,.lab-report-code-qr canvas{max-width:68px;max-height:68px}.lab-report-code-qr.qr-fallback{font-size:12px;font-weight:800;overflow-wrap:anywhere;text-align:center}
-@media print{body.print-report-mode .lab-report-code-qr{width:68px!important;height:68px!important}body.print-report-mode .lab-report-code-qr img,body.print-report-mode .lab-report-code-qr canvas{max-width:68px!important;max-height:68px!important}}
+.lab-report-code-qr{width:84px;height:84px;min-width:84px;min-height:84px;display:flex;align-items:center;justify-content:center;background:#fff;flex:0 0 84px}.lab-report-code-qr img,.lab-report-code-qr canvas{display:block;width:84px;height:84px;max-width:84px;max-height:84px;object-fit:contain}.lab-report-code-qr.qr-fallback{font-size:12px;font-weight:800;overflow-wrap:anywhere;text-align:center}
+@media print{body.print-report-mode .lab-report-patient-box{grid-template-columns:minmax(0,1fr) 96px!important;gap:5px 12px!important}body.print-report-mode .lab-report-code,body.print-report-mode .lab-report-code-qr{width:84px!important;height:84px!important;min-width:84px!important;min-height:84px!important}body.print-report-mode .lab-report-code-qr img,body.print-report-mode .lab-report-code-qr canvas{display:block!important;width:84px!important;height:84px!important;max-width:84px!important;max-height:84px!important;visibility:visible!important;opacity:1!important;object-fit:contain!important}}
 
 /* Group-wise laboratory report: subgroup headings live inside one shared results table. */
 .lab-report-values .report-subgroup-row td{font-size:11pt;font-weight:800;text-align:left;background:#fff;padding:8px 6px 4px;border-left:0;border-right:0;border-top:1px dotted #777}
@@ -405,7 +405,7 @@ body.print-report-mode #lab-report-print-root .lab-report-signatures{
 /* Do not print a caption under the QR; keep QR graphic visible. */
 .lab-report-code small{display:none!important}
 .lab-report-code-qr{background:#fff!important;overflow:hidden!important}
-.lab-report-code-qr img{display:block!important;object-fit:contain!important;width:68px!important;height:68px!important}
+.lab-report-code-qr img{display:block!important;object-fit:contain!important;width:84px!important;height:84px!important}
 
 
 /* Fix subgroup frame: keep subgroup labels borderless and remove the outer frame from each subgroup's result table. Keep only row separators and column headers framed. */
@@ -467,8 +467,8 @@ body.print-report-mode #lab-report-print-root .lab-report-values.lab-report-sect
   font-weight:800!important;line-height:1.2!important;break-after:avoid!important;page-break-after:avoid!important;
 }
 .lab-report-section-table td{box-sizing:border-box!important}
-.lab-report-code-qr{display:flex!important;align-items:center!important;justify-content:center!important;width:68px!important;height:68px!important;min-width:68px!important;min-height:68px!important;flex:0 0 68px!important}
-.lab-report-code-qr canvas,.lab-report-code-qr img{display:block!important;visibility:visible!important;opacity:1!important;width:68px!important;height:68px!important;max-width:68px!important;max-height:68px!important;object-fit:contain!important}
+.lab-report-code-qr{display:flex!important;align-items:center!important;justify-content:center!important;width:84px!important;height:84px!important;min-width:68px!important;min-height:68px!important;flex:0 0 68px!important}
+.lab-report-code-qr canvas,.lab-report-code-qr img{display:block!important;visibility:visible!important;opacity:1!important;width:84px!important;height:84px!important;max-width:84px!important;max-height:84px!important;object-fit:contain!important}
 .lab-report-referrer{display:grid!important}
 @media print{
  body.print-report-mode #lab-report-print-root .report-subgroup-heading{border:0!important;box-shadow:none!important;background:#fff!important}
