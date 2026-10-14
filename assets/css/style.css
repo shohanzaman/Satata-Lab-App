@@ -281,3 +281,30 @@ body.dark{--bg:#101a25;--surface:#172534;--surface-2:#1c2b3b;--text:#e6edf5;--mu
 .report-filters>input[type=search]{flex:1;min-width:210px}
 .report-filters .btn{white-space:nowrap}
 @media(max-width:640px){.report-filters{display:grid;grid-template-columns:1fr 1fr}.report-filters>input[type=search]{grid-column:1/-1;min-width:0}.report-filters .btn{grid-column:1/-1;width:100%}}
+
+
+/* Report print refinements: distinct table frame, outlined result rows, borderless subgroup labels. */
+.lab-report-referrer-details{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
+.lab-report-doctor-designation{display:block;font-size:8.5pt;font-weight:400;line-height:1.25;color:#222;overflow-wrap:anywhere}
+.lab-report-values{border:2px solid #333!important;outline:1px solid #333!important;outline-offset:0!important}
+.lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) td,
+body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) td{
+  border-top:1px solid #333!important;border-bottom:1px solid #333!important;
+  border-left:0!important;border-right:0!important;
+}
+.lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) td:first-child,
+body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) td:first-child{border-left:1px solid #333!important}
+.lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) td:last-child,
+body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) td:last-child{border-right:1px solid #333!important}
+.lab-report-values tbody tr.report-subgroup-row td,
+body.print-report-mode #lab-report-print-root .lab-report-values tbody tr.report-subgroup-row td{border:0!important;outline:0!important;box-shadow:none!important;background:#fff!important;padding-top:9px!important;padding-bottom:4px!important}
+.lab-report-values tbody tr.report-comment-row td,
+body.print-report-mode #lab-report-print-root .lab-report-values tbody tr.report-comment-row td{border:1px dotted #777!important}
+.lab-report-signatures{margin-top:auto!important;padding-top:18px!important;transform:translateY(.08in)}
+.lab-report-electronic-signature{max-width:165px!important;height:36px!important;margin:8px 0 4px!important}
+.lab-report-signature-placeholder{margin:12px 0 4px!important}
+@media print{
+ body.print-report-mode #lab-report-print-root .lab-report-values{border:2px solid #333!important;outline:1px solid #333!important}
+ body.print-report-mode #lab-report-print-root .lab-report-signatures{margin-top:auto!important;padding-top:18px!important;transform:translateY(.08in)!important}
+ body.print-report-mode #lab-report-print-root .lab-report-electronic-signature{max-width:165px!important;height:36px!important;margin:8px 0 4px!important}
+}
