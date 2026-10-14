@@ -107,6 +107,7 @@
               <label>Reference Range<input name="reference_range" maxlength="120" placeholder="Lab-approved reference range"></label>
               <label id="result-machine-field" hidden>Analyzer / Machine Name<input name="machine_name" maxlength="150" placeholder="e.g. Mindray BS-200"></label>
               <label class="span-3">Notes<textarea name="notes" rows="2" maxlength="1000" placeholder="Optional technical notes"></textarea></label>
+              <label class="span-3" id="result-stock-override-wrap" hidden><input type="checkbox" id="result-stock-override" name="stock_override" value="true"> Sure to add — save result even though required reagent stock is insufficient</label>
               <div class="span-3 form-actions"><button class="btn btn-primary" id="save-result" type="submit">Save Result</button></div>
             </form>
           </article>
@@ -148,6 +149,22 @@
             <div id="reagent-recipes-table" class="table-wrap"><div class="empty-state">Sign in to load recipes.</div></div>
           </article>
           <article class="card"><div class="card-heading"><div><h3>Current Stock</h3><p>On-hand quantity is calculated from all reagent batches.</p></div></div><div id="reagent-stock-table" class="table-wrap"><div class="empty-state">Sign in to load reagent stock.</div></div></article>
+          <article class="card"><div class="card-heading"><div><h3>Additional / Outside Test Usage</h3><p>Record reagent consumption for an additional test that is not linked to a regular invoice. Shortages require explicit confirmation.</p></div></div>
+            <form id="reagent-additional-usage-form" class="form-grid three-col">
+              <label>Usage Date *<input name="usage_date" id="additional-usage-date" type="date" required></label>
+              <label>Additional / Outside Test Name *<input name="test_name" maxlength="150" required placeholder="Test performed outside regular invoice"></label>
+              <label>Reagent / Consumable *<select name="reagent_id" id="additional-usage-reagent" required><option value="">Select reagent</option></select></label>
+              <label>Quantity Used *<input name="quantity" type="number" min="0.001" step="0.001" required></label>
+              <label>Patient / External Reference<input name="patient_or_reference" maxlength="150" placeholder="Optional ID or reference"></label>
+              <label class="span-3">Notes<input name="notes" maxlength="500"></label>
+              <label class="span-3" id="additional-usage-override-wrap" hidden><input type="checkbox" id="additional-usage-override" name="stock_override" value="true"> Sure to add — record usage despite insufficient stock</label>
+              <div class="span-3 form-actions"><button class="btn btn-primary" type="submit" id="save-additional-usage">Record Additional Usage</button></div>
+            </form>
+          </article>
+          <article class="card"><div class="card-heading"><div><h3>Date-wise Reagent / Test History</h3><p>Review regular test deductions and additional/outside test usage for a selected date range.</p></div><button class="btn btn-secondary" type="button" id="refresh-reagent-history">Refresh</button></div>
+            <div class="form-grid three-col"><label>From Date<input type="date" id="reagent-history-from"></label><label>To Date<input type="date" id="reagent-history-to"></label><label>Test / Reference Search<input type="search" id="reagent-history-search" placeholder="Test name or reference"></label></div>
+            <div id="reagent-history-table" class="table-wrap"><div class="empty-state">Select a date range or refresh to load history.</div></div>
+          </article>
           <article class="card"><div class="card-heading"><div><h3>Stock Movement Ledger</h3><p>Receipts and automatic test consumption are recorded for traceability.</p></div></div><div id="reagent-movements-table" class="table-wrap"><div class="empty-state">Sign in to load stock movements.</div></div></article>
         </section>
         <section id="view-reports" class="view" hidden>
