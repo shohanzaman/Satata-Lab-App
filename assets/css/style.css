@@ -406,3 +406,26 @@ body.print-report-mode #lab-report-print-root .lab-report-signatures{
 .lab-report-code small{display:none!important}
 .lab-report-code-qr{background:#fff!important;overflow:hidden!important}
 .lab-report-code-qr img{display:block!important;object-fit:contain!important;width:68px!important;height:68px!important}
+
+/* Subgroup headings are now outside result tables, so table borders cannot cross them. */
+.lab-report-column-header,.lab-report-section-table{
+  width:100%!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important;margin:0!important;
+}
+.lab-report-column-header th{border:1px solid #666!important}
+.report-subgroup-heading{
+  display:block!important;width:100%!important;box-sizing:border-box!important;
+  margin:0!important;padding:8px 0 3px!important;background:#fff!important;color:#111!important;
+  border:0!important;outline:0!important;box-shadow:none!important;font-size:10.5pt!important;
+  font-weight:800!important;line-height:1.2!important;break-after:avoid!important;page-break-after:avoid!important;
+}
+.lab-report-section-table td{box-sizing:border-box!important}
+.lab-report-code-qr{display:flex!important;align-items:center!important;justify-content:center!important;width:68px!important;height:68px!important;min-width:68px!important;min-height:68px!important;flex:0 0 68px!important}
+.lab-report-code-qr canvas,.lab-report-code-qr img{display:block!important;visibility:visible!important;opacity:1!important;width:68px!important;height:68px!important;max-width:68px!important;max-height:68px!important;object-fit:contain!important}
+.lab-report-referrer{display:grid!important}
+@media print{
+ body.print-report-mode #lab-report-print-root .report-subgroup-heading{border:0!important;box-shadow:none!important;background:#fff!important}
+ body.print-report-mode #lab-report-print-root .lab-report-column-header,
+ body.print-report-mode #lab-report-print-root .lab-report-section-table{border-collapse:separate!important;border-spacing:0!important}
+ body.print-report-mode #lab-report-print-root .lab-report-code-qr canvas,
+ body.print-report-mode #lab-report-print-root .lab-report-code-qr img{display:block!important;visibility:visible!important;opacity:1!important}
+}
