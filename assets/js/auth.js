@@ -44,7 +44,15 @@
     $("#sign-out").addEventListener("click",async()=>{if(client)await client.auth.signOut();setAuthUI(null)});
     if(client){
       client.auth.getSession().then(({data,error})=>{if(error)authMessage(error.message,"error");return afterAuth(data.session)}).catch(err=>authMessage(err.message||"Could not read session.","error"));
-      client.auth.onAuthStateChange((_event,session)=>{setAuthUI(session);if(session){window.Satata.modules.app.loadAll();window.Satata.modules.reports?.load?.()}});
+      // Do not make Supabase data requests inside onAuthStateChange: the auth lock can
+      // block those requests. Update UI synchronously, then refresh data after the callback returns.
+      client.auth.onAuthStateChange((_event,session)=>{
+        setAuthUI(session);
+        if(session)window.setTimeout(async()=>{
+          try{await window.Satata.modules.app.loadAll();await window.Satata.modules.reports?.load?.()}
+          catch(err){console.error("Post-auth data refresh failed:",err);authMessage(err.message||"Signed in, but app data could not refresh.","error")}
+        },0);
+      });
     }else setAuthUI(null);
   }
   A.register("auth",{init,setAuthUI});
