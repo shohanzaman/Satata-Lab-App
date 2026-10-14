@@ -71,3 +71,13 @@ body.print-report-mode #report-preview-content .lab-report-sheet:last-child{brea
 
 .lab-report-code-qr{width:68px;height:68px;display:flex;align-items:center;justify-content:center;background:#fff}.lab-report-code-qr img,.lab-report-code-qr canvas{max-width:68px;max-height:68px}.lab-report-code-qr.qr-fallback{font-size:12px;font-weight:800;overflow-wrap:anywhere;text-align:center}
 @media print{body.print-report-mode .lab-report-code-qr{width:68px!important;height:68px!important}body.print-report-mode .lab-report-code-qr img,body.print-report-mode .lab-report-code-qr canvas{max-width:68px!important;max-height:68px!important}}
+
+/* Group-wise laboratory report: subgroup headings live inside one shared results table. */
+.lab-report-values .report-subgroup-row td{font-size:11pt;font-weight:800;text-align:left;background:#fff;padding:8px 6px 4px;border-left:0;border-right:0;border-top:1px dotted #777}
+.lab-report-values .report-comment-row td{font-size:9pt;font-weight:400;text-align:left}
+@media print{
+ @page{size:A4 portrait;margin:8mm}
+ body.print-report-mode #report-preview-content .lab-report-sheet{break-after:page;page-break-after:always;min-height:0!important}
+ body.print-report-mode #report-preview-content .lab-report-sheet:last-child{break-after:auto;page-break-after:auto}
+ body.print-report-mode .lab-report-values .report-subgroup-row{break-after:avoid;page-break-after:avoid}
+}
