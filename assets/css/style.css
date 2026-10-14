@@ -339,3 +339,15 @@ body.print-report-mode #lab-report-print-root .lab-report-values tbody tr.report
 /* Print: subgroup headings must visually break table borders at both sides. */
 .lab-report-values tbody tr.report-subgroup-row,body.print-report-mode #lab-report-print-root .lab-report-values tbody tr.report-subgroup-row{border:0!important;outline:0!important;box-shadow:none!important;}
 .lab-report-values tbody tr.report-subgroup-row>td,body.print-report-mode #lab-report-print-root .lab-report-values tbody tr.report-subgroup-row>td,.lab-report-values tbody tr.report-subgroup-row>td:first-child,.lab-report-values tbody tr.report-subgroup-row>td:last-child,body.print-report-mode #lab-report-print-root .lab-report-values tbody tr.report-subgroup-row>td:first-child,body.print-report-mode #lab-report-print-root .lab-report-values tbody tr.report-subgroup-row>td:last-child{border:0!important;border-left:0!important;border-right:0!important;border-top:0!important;border-bottom:0!important;outline:0!important;box-shadow:inset 3px 0 0 #fff,inset -3px 0 0 #fff!important;background:#fff!important;}
+
+/* Subgroup heading is a label, not a bordered table row. Hide table frame and cell borders behind it in screen and print output. */
+.lab-report-values tbody tr.report-subgroup-row,
+.lab-report-values tbody tr.report-subgroup-row > td,
+body.print-report-mode #lab-report-print-root .lab-report-values tbody tr.report-subgroup-row,
+body.print-report-mode #lab-report-print-root .lab-report-values tbody tr.report-subgroup-row > td {
+  border: 0 !important;
+  border-color: #fff !important;
+  outline: 0 !important;
+  box-shadow: inset 4px 0 0 #fff, inset -4px 0 0 #fff !important;
+  background: #fff !important;
+}
