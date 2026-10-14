@@ -11,7 +11,7 @@
     if(!session)authMessage(configured&&client?"Supabase configuration loaded. Enter your email and password, then create the owner account.":"Supabase client did not initialize. Check config.js and the Supabase JS library.","info");
     if(!client){$("#auth-panel").hidden=false;$("#app-content").hidden=true}
   };
-  async function afterAuth(session){setAuthUI(session);if(session)await window.Satata.modules.app.loadAll();}
+  async function afterAuth(session){setAuthUI(session);if(session){await window.Satata.modules.app.loadAll();await window.Satata.modules.reports?.load?.();}}
   function init(){
     $("#auth-form").addEventListener("submit",async e=>{
       e.preventDefault();
@@ -44,7 +44,7 @@
     $("#sign-out").addEventListener("click",async()=>{if(client)await client.auth.signOut();setAuthUI(null)});
     if(client){
       client.auth.getSession().then(({data,error})=>{if(error)authMessage(error.message,"error");return afterAuth(data.session)}).catch(err=>authMessage(err.message||"Could not read session.","error"));
-      client.auth.onAuthStateChange((_event,session)=>{setAuthUI(session);if(session)window.Satata.modules.app.loadAll()});
+      client.auth.onAuthStateChange((_event,session)=>{setAuthUI(session);if(session){window.Satata.modules.app.loadAll();window.Satata.modules.reports?.load?.()}});
     }else setAuthUI(null);
   }
   A.register("auth",{init,setAuthUI});
