@@ -355,3 +355,9 @@ body.print-report-mode #lab-report-print-root .lab-report-values tbody tr.report
 /* Report title must not draw an extra underline across the report table. */
 .lab-report-title,body.print-report-mode #lab-report-print-root .lab-report-title{text-decoration:none!important;border:0!important;box-shadow:none!important;margin-bottom:10px!important}
 .lab-report-values,body.print-report-mode #lab-report-print-root .lab-report-values{margin-top:0!important}
+
+/* Cloned print documents must never remain visible in normal app navigation. */
+body:not(.print-invoice-mode):not(.print-report-mode) #lab-invoice-print-root,
+body:not(.print-invoice-mode):not(.print-report-mode) #lab-report-print-root{display:none!important}
+body.print-invoice-mode #lab-invoice-print-root,
+body.print-report-mode #lab-report-print-root{display:block}
