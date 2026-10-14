@@ -194,3 +194,26 @@ body.print-report-mode #report-preview-content .lab-report-sheet:last-child{brea
  body.print-report-mode .lab-report-values tbody td.report-result-cell{border-left:0!important;border-right:0!important;text-align:center!important}
  body.print-report-mode .lab-report-values .report-result-unit{display:inline!important;margin-left:5px!important;white-space:nowrap!important}
 }
+
+/* Print isolation: visibility:hidden keeps the whole application in document flow and creates blank pages.
+   Remove the app shell from print layout and print only the active preview dialog. */
+@media print{
+ @page{size:auto;margin:0}
+ body.print-report-mode,body.print-invoice-mode{display:block!important;position:static!important;width:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;margin:0!important;padding:0!important;background:#fff!important}
+ body.print-report-mode #app,body.print-invoice-mode #app,
+ body.print-report-mode .app-shell,body.print-invoice-mode .app-shell,
+ body.print-report-mode .app-layout,body.print-invoice-mode .app-layout{display:none!important}
+ body.print-report-mode> :not(#report-preview-dialog),
+ body.print-invoice-mode> :not(#invoice-preview-dialog){display:none!important}
+ body.print-report-mode #report-preview-dialog,body.print-invoice-mode #invoice-preview-dialog{display:block!important;position:static!important;inset:auto!important;float:none!important;clear:both!important;visibility:visible!important;width:100%!important;height:auto!important;min-height:0!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
+ body.print-report-mode #report-preview-dialog *,body.print-invoice-mode #invoice-preview-dialog *{visibility:visible!important}
+ body.print-report-mode #report-preview-content,body.print-invoice-mode #invoice-preview-content{display:block!important;position:static!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important}
+ body.print-report-mode #report-preview-content .lab-report-sheet{break-after:page!important;page-break-after:always!important;break-inside:auto!important;page-break-inside:auto!important}
+ body.print-report-mode #report-preview-content .lab-report-sheet:last-child{break-after:auto!important;page-break-after:auto!important}
+ body.print-invoice-mode #print-invoice-sheet{break-after:auto!important;page-break-after:auto!important;break-inside:auto!important;page-break-inside:auto!important}
+}
+/* Make the complete Result cell border invisible, not just its left/right edges. */
+.lab-report-values tbody td.report-result-cell,
+body.print-report-mode .lab-report-values tbody td.report-result-cell{
+ border:0!important;border-color:transparent!important;outline:0!important;box-shadow:none!important;background:transparent!important;
+}
