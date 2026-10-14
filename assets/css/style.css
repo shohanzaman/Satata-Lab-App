@@ -255,3 +255,14 @@ body.print-report-mode .lab-report-values tbody td.report-result-cell{
  body.print-report-mode #lab-report-print-root .lab-report-values tbody td:nth-child(2){border-top:1px dotted #777!important;border-bottom:1px dotted #777!important;border-left:0!important;border-right:0!important;outline:0!important;box-shadow:none!important}
  body.print-report-mode #lab-report-print-root .lab-report-values tbody td:nth-child(3){border-left:0!important}
 }
+
+
+/* Warm cream application surfaces improve text contrast without changing report print paper. */
+:root{--bg:#f5f0e5;--surface:#fffaf0;--surface-2:#f8f1e4;--line:#ded5c5;--text:#252d35;--muted:#626f7d}
+.card,.stat-card,.auth-panel,.dialog:not(.invoice-preview-dialog){background:var(--surface)}
+.form-grid input,.form-grid select,.form-grid textarea,.list-toolbar input,.search-box,.test-search-row select{background:#fffdf7;color:var(--text)}
+.data-table th{background:#eee5d5;color:#263442}
+body.dark{--bg:#101a25;--surface:#172534;--surface-2:#1c2b3b;--text:#e6edf5;--muted:#9aabbd;--line:#2a3a4b}
+.btn-printed{background:#18794e!important;border-color:#18794e!important;color:#fff!important;box-shadow:0 0 0 1px #18794e22}
+.btn-printed::after{content:"";}
+.ultrasound-signatory{margin-left:auto!important;min-width:220px!important}
