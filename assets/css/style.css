@@ -361,3 +361,48 @@ body:not(.print-invoice-mode):not(.print-report-mode) #lab-invoice-print-root,
 body:not(.print-invoice-mode):not(.print-report-mode) #lab-report-print-root{display:none!important}
 body.print-invoice-mode #lab-invoice-print-root,
 body.print-report-mode #lab-report-print-root{display:block}
+
+/* Definitive report print fixes: subgroup labels have no visible table side edges. */
+.lab-report-values .report-subgroup-row,
+.lab-report-values .report-subgroup-row > td,
+body.print-report-mode #lab-report-print-root .lab-report-values .report-subgroup-row,
+body.print-report-mode #lab-report-print-root .lab-report-values .report-subgroup-row > td{
+  border:0!important;
+  border-left:1px solid #fff!important;
+  border-right:1px solid #fff!important;
+  border-top:1px solid #fff!important;
+  border-bottom:1px solid #fff!important;
+  outline:0!important;
+  box-shadow:inset 5px 0 0 #fff,inset -5px 0 0 #fff!important;
+  background:#fff!important;
+}
+/* End Report is a text marker only; remove the horizontal rule above it. */
+.lab-report-end-report,
+body.print-report-mode #lab-report-print-root .lab-report-end-report{
+  border:0!important;
+  border-top:0!important;
+  box-shadow:none!important;
+  padding-top:5px!important;
+  margin-top:14px!important;
+  text-align:center!important;
+  font-weight:800!important;
+}
+/* Keep signatory at the bottom of each report page, after all result rows. */
+body.print-report-mode #lab-report-print-root .lab-report-sheet{
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:10.7in!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+body.print-report-mode #lab-report-print-root .lab-report-signatures{
+  margin-top:auto!important;
+  padding-top:36px!important;
+  flex-shrink:0!important;
+  break-inside:avoid!important;
+  page-break-inside:avoid!important;
+}
+/* Do not print a caption under the QR; keep QR graphic visible. */
+.lab-report-code small{display:none!important}
+.lab-report-code-qr{background:#fff!important;overflow:hidden!important}
+.lab-report-code-qr img{display:block!important;object-fit:contain!important;width:68px!important;height:68px!important}
