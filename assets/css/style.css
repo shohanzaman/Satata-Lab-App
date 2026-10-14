@@ -30,3 +30,41 @@ body.dark{color-scheme:dark;--bg:#101a25;--surface:#172534;--surface-2:#1c2b3b;-
 body.print-report-mode #report-preview-content .lab-report-sheet{break-after:page;page-break-after:always}
 body.print-report-mode #report-preview-content .lab-report-sheet:last-child{break-after:auto;page-break-after:auto}
 @media(max-width:520px){.report-test-card{padding:12px}.report-test-heading{flex-direction:column}.report-print-actions{flex-direction:column}.report-print-actions .btn{width:100%}}
+
+/* Diagnostic report layout based on the supplied reference template. */
+.lab-report-sheet{background:#fff;color:#111;padding:10mm;min-height:250mm;font-family:Arial,Helvetica,sans-serif;font-size:10pt;line-height:1.25}
+.lab-report-brand{text-align:center;font-size:21pt;font-weight:800;letter-spacing:.8px;color:#111}
+.lab-report-subtitle{text-align:center;font-size:9pt;margin-bottom:10px}
+.lab-report-patient-box{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:5px 10px;border:1.4px solid #555;padding:7px;margin:10px 0 18px}
+.lab-report-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px}
+.lab-report-info-grid>div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:5px;align-items:start}
+.lab-report-info-grid span,.lab-report-referrer span{white-space:nowrap}
+.lab-report-info-grid b,.lab-report-referrer b{font-weight:700;overflow-wrap:anywhere}
+.lab-report-code{border:1px solid #333;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;text-align:center}
+.lab-report-code strong{font-size:27px;letter-spacing:1px;border:3px solid #111;padding:2px 5px;line-height:1}
+.lab-report-code small{font-size:7pt;margin-top:4px;overflow-wrap:anywhere}
+.lab-report-referrer{grid-column:1/-1;display:grid;grid-template-columns:100px 1fr;gap:5px;border-top:1px solid #bbb;padding-top:5px}
+.lab-report-title{text-align:center;text-decoration:underline;text-underline-offset:3px;font-size:17pt;line-height:1.2;margin:16px 0 18px;font-weight:800}
+.lab-report-test-block{margin:0 0 12px;break-inside:auto;page-break-inside:auto}
+.lab-report-test-block>h3{font-size:12pt;font-weight:800;margin:12px 0 5px}
+.lab-report-values{width:100%;border-collapse:collapse;font-size:9.5pt;margin:4px 0 10px}
+.lab-report-values th,.lab-report-values td{border:1px solid #666;padding:5px 7px;text-align:left;vertical-align:top}
+.lab-report-values th{font-size:10pt;text-align:center;font-weight:800}
+.lab-report-values th:first-child{width:43%}.lab-report-values th:nth-child(2){width:24%}.lab-report-values th:last-child{width:33%}
+.lab-report-values tr.abnormal-result td{font-weight:700}
+.report-unit{font-weight:400}
+.lab-report-notes{margin:8px 0;font-size:9pt}
+.lab-report-signatures{display:flex;justify-content:space-between;gap:30px;margin-top:48px;padding-top:12px;font-size:9pt;break-inside:avoid;page-break-inside:avoid}
+.lab-report-signatures>div{display:flex;flex-direction:column;min-width:35%;gap:3px}
+.lab-report-signatures>div:last-child{text-align:left}
+@media(max-width:650px){.lab-report-sheet{padding:12px}.lab-report-info-grid{grid-template-columns:1fr}.lab-report-info-grid>div{grid-template-columns:92px 1fr}.lab-report-patient-box{grid-template-columns:minmax(0,1fr) 60px}.lab-report-referrer{grid-template-columns:92px 1fr}.lab-report-signatures{gap:12px;font-size:8pt}}
+@media print{
+ body.print-report-mode #report-preview-content .lab-report-sheet{padding:0!important;min-height:0!important;font-size:9pt!important;color:#111!important}
+ body.print-report-mode .lab-report-brand{font-size:19pt!important}
+ body.print-report-mode .lab-report-title{font-size:15pt!important;margin:12px 0!important}
+ body.print-report-mode .lab-report-patient-box{margin:8px 0 12px!important;padding:6px!important}
+ body.print-report-mode .lab-report-values{font-size:8.5pt!important}
+ body.print-report-mode .lab-report-values th,body.print-report-mode .lab-report-values td{padding:4px 5px!important}
+ body.print-report-mode .lab-report-test-block>h3{font-size:10pt!important}
+ body.print-report-mode .lab-report-signatures{margin-top:30px!important}
+}
