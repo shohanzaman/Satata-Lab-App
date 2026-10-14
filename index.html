@@ -151,6 +151,7 @@
           <div class="section-intro"><div><h2>Laboratory Reports</h2><p>Select one invoice to enter all billed laboratory tests together. Save reports, then print all or by subgroup.</p></div><button class="btn btn-secondary" id="refresh-lab-reports" type="button">Refresh</button></div>
           <article class="card"><div class="card-heading"><div><h3>Invoice Report Entry</h3><p>Each test keeps its own template and saved result record.</p></div></div>
             <form id="lab-report-form">
+              <div class="list-toolbar report-filters"><label class="date-filter-label">Report Date<input id="report-date-filter" type="date"></label><input id="report-search" type="search" placeholder="Search patient, patient ID or invoice…"><button class="btn btn-secondary" id="search-reports" type="button">Search</button></div>
               <div class="form-grid"><label class="span-3">Patient / Invoice *<select id="report-invoice-select" required><option value="">Loading invoices…</option></select></label></div>
               <div id="report-invoice-tests"><div class="empty-state">Select a patient invoice to load all its laboratory tests.</div></div>
               <div id="report-print-actions" class="form-actions report-print-actions"></div>
@@ -162,6 +163,7 @@
           <div class="section-intro"><div><h2>Ultrasound Reports</h2><p>Enter ultrasound report parameters and print from this dedicated section. Ultrasound reports show only the sonologist's name and signature.</p></div><button class="btn btn-secondary" id="refresh-ultrasound-reports" type="button">Refresh</button></div>
           <article class="card"><div class="card-heading"><div><h3>Ultrasound Report Entry</h3><p>Select an invoice containing ultrasound services.</p></div></div>
             <form id="ultrasound-report-form">
+              <div class="list-toolbar report-filters"><label class="date-filter-label">Report Date<input id="ultrasound-report-date-filter" type="date"></label><input id="ultrasound-report-search" type="search" placeholder="Search patient, patient ID or invoice…"><button class="btn btn-secondary" id="search-ultrasound-reports" type="button">Search</button></div>
               <div class="form-grid"><label class="span-3">Patient / Invoice *<select id="ultrasound-invoice-select" required><option value="">Loading ultrasound invoices…</option></select></label></div>
               <div id="ultrasound-report-tests"><div class="empty-state">Select an ultrasound invoice to load its report fields.</div></div>
               <div id="ultrasound-report-actions" class="form-actions report-print-actions"></div>
