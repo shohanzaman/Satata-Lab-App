@@ -9,10 +9,10 @@
   const reagentById=id=>reagents.find(r=>r.id===id)||{};
   const testById=id=>tests.find(t=>t.id===id)||{};
   function renderSelectors(){
-    const batch=$("#batch-reagent"),recipeReagent=$("#recipe-reagent"),recipeTest=$("#recipe-test");
+    const batch=$("#batch-reagent"),recipeReagent=$("#recipe-reagent"),recipeTest=$("#recipe-test"),additional=$("#additional-usage-reagent");
     batch.innerHTML='<option value="">Select reagent</option>'+reagents.filter(r=>r.active).map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+' · '+esc(unitLabel(r.unit))+'</option>').join("");
     recipeReagent.innerHTML='<option value="">Select reagent</option>'+reagents.filter(r=>r.active).map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+' · '+esc(deptLabel(r.department))+' · '+esc(unitLabel(r.unit))+'</option>').join("");
-    recipeTest.innerHTML='<option value="">Select diagnostic test</option>'+tests.filter(t=>t.active&&t.service_type==="lab_test").map(t=>'<option value="'+esc(t.id)+'">'+esc(t.name)+' · '+esc(deptLabel(t.department))+'</option>').join("");
+    recipeTest.innerHTML='<option value="">Select diagnostic test</option>'+tests.filter(t=>t.active&&t.service_type==="lab_test").map(t=>'<option value="'+esc(t.id)+'">'+esc(t.name)+' · '+esc(deptLabel(t.department))+'</option>').join("");if(additional)additional.innerHTML='<option value="">Select reagent</option>'+reagents.filter(r=>r.active).map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+' · '+esc(unitLabel(r.unit))+'</option>').join("");
   }
   function renderStock(){
     const rows=reagents.map(r=>{const total=totalFor(r.id),available=availableFor(r.id),low=available<=Number(r.low_stock_threshold||0);return '<tr><td><b>'+esc(r.name)+'</b><small>'+esc(r.notes||"")+'</small></td><td>'+esc(deptLabel(r.department))+'</td><td>'+esc(unitLabel(r.unit))+'</td><td>'+esc(total.toFixed(3).replace(/\.000$/,""))+'</td><td>'+esc(available.toFixed(3).replace(/\.000$/,""))+'</td><td>'+esc(Number(r.low_stock_threshold||0))+' '+esc(unitLabel(r.unit))+'</td><td><span class="pill">'+(low?'Low stock':'In stock')+'</span></td></tr>'}).join("");
@@ -39,7 +39,7 @@
       ]);
       for(const q of qs)if(q.error)throw q.error;
       [reagents,batches,recipes,tests,movements]=qs.map(q=>q.data||[]);
-      renderSelectors();renderStock();renderRecipes();renderMovements();
+      renderSelectors();renderStock();renderRecipes();renderMovements();await loadHistory();
     }catch(err){
       const msg=err.message||"Could not load reagent inventory.";
       ["#reagent-stock-table","#reagent-recipes-table","#reagent-movements-table"].forEach(sel=>$(sel).innerHTML='<div class="empty-state">Inventory is not ready: '+esc(msg)+'. Run the reagent migration once, then refresh.</div>');
@@ -84,11 +84,40 @@
   async function disableRecipe(id){
     try{requireClient();const r=recipes.find(x=>x.id===id);if(!r)return;if(!confirm("Disable this consumption recipe? Historical stock movements will remain unchanged."))return;const q=await client.from("reagent_test_recipes").update({active:false}).eq("id",id);if(q.error)throw q.error;await load();showNotice("Recipe disabled; stock history retained.")}catch(err){showNotice(err.message||"Could not disable recipe.","error")}
   }
+  
+  async function saveAdditionalUsage(e){
+    e.preventDefault();const form=e.currentTarget,btn=$("#save-additional-usage");
+    try{
+      requireClient();const f=new FormData(form),testName=String(f.get("test_name")||"").trim(),reagentId=String(f.get("reagent_id")||""),quantity=Number(f.get("quantity")),override=$("#additional-usage-override").checked;
+      if(!testName||!reagentId||!Number.isFinite(quantity)||quantity<=0)throw new Error("Enter test name, reagent and a positive quantity.");
+      setBusy(btn,true,"Recording usage…");
+      const q=await client.rpc("record_reagent_additional_usage",{p_usage_date:String(f.get("usage_date")||new Date().toISOString().slice(0,10)),p_test_name:testName,p_patient_or_reference:String(f.get("patient_or_reference")||"").trim()||null,p_reagent_id:reagentId,p_quantity:quantity,p_stock_override:override,p_notes:String(f.get("notes")||"").trim()||null});
+      if(q.error){if(/LOW STOCK|needs .* more unit/i.test(q.error.message||""))$("#additional-usage-override-wrap").hidden=false;throw q.error;}
+      form.reset();form.elements.usage_date.value=new Date().toISOString().slice(0,10);$("#additional-usage-override-wrap").hidden=true;$("#additional-usage-override").checked=false;await load();showNotice("Additional/outside test usage recorded and stock ledger updated.");
+    }catch(err){showNotice(err.message||"Could not record additional usage.","error")}finally{setBusy(btn,false)}
+  }
+  async function loadHistory(){
+    if(!client||!state.session)return;
+    const from=$("#reagent-history-from").value,to=$("#reagent-history-to").value,search=($("#reagent-history-search").value||"").trim().toLowerCase();
+    try{
+      const [u,m]=await Promise.all([
+        client.from("reagent_additional_usage").select("id,usage_date,test_name,patient_or_reference,reagent_id,quantity,unit,stock_override,notes,created_at").order("usage_date",{ascending:false}).limit(500),
+        client.from("reagent_stock_movements").select("id,reagent_id,batch_id,movement_type,quantity_delta,unit,reference_table,reference_id,note,created_at").order("created_at",{ascending:false}).limit(500)
+      ]);
+      if(u.error)throw u.error;if(m.error)throw m.error;
+      const usage=(u.data||[]).filter(x=>(!from||x.usage_date>=from)&&(!to||x.usage_date<=to)&&(!search||[x.test_name,x.patient_or_reference,x.notes].join(" ").toLowerCase().includes(search))).map(x=>({date:x.usage_date,name:x.test_name,ref:x.patient_or_reference||"—",reagent:reagentById(x.reagent_id).name||"Reagent",qty:x.quantity,unit:x.unit,source:"Additional / Outside Test",note:(x.stock_override?"Stock shortage acknowledged. ":"")+(x.notes||"")}));
+      const movement=(m.data||[]).filter(x=>(!from||x.created_at.slice(0,10)>=from)&&(!to||x.created_at.slice(0,10)<=to)&&(!search||[x.note,x.reference_id,x.reference_table].join(" ").toLowerCase().includes(search))).map(x=>({date:x.created_at.slice(0,10),name:x.note||x.reference_table||x.movement_type,ref:x.reference_id||"—",reagent:reagentById(x.reagent_id).name||"Reagent",qty:x.quantity_delta,unit:x.unit,source:x.reference_table==="lab_results"?"Regular Test":"Stock Ledger",note:x.movement_type}));
+      const rows=[...usage,...movement].sort((a,b)=>b.date.localeCompare(a.date));
+      $("#reagent-history-table").innerHTML=rows.length?'<table class="data-table"><thead><tr><th>Date</th><th>Test / Activity</th><th>Patient / Reference</th><th>Reagent</th><th>Quantity (+/-)</th><th>Source</th><th>Notes</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.ref)+'</td><td>'+esc(x.reagent)+'</td><td>'+esc(Number(x.qty))+' '+esc(unitLabel(x.unit))+'</td><td>'+esc(x.source)+'</td><td>'+esc(x.note||"—")+'</td></tr>').join("")+'</tbody></table>':'<div class="empty-state">No reagent/test history found for this date range.</div>';
+    }catch(err){$("#reagent-history-table").innerHTML='<div class="empty-state">Could not load history: '+esc(err.message||"Unknown error")+'. Apply the additional usage migration, then refresh.</div>'}
+  }
+
   function init(){
-    const today=new Date().toISOString().slice(0,10);$("#reagent-batch-form").elements.received_date.value=today;
+    const today=new Date().toISOString().slice(0,10);$("#reagent-batch-form").elements.received_date.value=today;$("#additional-usage-date").value=today;$("#reagent-history-from").value=today;$("#reagent-history-to").value=today;
     $("#reagent-form").elements.department.addEventListener("change",e=>{const d=e.target.value,u=$("#reagent-form").elements.unit;u.innerHTML=d==="serology"?'<option value="drop">Drop</option><option value="piece">Piece</option>':d==="biochemistry"?'<option value="microliter">Microliter (µL)</option>':d==="other"?'<option value="piece">Piece</option><option value="microliter">Microliter (µL)</option><option value="drop">Drop</option>':'<option value="piece">Piece / Kit</option>'});
     $("#reagent-form").addEventListener("submit",saveReagent);$("#reagent-batch-form").addEventListener("submit",receiveBatch);$("#reagent-recipe-form").addEventListener("submit",saveRecipe);$("#refresh-reagents").addEventListener("click",load);
     $("#reagent-recipes-table").addEventListener("click",e=>{const b=e.target.closest("[data-disable-recipe]");if(b)disableRecipe(b.dataset.disableRecipe)});
+    $("#reagent-additional-usage-form").addEventListener("submit",saveAdditionalUsage);$("#refresh-reagent-history").addEventListener("click",loadHistory);$("#reagent-history-from").addEventListener("change",loadHistory);$("#reagent-history-to").addEventListener("change",loadHistory);$("#reagent-history-search").addEventListener("input",()=>{clearTimeout(window.__satataReagentHistoryTimer);window.__satataReagentHistoryTimer=setTimeout(loadHistory,250)});$("#additional-usage-date").value=today;
 
   }
   A.register("reagents",{init,load});
