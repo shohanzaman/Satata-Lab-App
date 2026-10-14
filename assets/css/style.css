@@ -351,3 +351,7 @@ body.print-report-mode #lab-report-print-root .lab-report-values tbody tr.report
   box-shadow: inset 4px 0 0 #fff, inset -4px 0 0 #fff !important;
   background: #fff !important;
 }
+
+/* Report title must not draw an extra underline across the report table. */
+.lab-report-title,body.print-report-mode #lab-report-print-root .lab-report-title{text-decoration:none!important;border:0!important;box-shadow:none!important;margin-bottom:10px!important}
+.lab-report-values,body.print-report-mode #lab-report-print-root .lab-report-values{margin-top:0!important}
