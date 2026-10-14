@@ -79,7 +79,7 @@
  const content='<table class="lab-report-values lab-report-column-header"><thead><tr><th>Test</th><th>Result</th><th>Reference Value</th></tr></thead></table>'+bodySections+'<div class="lab-report-end-report">★★★END REPORT★★★</div>';
  const date=inv.created_at?new Date(inv.created_at).toLocaleDateString("en-GB"):"—",printed=new Date().toLocaleString("en-GB",{dateStyle:"short",timeStyle:"short"});
  const brand=layout.showCenterName&&layout.centerName?'<div class="lab-report-configured-brand">'+esc(layout.centerName)+'</div>':"";
- const doctorDegree=doctor.degree||"";
+ const doctorDegree=doctor.degree||"";if(window.localStorage?.getItem("satataReportDoctorDebug")==="1"){console.info("[Satata report doctor diagnostic]",{invoiceId:inv.id,invoiceNo:inv.invoice_no,patientId:p.id,patientDoctorId:p.doctor_id??null,invoiceDoctorId:inv.doctor_id??null,referringDoctorId:inv.referring_doctor_id??null,resolvedDoctorId:doctorId,doctorFound:!!doctor.id,doctorName:doctor.name??null,doctorCount:reportDoctors.length,previewHasReferrer:!!((doctor.name||doctorDegree||doctor.specialization))});}
  const doctorSpecialization=doctor.specialization||"";
  const referrer=(doctor.name||doctorDegree||doctorSpecialization)?'<div class="lab-report-referrer"><span>Ref Doctors</span><div class="lab-report-referrer-details"><b class="lab-report-referrer-name">'+esc(doctor.name||"—")+'</b>'+(doctorDegree?'<small class="lab-report-doctor-designation">'+esc(doctorDegree)+'</small>':"")+(doctorSpecialization?'<b class="lab-report-doctor-specialization">('+esc(doctorSpecialization)+')</b>':"")+'</div></div>':"";
  const prepared=mode==="ultrasound"?"":(layout.showPrepared?'<div><b>Prepared By</b><span>Laboratory Staff</span><span>Signature: __________________</span></div>':"");
