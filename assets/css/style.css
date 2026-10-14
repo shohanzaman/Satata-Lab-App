@@ -429,3 +429,18 @@ body.print-report-mode #lab-report-print-root .lab-report-signatures{
  body.print-report-mode #lab-report-print-root .lab-report-code-qr canvas,
  body.print-report-mode #lab-report-print-root .lab-report-code-qr img{display:block!important;visibility:visible!important;opacity:1!important}
 }
+
+/* Preview UX fix: make test search results easy to tap on mobile and polish consumables. */
+.test-picker .test-options{z-index:30;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.test-picker .test-options .test-option{min-height:54px;cursor:pointer;touch-action:manipulation}
+.test-picker .test-options .test-option:active{background:var(--surface-2);border-color:var(--primary)}
+.consumables-picker{border:1px solid var(--line);border-radius:14px;padding:15px 14px 13px;margin:16px 0 0;min-width:0;background:linear-gradient(135deg,var(--surface),var(--surface-2))}
+.consumables-picker legend{padding:0 7px;font-size:12px;font-weight:750;color:var(--text);letter-spacing:.1px}
+.consumables-checkbox-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:4px}
+.consumables-checkbox-grid label{display:flex;align-items:center;gap:9px;min-width:0;border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:11px 10px;font-size:12px;font-weight:600;color:var(--text);line-height:1.35;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.consumables-checkbox-grid label:has(input:checked){border-color:var(--primary);background:#eaf6ff;box-shadow:0 0 0 2px #1677b812}
+.consumables-checkbox-grid input[type=checkbox]{width:18px;height:18px;min-width:18px;min-height:18px;margin:0;accent-color:var(--primary)}
+.consumables-picker .helper{display:block;margin-top:10px}
+body.dark .consumables-picker{background:linear-gradient(135deg,var(--surface),var(--surface-2))}
+body.dark .consumables-checkbox-grid label:has(input:checked){background:#1a3547}
+@media(max-width:520px){.consumables-picker{padding:13px 10px 11px}.consumables-checkbox-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.consumables-checkbox-grid label{padding:10px 8px;font-size:11px;gap:7px;overflow-wrap:anywhere}.consumables-checkbox-grid input[type=checkbox]{width:17px;height:17px;min-width:17px;min-height:17px}}
