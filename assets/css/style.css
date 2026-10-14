@@ -527,3 +527,19 @@ body.print-report-mode #lab-report-print-root table.lab-report-values.lab-report
 .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) td:nth-child(3),
 body.print-report-mode #report-preview-content .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) td:nth-child(3),
 body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) td:nth-child(3){text-align:right!important;}
+
+/* Final report header QR alignment: square QR flush with patient-box top/right inner edges. */
+.lab-report-patient-box{position:relative!important;grid-template-columns:minmax(0,1fr) 92px!important;column-gap:10px!important;padding:0 0 7px 7px!important;align-items:start!important}
+.lab-report-patient-box>.lab-report-code{width:92px!important;height:92px!important;min-width:92px!important;min-height:92px!important;box-sizing:border-box!important;margin:0!important;padding:3px!important;align-self:start!important;justify-self:end!important;border:0!important}
+.lab-report-patient-box>.lab-report-code>.lab-report-code-qr{display:flex!important;align-items:center!important;justify-content:center!important;width:92px!important;height:92px!important;min-width:92px!important;min-height:92px!important;flex:0 0 92px!important;box-sizing:border-box!important;margin:0!important;padding:0!important;overflow:hidden!important}
+.lab-report-patient-box>.lab-report-code>.lab-report-code-qr img,
+.lab-report-patient-box>.lab-report-code>.lab-report-code-qr canvas{display:block!important;width:92px!important;height:92px!important;max-width:92px!important;max-height:92px!important;object-fit:contain!important}
+.lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row)>td.report-result-cell .report-result-unit{margin-left:4px!important}
+@media print{
+ body.print-report-mode #lab-report-print-root .lab-report-patient-box{grid-template-columns:minmax(0,1fr) 98px!important;padding:0 0 6px 6px!important;column-gap:10px!important}
+ body.print-report-mode #lab-report-print-root .lab-report-patient-box>.lab-report-code{width:98px!important;height:98px!important;min-width:98px!important;min-height:98px!important;margin:0!important;padding:3px!important}
+ body.print-report-mode #lab-report-print-root .lab-report-patient-box>.lab-report-code>.lab-report-code-qr,
+ body.print-report-mode #lab-report-print-root .lab-report-patient-box>.lab-report-code>.lab-report-code-qr img,
+ body.print-report-mode #lab-report-print-root .lab-report-patient-box>.lab-report-code>.lab-report-code-qr canvas{width:92px!important;height:92px!important;min-width:92px!important;min-height:92px!important;max-width:92px!important;max-height:92px!important;flex:0 0 92px!important}
+ body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row)>td.report-result-cell .report-result-unit{margin-left:4px!important}
+}
