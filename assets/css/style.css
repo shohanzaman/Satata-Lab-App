@@ -185,3 +185,12 @@ body.print-report-mode #report-preview-content .lab-report-sheet:last-child{brea
  body.print-report-mode .lab-report-electronic-signature{max-width:190px!important;height:44px!important;object-fit:contain!important}
  body.print-report-mode .lab-report-values tr{break-inside:avoid!important;page-break-inside:avoid!important}
 }
+
+/* Result column: visually remove internal cell borders; keep value and unit together. */
+.lab-report-values tbody td.report-result-cell{border-left:0!important;border-right:0!important;display:table-cell!important;text-align:center!important;white-space:normal!important}
+.lab-report-values .report-result-value{display:inline;font-weight:inherit}
+.lab-report-values .report-result-unit{display:inline;margin-left:5px;font-size:.95em;white-space:nowrap}
+@media print{
+ body.print-report-mode .lab-report-values tbody td.report-result-cell{border-left:0!important;border-right:0!important;text-align:center!important}
+ body.print-report-mode .lab-report-values .report-result-unit{display:inline!important;margin-left:5px!important;white-space:nowrap!important}
+}
