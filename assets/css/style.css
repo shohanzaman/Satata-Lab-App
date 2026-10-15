@@ -848,3 +848,14 @@ body.print-report-mode #lab-report-print-root .fixed-usg-breast {
 /* Report Template catalog search */
 #template-test-search{width:100%;display:block;margin:0 0 14px;}
 #template-test-search:focus{border-color:var(--primary,#45b1e6);outline:2px solid color-mix(in srgb,var(--primary,#45b1e6) 20%,transparent);outline-offset:1px;}
+
+
+/* Report Templates error-detection panel */
+.report-diagnostic-card{margin-top:20px;padding:16px;border:1px solid var(--border,#31485b);border-radius:14px;background:var(--surface,rgba(15,31,44,.55))}
+.report-diagnostic-card>summary{cursor:pointer;list-style:revert;padding:4px 0 10px;color:var(--text,#e5edf5)}
+.report-diagnostic-card>summary strong{font-size:1rem}
+.report-diagnostic-card .report-diagnostic-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+.report-diagnostic-card .checkbox-label{display:flex;align-items:center;gap:8px}
+#report-debug-status{margin:8px 0}
+#report-debug-output{display:block;width:100%;max-width:100%;min-height:220px;box-sizing:border-box;padding:12px;border:1px solid var(--border,#31485b);border-radius:10px;background:var(--input-bg,#0d1d29);color:var(--text,#e5edf5);font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow:auto;text-transform:none}
+@media(max-width:600px){.report-diagnostic-card{padding:12px}.report-diagnostic-card .report-diagnostic-actions>*{max-width:100%}#report-debug-output{font-size:11px;min-height:190px}}
