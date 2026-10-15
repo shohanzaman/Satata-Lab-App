@@ -48,6 +48,9 @@ declare
 begin
   v_item_id := case when tg_op='DELETE' then old.id else new.id end;
   v_uid := case when tg_op='DELETE' then old.user_id else new.user_id end;
+  if tg_op='UPDATE' and old.test_id is not distinct from new.test_id
+     and old.quantity is not distinct from new.quantity
+     and old.service_type is not distinct from new.service_type then return new; end if;
 
   -- Reverse any earlier invoice-item consumption first. Restock the exact batches originally used.
   for v_recipe in
