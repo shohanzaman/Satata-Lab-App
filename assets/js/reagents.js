@@ -3,6 +3,10 @@
   const A=window.Satata,{ $,esc,money,state,client,showNotice,setBusy,requireClient }=A;
   let reagents=[],batches=[],recipes=[],tests=[],movements=[];
   const unitLabel=u=>({piece:"piece",microliter:"µL",drop:"drop"}[u]||u||"—");
+  const todayISO=()=>new Date().toISOString().slice(0,10);
+  const daysUntil=date=>date?Math.ceil((new Date(date+"T00:00:00")-new Date(todayISO()+"T00:00:00"))/86400000):null;
+  const fmtQty=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:3});
+  const batchCostPerUnit=b=>Number(b.quantity_received)>0?Number(b.purchase_cost||0)/Number(b.quantity_received):0;
   const deptLabel=d=>({blood:"Haematology",biochemistry:"Biochemistry",serology:"Serology",hormone:"Hormone",other:"Other"}[d]||d||"—");
   const totalFor=id=>batches.filter(b=>b.reagent_id===id).reduce((n,b)=>n+Number(b.quantity_remaining||0),0);
   const availableFor=id=>batches.filter(b=>b.reagent_id===id&&(!b.expiry_date||b.expiry_date>=new Date().toISOString().slice(0,10))).reduce((n,b)=>n+Number(b.quantity_remaining||0),0);
@@ -62,7 +66,7 @@
     e.preventDefault();const form=e.currentTarget,btn=$("#save-reagent-batch");
     try{
       requireClient();const f=new FormData(form),reagentId=String(f.get("reagent_id")||"");if(!reagentById(reagentId).id)throw new Error("Select a valid reagent.");
-      const quantity=Number(f.get("quantity_received")),cost=Number(f.get("purchase_cost")||0);if(!Number.isFinite(quantity)||quantity<=0)throw new Error("Quantity must be greater than zero.");
+      const quantity=Number(f.get("quantity_received")),cost=Number(f.get("purchase_cost")||0);if(!Number.isFinite(quantity)||quantity<=0)throw new Error("Quantity must be greater than zero.");if(!Number.isFinite(cost)||cost<0)throw new Error("Purchase cost cannot be negative.");
       const expiry=String(f.get("expiry_date")||"")||null;if(expiry&&expiry<String(f.get("received_date")||new Date().toISOString().slice(0,10)))throw new Error("Expiry date cannot be earlier than received date.");
       setBusy(btn,true,"Receiving stock…");
       const q=await client.rpc("receive_reagent_batch",{p_reagent_id:reagentId,p_batch_no:String(f.get("batch_no")||"").trim(),p_received_date:String(f.get("received_date")||"")||null,p_expiry_date:expiry,p_quantity:quantity,p_purchase_cost:cost,p_supplier:String(f.get("supplier")||"").trim()||null,p_notes:String(f.get("notes")||"").trim()||null});
@@ -115,6 +119,10 @@
   function init(){
     const today=new Date().toISOString().slice(0,10);$("#reagent-batch-form").elements.received_date.value=today;$("#additional-usage-date").value=today;$("#reagent-history-from").value=today;$("#reagent-history-to").value=today;
     $("#reagent-form").elements.department.addEventListener("change",e=>{const d=e.target.value,u=$("#reagent-form").elements.unit;u.innerHTML=d==="serology"?'<option value="drop">Drop</option><option value="piece">Piece</option>':d==="biochemistry"?'<option value="microliter">Microliter (µL)</option>':d==="other"?'<option value="piece">Piece</option><option value="microliter">Microliter (µL)</option><option value="drop">Drop</option>':'<option value="piece">Piece / Kit</option>'});
+    const batchForm=$("#reagent-batch-form");
+    const updateBatchEstimate=()=>{const q=Number(batchForm.elements.quantity_received.value),c=Number(batchForm.elements.purchase_cost.value);const el=$("#batch-cost-estimate");if(el)el.textContent=q>0&&c>=0?"Estimated cost per "+unitLabel(reagentById(batchForm.elements.reagent_id.value).unit)+": ৳ "+(c/q).toFixed(4):"Enter quantity and total purchase cost to calculate unit cost.";};
+    ["quantity_received","purchase_cost","reagent_id"].forEach(n=>batchForm.elements[n].addEventListener("input",updateBatchEstimate));
+    batchForm.elements.reagent_id.addEventListener("change",updateBatchEstimate);
     $("#reagent-form").addEventListener("submit",saveReagent);$("#reagent-batch-form").addEventListener("submit",receiveBatch);$("#reagent-recipe-form").addEventListener("submit",saveRecipe);$("#refresh-reagents").addEventListener("click",load);
     $("#reagent-recipes-table").addEventListener("click",e=>{const b=e.target.closest("[data-disable-recipe]");if(b)disableRecipe(b.dataset.disableRecipe)});
     $("#reagent-additional-usage-form").addEventListener("submit",saveAdditionalUsage);$("#refresh-reagent-history").addEventListener("click",loadHistory);$("#reagent-history-from").addEventListener("change",loadHistory);$("#reagent-history-to").addEventListener("change",loadHistory);$("#reagent-history-search").addEventListener("input",()=>{clearTimeout(window.__satataReagentHistoryTimer);window.__satataReagentHistoryTimer=setTimeout(loadHistory,250)});$("#additional-usage-date").value=today;
