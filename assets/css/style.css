@@ -806,3 +806,14 @@ body.print-report-mode #lab-report-print-root .fixed-usg-pregnancy,
 body.print-report-mode #lab-report-print-root .fixed-usg-breast {
   line-height: 1.8 !important;
 }
+
+/* Preserve the exact casing entered for laboratory units and reference ranges. */
+#catalog-form input[name="unit"],
+#catalog-form input[name="reference_range"] {
+  text-transform: none !important;
+  autocapitalize: off;
+}
+#template-fields-input {
+  text-transform: none !important;
+  autocapitalize: off;
+}
