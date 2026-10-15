@@ -608,3 +608,127 @@ body,button,input,select,textarea{font-family:"Roboto",Arial,sans-serif}
 .existing-patient-option small{display:block;opacity:.75;margin-top:3px}
 .selected-existing-patient{padding:12px;margin:10px 0;border:1px solid #16803c;border-radius:9px;background:rgba(22,128,60,.07)}
 body.theme-dark .existing-patient-option,body.theme-dark .invoice-mode-switch label{background:var(--surface,#1c2733)}
+
+
+/* Dark theme contrast repair: override legacy light-only surfaces and text colors. */
+body.dark{
+  color-scheme:dark;
+  --bg:#101a25;
+  --surface:#172534;
+  --surface-2:#1c2b3b;
+  --text:#e6edf5;
+  --muted:#a9bacb;
+  --line:#33485b;
+  --primary:#48aee4;
+  --primary-dark:#258bc5;
+  --sidebar:#0b1723;
+  --sidebar-text:#cbd8e5;
+  --shadow:0 5px 20px #00000030;
+}
+body.dark,
+body.dark .main-area,
+body.dark .view,
+body.dark .settings-page{color:var(--text)}
+body.dark .card,
+body.dark .stat-card,
+body.dark .auth-panel,
+body.dark .dialog:not(.invoice-preview-dialog),
+body.dark .totals-panel,
+body.dark .test-picker .test-options,
+body.dark .selected-tests,
+body.dark .report-test-card,
+body.dark .invoice-mode-switch label,
+body.dark .existing-patient-option{
+  background:var(--surface)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+body.dark .form-grid input,
+body.dark .form-grid select,
+body.dark .form-grid textarea,
+body.dark .list-toolbar input,
+body.dark .search-box,
+body.dark .search-box input,
+body.dark .test-search-row select,
+body.dark #existing-patient-search,
+body.dark .qty-input,
+body.dark input:not([type=checkbox]):not([type=radio]):not([type=range]),
+body.dark select,
+body.dark textarea{
+  background:#111e2b!important;
+  color:#edf4fb!important;
+  border-color:#40566b!important;
+  caret-color:#fff;
+}
+body.dark input::placeholder,
+body.dark textarea::placeholder,
+body.dark .search-box input::placeholder,
+body.dark #existing-patient-search::placeholder{color:#9aafc2!important;opacity:1}
+body.dark select option{background:#172534;color:#edf4fb}
+body.dark .data-table th,
+body.dark .data-table thead th{
+  background:#223448!important;
+  color:#c7d9e8!important;
+  border-color:var(--line)!important;
+}
+body.dark .data-table td,
+body.dark .data-table tr,
+body.dark .selected-row,
+body.dark .settings-row,
+body.dark .report-filters,
+body.dark .table-wrap{color:var(--text);border-color:var(--line)}
+body.dark .pill,
+body.dark .step-badge,
+body.dark .quick-action>span,
+body.dark .planned-icon,
+body.dark .test-option.selected{
+  background:#203b50!important;
+  color:#b9e5ff!important;
+  border-color:#42637c!important;
+}
+body.dark .test-option,
+body.dark .quick-action,
+body.dark .btn-secondary,
+body.dark .icon-button,
+body.dark .mobile-menu{
+  background:var(--surface)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+body.dark .test-option-name,
+body.dark .test-option-price,
+body.dark .selected-name,
+body.dark .selected-amount,
+body.dark .totals-panel b,
+body.dark .totals-panel strong,
+body.dark .card-heading h3,
+body.dark .section-intro h2,
+body.dark h1,body.dark h2,body.dark h3,body.dark h4,
+body.dark label,body.dark .existing-patient-option b,
+body.dark .selected-existing-patient{color:var(--text)}
+body.dark .muted,
+body.dark .card-heading p,
+body.dark .section-intro p,
+body.dark .welcome-row p,
+body.dark .stat-label,
+body.dark .stat-card small,
+body.dark .helper,
+body.dark .empty-state,
+body.dark .test-option-meta,
+body.dark .selected-meta,
+body.dark .settings-row span,
+body.dark .existing-patient-option small{color:var(--muted)!important}
+body.dark .notice.info{background:#17354b!important;color:#b9e5ff!important}
+body.dark .notice.error{background:#48282d!important;color:#ffd4d4!important}
+body.dark .notice:not(.info):not(.error){background:#193d32!important;color:#c8f7dc!important}
+body.dark .connection-banner{background:#49391b!important;color:#ffe2a3!important}
+body.dark .remove-item{background:#4a292d!important;color:#ffc4c4!important}
+body.dark .due-row strong{color:#ffd27d!important}
+body.dark .existing-patient-option:hover,
+body.dark .existing-patient-option:focus,
+body.dark .quick-action:hover,
+body.dark .test-option:hover{background:#20384b!important;border-color:#4c7895!important}
+body.dark .selected-existing-patient{background:#17382e!important;border-color:#32845e!important}
+body.dark .invoice-payment-status.is-due{color:#ff7777!important}
+body.dark .invoice-payment-status.is-paid{color:#68d69a!important}
+body.dark .dialog::backdrop{background:#020811cc}
