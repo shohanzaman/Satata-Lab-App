@@ -577,6 +577,25 @@ body,button,input,select,textarea{font-family:"Roboto",Arial,sans-serif}
 .lab-report-column-header th:nth-child(2),.lab-report-section-table td:nth-child(2){width:25%!important;text-align:center!important;}
 .lab-report-column-header th:nth-child(3),.lab-report-section-table td:nth-child(3){width:45%!important;}
 .lab-report-column-header th:nth-child(2){text-align:center!important;}
+
+/* Keep each report body table aligned with the Test / Result / Reference Value header. */
+.lab-report-section-table td:nth-child(1),
+body.print-report-mode #lab-report-print-root .lab-report-section-table td:nth-child(1) {
+  width:30% !important; text-align:left !important; vertical-align:top !important; overflow-wrap:anywhere;
+}
+.lab-report-section-table td:nth-child(2),
+body.print-report-mode #lab-report-print-root .lab-report-section-table td:nth-child(2) {
+  width:25% !important; text-align:center !important; vertical-align:top !important; overflow-wrap:anywhere;
+}
+.lab-report-section-table td:nth-child(3),
+body.print-report-mode #lab-report-print-root .lab-report-section-table td:nth-child(3) {
+  width:45% !important; text-align:right !important; vertical-align:top !important; overflow-wrap:anywhere;
+}
+.lab-report-section-table td.report-result-cell .report-result-value,
+body.print-report-mode #lab-report-print-root .lab-report-section-table td.report-result-cell .report-result-value {
+  display:inline; text-align:center !important;
+}
+
 .lab-report-section-table td.report-result-cell,.lab-report-section-table td.report-result-cell .report-result-value{text-align:center!important;}
 .report-test-fields select{font-family:"Roboto",Arial,sans-serif;font-size:16px!important;line-height:1.5;min-height:44px;padding:10px 12px;width:100%;}
 
