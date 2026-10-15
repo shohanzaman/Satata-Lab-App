@@ -309,6 +309,71 @@
   <script src="/assets/js/reagents.js"></script>
   <script src="/assets/js/accounts.js"></script>
   <script src="/assets/js/vendor/qrcode.min.js"></script>
+  <script>
+  // Standalone diagnostics: this must run independently of reports.js.
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    const add = (entry) => {
+      window.__satataStandaloneErrors = window.__satataStandaloneErrors || [];
+      window.__satataStandaloneErrors.push(entry);
+      if (window.__satataStandaloneErrors.length > 20) window.__satataStandaloneErrors.shift();
+      render();
+    };
+    window.addEventListener("error", (e) => {
+      add({at:new Date().toISOString(),type:"javascript",message:String(e.message||"Script load/runtime error"),file:String(e.filename||"").split("/").pop(),line:e.lineno||0,column:e.colno||0});
+    });
+    window.addEventListener("unhandledrejection", (e) => {
+      add({at:new Date().toISOString(),type:"promise",message:String(e.reason?.message||e.reason||"Unhandled promise rejection")});
+    });
+    function snapshot() {
+      const app = window.Satata;
+      const mod = app?.modules?.reports;
+      const list = $("report-templates-list");
+      return {
+        capturedAt:new Date().toISOString(),
+        url:location.pathname,
+        online:navigator.onLine,
+        supabaseConfigured:!!app?.configured,
+        supabaseClientPresent:!!app?.client,
+        sessionPresent:!!app?.state?.session,
+        signedInEmail:app?.state?.session?.user?.email||null,
+        reportsModuleRegistered:!!mod,
+        reportsModuleHasLoad:typeof mod?.load==="function",
+        reportTemplatesListPresent:!!list,
+        reportTemplatesListText:(list?.innerText||"").slice(0,600),
+        testSearchPresent:!!$("template-test-search"),
+        templateSelectPresent:!!$("template-test-select"),
+        recentErrors:(window.__satataStandaloneErrors||[]).slice(-15),
+        coreRuntimeErrors:(window.__satataReportRuntimeErrors||[]).slice(-10),
+        latestReportLoadError:window.__satataReportLoadError||null,
+        templateLoadWarning:window.__satataTemplateLoadWarning||null,
+        invoiceLoadWarning:window.__satataReportLoadWarning||null
+      };
+    }
+    function render() {
+      const out=$("report-debug-output"), status=$("report-debug-status");
+      if(!out||!status)return;
+      const data=snapshot();
+      out.value=JSON.stringify(data,null,2);
+      status.textContent="Diagnostics updated · "+new Date().toLocaleTimeString()+" · "+data.recentErrors.length+" captured error(s)";
+    }
+    $("run-report-diagnostics")?.addEventListener("click",render);
+    $("copy-report-diagnostics")?.addEventListener("click",async()=>{
+      render();
+      const out=$("report-debug-output");
+      try { await navigator.clipboard.writeText(out.value); $("report-debug-status").textContent="Copied. Paste diagnostics into ChatGPT."; }
+      catch(_) { out.focus();out.select();$("report-debug-status").textContent="Text selected. Long-press and choose Copy."; }
+    });
+    $("report-error-capture-toggle")?.addEventListener("change",e=>{
+      window.__satataStandaloneCaptureEnabled=e.target.checked;
+      $("report-debug-status").textContent=e.target.checked?"Error capture enabled.":"Error capture paused.";
+    });
+    // Keep a lightweight page-state refresh; event listeners remain independent of reports.js.
+    render();
+    window.setInterval(()=>{if($("report-error-capture-toggle")?.checked!==false)render()},3000);
+    window.__satataStandaloneDiagnosticsReady=true;
+  })();
+  </script>
   <script src="/assets/js/reports.js"></script>
   <script src="/assets/js/doctors.js"></script>
   <script src="/assets/js/referrers.js"></script>
