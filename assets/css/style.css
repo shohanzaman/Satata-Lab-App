@@ -732,3 +732,20 @@ body.dark .selected-existing-patient{background:#17382e!important;border-color:#
 body.dark .invoice-payment-status.is-due{color:#ff7777!important}
 body.dark .invoice-payment-status.is-paid{color:#68d69a!important}
 body.dark .dialog::backdrop{background:#020811cc}
+
+
+
+/* Ultrasound reports: handwriting-friendly prompts for pre-printed forms. */
+.ultrasound-handwrite-intro { font-weight: 600; margin: 3mm 0 1.5mm; }
+.lab-report-section-table .ultrasound-handwrite-row td {
+  padding: 2.2mm 0 !important;
+  min-height: 9mm;
+  line-height: 1.45;
+  vertical-align: bottom;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+.ultrasound-handwrite-row b { display: inline-block; min-width: 35mm; font-weight: 600; }
+.ultrasound-handwrite-dots { display: inline-block; margin-left: 2mm; letter-spacing: .3px; color: #333; white-space: nowrap; }
+.ultrasound-handwrite-impression { margin-top: 5mm; line-height: 2; break-inside: avoid; }
+.ultrasound-handwrite-impression div { min-height: 8mm; letter-spacing: .2px; }
