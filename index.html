@@ -269,6 +269,17 @@
             </form>
             <label class="span-3">Search Test<input id="template-test-search" type="search" placeholder="Search by test name, code, category or department…" autocomplete="off"></label>
             <div id="report-templates-list" class="table-wrap" aria-live="polite"><div class="empty-state">Loading test catalog and saved templates…</div></div>
+            <details class="card report-diagnostic-card" id="report-error-detection" open>
+              <summary><strong>🛠 Error Detection / Page Diagnostics</strong></summary>
+              <p class="helper">Shows the current page state, Supabase/session status, test/template counts, and recent JavaScript or data-loading errors. Copy this report when troubleshooting.</p>
+              <div class="form-actions report-diagnostic-actions">
+                <button type="button" class="btn btn-secondary" id="run-report-diagnostics">Refresh Diagnostics</button>
+                <button type="button" class="btn btn-primary" id="copy-report-diagnostics">Copy Diagnostics</button>
+                <label class="checkbox-label"><input type="checkbox" id="report-error-capture-toggle" checked> Capture runtime errors</label>
+              </div>
+              <div id="report-debug-status" class="helper" role="status">Diagnostics initializing…</div>
+              <textarea id="report-debug-output" rows="14" readonly spellcheck="false" aria-label="Error detection diagnostics output"></textarea>
+            </details>
           </article>
 </div>
 </section>
