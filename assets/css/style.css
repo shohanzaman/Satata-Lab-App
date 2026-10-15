@@ -749,3 +749,23 @@ body.dark .dialog::backdrop{background:#020811cc}
 .ultrasound-handwrite-dots { display: inline-block; margin-left: 2mm; letter-spacing: .3px; color: #333; white-space: nowrap; }
 .ultrasound-handwrite-impression { margin-top: 5mm; line-height: 2; break-inside: avoid; }
 .ultrasound-handwrite-impression div { min-height: 8mm; letter-spacing: .2px; }
+
+
+/* Fixed, non-editable ultrasound report layouts based on supplied pre-printed samples. */
+.fixed-usg-title{font-family:Georgia,"Times New Roman",serif;text-align:center;font-size:16pt;line-height:1.25;margin:0 0 8mm;font-weight:700;color:#111}
+.fixed-usg-grid{font-family:Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.45}
+.fixed-usg-row{display:grid;grid-template-columns:30% 70%;gap:3mm;margin:0 0 2.2mm;break-inside:avoid}
+.fixed-usg-row>b{font-weight:700}
+.fixed-usg-comment{font-family:Georgia,"Times New Roman",serif;display:grid;grid-template-columns:27% 73%;font-size:11.5pt;line-height:1.5;margin-top:18mm;min-height:12mm}
+.fixed-usg-signature{font-family:Georgia,"Times New Roman",serif;text-align:right;margin:25mm 18mm 0 0;font-size:10pt;font-weight:600}
+.fixed-usg-pregnancy{font-family:Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;padding-left:8mm;margin:0}
+.fixed-usg-pregnancy li{padding-left:1mm;margin:0 0 2.2mm}
+.fixed-usg-comments-label{font-family:Georgia,"Times New Roman",serif;margin:8mm 0 2mm 3mm;font-size:11.5pt}
+.fixed-usg-comments-line{font-family:Georgia,"Times New Roman",serif;text-align:center;font-size:10.5pt;margin-top:5mm}
+.fixed-usg-breast{font-family:Arial,sans-serif;font-size:11.5pt;line-height:1.5}
+.fixed-usg-breast p{margin:0 0 25mm}
+.fixed-usg-scrotum .fixed-usg-row{margin-bottom:1.5mm}
+@media print{
+ .fixed-usg-title,.fixed-usg-grid,.fixed-usg-comment,.fixed-usg-signature,.fixed-usg-pregnancy,.fixed-usg-comments-label,.fixed-usg-comments-line,.fixed-usg-breast{color:#000!important}
+ .fixed-usg-row,.fixed-usg-comment,.fixed-usg-breast p{break-inside:avoid}
+}
