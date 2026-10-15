@@ -773,3 +773,11 @@ body.dark .dialog::backdrop{background:#020811cc}
 
 .fixed-usg-ready-card .report-test-heading{margin-bottom:8px}
 .fixed-usg-ready-card .helper{margin:4px 0}
+
+
+/* Ultrasound print diagnostics */
+.report-diagnostic-card{margin-top:18px}
+.report-error-toggle{display:flex;align-items:center;gap:9px;font-weight:600;margin:10px 0}
+.report-error-toggle input{width:18px;height:18px;accent-color:#66856e}
+.report-debug-label{display:block;font-size:.9rem;font-weight:600;margin:12px 0 6px}
+#report-debug-output{width:100%;max-width:100%;box-sizing:border-box;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow:auto}
