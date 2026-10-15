@@ -811,9 +811,17 @@ body.print-report-mode #lab-report-print-root .fixed-usg-breast {
 #catalog-form input[name="unit"],
 #catalog-form input[name="reference_range"] {
   text-transform: none !important;
-  autocapitalize: off;
+
 }
 #template-fields-input {
   text-transform: none !important;
   autocapitalize: off;
+}
+
+/* These laboratory fields must preserve user-entered casing; global capitalization is disabled in app.js too. */
+#catalog-form input[name="unit"],
+#catalog-form input[name="reference_range"],
+#template-fields-input {
+  text-transform: none !important;
+  -webkit-text-transform: none !important;
 }
