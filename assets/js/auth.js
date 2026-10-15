@@ -49,10 +49,10 @@
       client.auth.onAuthStateChange((_event,session)=>{
         // Update UI synchronously; schedule data loading after the Supabase auth callback
         // returns so queries do not run while the auth lock is held.
-        const previousUserId=state.session?.user?.id||null;
         setAuthUI(session);
-        const nextUserId=session?.user?.id||null;
-        if(nextUserId && nextUserId!==previousUserId){
+        if(session){
+          // Refresh data after Supabase releases its auth lock. A stale app state must not
+          // leave report templates/search empty even when the same user session is restored.
           window.setTimeout(()=>afterAuth(session),0);
         }
       });
