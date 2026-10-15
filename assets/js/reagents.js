@@ -7,10 +7,6 @@
   const daysUntil=date=>date?Math.ceil((new Date(date+"T00:00:00")-new Date(todayISO()+"T00:00:00"))/86400000):null;
   const fmtQty=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:3});
   const batchCostPerUnit=b=>Number(b.quantity_received)>0?Number(b.purchase_cost||0)/Number(b.quantity_received):0;
-  const todayISO=()=>new Date().toISOString().slice(0,10);
-  const daysUntil=date=>date?Math.ceil((new Date(date+"T00:00:00")-new Date(todayISO()+"T00:00:00"))/86400000):null;
-  const fmtQty=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:3});
-  const batchCostPerUnit=b=>Number(b.quantity_received)>0?Number(b.purchase_cost||0)/Number(b.quantity_received):0;
   const deptLabel=d=>({blood:"Haematology",biochemistry:"Biochemistry",serology:"Serology",hormone:"Hormone",other:"Other"}[d]||d||"—");
   const totalFor=id=>batches.filter(b=>b.reagent_id===id).reduce((n,b)=>n+Number(b.quantity_remaining||0),0);
   const availableFor=id=>batches.filter(b=>b.reagent_id===id&&(!b.expiry_date||b.expiry_date>=new Date().toISOString().slice(0,10))).reduce((n,b)=>n+Number(b.quantity_remaining||0),0);
