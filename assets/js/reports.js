@@ -128,6 +128,57 @@
  function autoCalculateLipid(card){if(!card)return;const item=billItems.find(i=>i.id===card.dataset.reportItem);if(!item||String(item.department).toLowerCase()!=="biochemistry")return;const t=getTemplate(item);if(!t)return;const fs=getFields(t),norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");const find=aliases=>fs.find(f=>aliases.some(a=>norm(f.field_key)===a||norm(f.label).includes(a)));const totalF=find(["total_cholesterol","cholesterol","tc"]),tgF=find(["triglycerides","triglyceride","tg"]),hdlF=find(["hdl_cholesterol","hdl_c","hdl"]);if(!totalF||!tgF||!hdlF)return;const input=f=>card.querySelector('[data-report-field="'+CSS.escape(f.field_key)+'"]'),num=f=>{const raw=String(input(f)?.value||"").replace(/,/g,"").trim(),n=Number(raw);return raw!==""&&Number.isFinite(n)?n:null};const tc=num(totalF),tg=num(tgF),hdl=num(hdlF);if(tc===null||tg===null||hdl===null)return;const unit=String(totalF.unit||tgF.unit||hdlF.unit||"mg/dL").toLowerCase(),mmol=/mmol/.test(unit),divisor=mmol?2.2:5,limit=mmol?4.5:400;const ldlF=find(["ldl_cholesterol","ldl_c","ldl"]),vldlF=find(["vldl_cholesterol","vldl"]),nonF=find(["non_hdl_cholesterol","non_hdl_ch","non_hdl","nonhdl"]);const set=(f,v)=>{if(!f)return;const el=input(f);if(el){el.value=Number(v).toFixed(2).replace(/\\.00$/,"");el.dataset.autoCalculated="true"}};if(nonF)set(nonF,tc-hdl);if(tg<limit){if(vldlF)set(vldlF,tg/divisor);if(ldlF)set(ldlF,tc-hdl-tg/divisor)}else{[ldlF,vldlF].filter(Boolean).forEach(f=>{const el=input(f);if(el?.dataset.autoCalculated==="true")el.value=""})}}
  function valuesFor(item){const card=$('[data-report-item="'+CSS.escape(item.id)+'"]'),t=getTemplate(item);if(!card||!t)return null;autoCalculateLipid(card);const vals={};getFields(t).forEach(f=>vals[f.field_key]=String(card.querySelector('[data-report-field="'+CSS.escape(f.field_key)+'"]')?.value||"").trim());return {template:t,values:vals,notes:String(card.querySelector("[data-report-notes]")?.value||"").trim()||null}}
  async function saveTemplate(e){e.preventDefault();const btn=$("#save-report-template");try{requireClient();const testId=$("#template-test-select").value,test=catalog.find(t=>t.id===testId),title=$("#template-title").value.trim(),parsed=parseFields($("#template-fields-input").value);if(!test)throw new Error("Choose a valid laboratory catalog test.");if(!LAB_DEPTS.includes(test.department)&&test.department!==USG_DEPT)throw new Error("Choose a laboratory or ultrasound test.");if(!title)throw new Error("Template title is required.");if(!parsed.length)throw new Error("Add at least one report parameter.");if(new Set(parsed.map(f=>f.field_key)).size!==parsed.length)throw new Error("Each parameter key must be unique.");setBusy(btn,true,"Saving template…");const q=await client.from("lab_report_templates").upsert({user_id:state.session.user.id,test_id:testId,title,department:test.department,active:true},{onConflict:"user_id,test_id"}).select("id").single();if(q.error)throw q.error;const del=await client.from("lab_report_template_fields").delete().eq("template_id",q.data.id);if(del.error)throw del.error;const ins=await client.from("lab_report_template_fields").insert(parsed.map(f=>({...f,template_id:q.data.id})));if(ins.error)throw ins.error;showNotice("Report template saved with "+parsed.length+" parameters.");await load()}catch(err){showNotice(err.message||"Could not save template.","error")}finally{setBusy(btn,false)}}
+ function fixedUltrasoundTemplate(item){
+  const n=String(item.item_name||getTest(item)?.name||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const title=(text)=>'<h2 class="fixed-usg-title">'+text+'</h2>';
+  const row=(label,text)=>'<div class="fixed-usg-row"><b>'+label+'</b><span>'+text+'</span></div>';
+  const comment=(text="")=>'<div class="fixed-usg-comment"><b>Comment:</b>'+(text?'<span>'+text+'</span>':"")+'</div>';
+  const sig='<div class="fixed-usg-signature"><u>Signature</u></div>';
+  const abdomen=(female)=>title('USG OF WHOLE ABDOMEN ('+(female?'Female':'Male')+' Patient)')+
+   '<div class="fixed-usg-grid">'+
+   row('Liver & Biliary Tree','Normal in size and echotexture. No focal lesion. Biliary tree is not dilated.')+
+   row('Gall Bladder','Normal in size and contour. Lumen is clear.')+
+   row('Pancreas','Normal in size and echotexture. No focal lesion.')+
+   row('Spleen','Normal in size and echotexture. No focal lesion.')+
+   row('Both Kidneys','Normal in size, shape and position. CMD is maintained. No focal lesion or hydronephrosis.')+
+   row('Urinary Bladder','Normal in size and contour with smooth, well-defined wall. Wall thickness is within normal limits. Lumen is clear with no obvious intraluminal lesion or calculus. No significant post-void residual urine is seen.')+
+   (female?row('Uterus','Normal in size, .................... shape and position. No focal lesion. Endometrial cavity is clear.')+row('Both Adnexa','Normal in appearance. No focal lesion or adnexal mass seen.'):row('Prostate','Normal in size and echotexture. No focal lesion seen.'))+
+   '</div>'+comment()+sig;
+  if(n.includes("pregnancy profile")) return title('PREGNANCY PROFILE REPORT')+
+   '<ol class="fixed-usg-pregnancy">'+
+   '<li>Uterus is gravid containing <b>single / twin</b> pregnancy.</li>'+
+   '<li>GS: __________ mm &nbsp;&nbsp; CRL: __________ mm</li>'+
+   '<li><b>Biparietal Diameter (BPD):</b> __________ mm</li>'+
+   '<li><b>Femoral Length (FL):</b> __________ mm</li>'+
+   '<li><b>Presentation:</b> ____________________ At present.</li>'+
+   '<li><b>Amniotic Fluid:</b> ____________________ Adequate.</li>'+
+   '<li><b>Placenta:</b> Anterior / Posterior in position</li>'+
+   '<li><b>Abdominal Circumference (AC):</b> ____________________</li>'+
+   '<li><b>Maturity:</b> Type-I &nbsp; Type-II &nbsp; Type-III</li>'+
+   '<li><b>Fetal Heart Rate (FHR):</b> __________ Beats / Minute</li>'+
+   '<li><b>Expected Date of Delivery (EDD):</b> ____________________ ±7 days</li>'+
+   '<li><b>Estimated Fetal Weight (EFW):</b> __________ gm</li>'+
+   '<li><b>Others:</b> ______________________________________________</li>'+
+   '</ol><div class="fixed-usg-comments-label">COMMENTS:</div><div class="fixed-usg-comments-line">________ Weeks of single fetus with cephalic / breech presentation.</div>'+sig;
+  if(n.includes("both breast")&&n.includes("axilla")) return title('ULTRASONOGRAM REPORT')+
+   '<div class="fixed-usg-breast"><p><b><u>RIGHT BREAST:</u></b> The Breast is normal in size and tissue textures no dilated duct seen. No mass seen. Axillary Lymph nodes are not enlarged.</p>'+
+   '<p><b><u>LEFT BREAST:</u></b> The Breast is normal in size and tissue textures no dilated duct seen no mass seen. Axillary Lymph nodes are not enlarged.</p></div>'+comment()+sig;
+  if(n.includes("scrotum")) return title('USG OF Scrotum')+
+   '<div class="fixed-usg-grid fixed-usg-scrotum">'+
+   row('Right Testis','Normal in size, shape and echotexture. No focal lesion or calcification seen.')+
+   row('Left Testis','Normal in size, shape and echotexture. No focal lesion or calcification seen.')+
+   row('Right Epididymis','Normal in size and echotexture. No focal lesion seen.')+
+   row('Left Epididymis','Normal in size and echotexture. No focal lesion seen.')+
+   row('Scrotal Wall','Normal thickness and echotexture. No focal lesion seen')+
+   row('Right Spermatic Cord','Normal in appearance. No abnormal dilatation of veins seen.')+
+   row('Left Spermatic Cord','Normal in appearance. No abnormal dilatation of veins seen.')+
+   row('Hydrocele','No significant fluid collection seen on either side.')+
+   row('Varicocele','No significant varicocele seen on either side.')+
+   '</div>'+comment('Both testes and epididymides appear normal. No significant scrotal abnormality detected.')+sig;
+  if(n.includes("w a male")||n.includes("whole abdomen male")) return abdomen(false);
+  if(n.includes("w a female")||n.includes("whole abdomen female")) return abdomen(true);
+  return "";
+ }
  function reportSheet(items,mode="lab"){
  items=sortBiochemistrySlots(items);
  const first=items[0],inv=getInvoice(first.invoice_id),p=getPatient(inv),doctorId=p.doctor_id||inv.doctor_id||inv.referring_doctor_id||null,doctor=reportDoctors.find(d=>String(d.id)===String(doctorId))||(state.doctors||[]).find(d=>String(d.id)===String(doctorId))||{};
@@ -139,7 +190,8 @@
   const heading='<div class="report-subgroup-heading">'+esc(mode==="ultrasound"?"ULTRASONOGRAPHIC FINDINGS":(subgroup||group))+' :</div>';
   return heading+(mode==="ultrasound"?'<div class="ultrasound-handwrite-intro">Examination findings:</div>':"")+'<table class="lab-report-values lab-report-section-table"><colgroup><col style="width:100%"></colgroup><tbody>'+rows.join("")+noteRows+'</tbody></table>'
  }).join("");
- const content=mode==="ultrasound"?bodySections+'<div class="ultrasound-handwrite-impression"><b>IMPRESSION:</b><div>....................................................................................................</div><div>....................................................................................................</div></div><div class="lab-report-end-report">— END OF REPORT —</div>':'<table class="lab-report-values lab-report-column-header"><colgroup><col style="width:30%"><col style="width:25%"><col style="width:45%"></colgroup><thead><tr><th>Test</th><th>Result</th><th>Reference Value</th></tr></thead></table>'+bodySections+'<div class="lab-report-end-report">★★★END REPORT★★★</div>';
+ const fixedUsg=mode==="ultrasound"?fixedUltrasoundTemplate(first):"";
+ const content=mode==="ultrasound"?(fixedUsg||bodySections+'<div class="ultrasound-handwrite-impression"><b>IMPRESSION:</b><div>....................................................................................................</div><div>....................................................................................................</div></div><div class="lab-report-end-report">— END OF REPORT —</div>'):'<table class="lab-report-values lab-report-column-header"><colgroup><col style="width:30%"><col style="width:25%"><col style="width:45%"></colgroup><thead><tr><th>Test</th><th>Result</th><th>Reference Value</th></tr></thead></table>'+bodySections+'<div class="lab-report-end-report">★★★END REPORT★★★</div>';
  const date=inv.created_at?new Date(inv.created_at).toLocaleDateString("en-GB"):"—",printed=new Date().toLocaleString("en-US",{dateStyle:"short",timeStyle:"short",hour12:true});
  const brand=layout.showCenterName&&layout.centerName?'<div class="lab-report-configured-brand">'+esc(layout.centerName)+'</div>':"";
  const doctorDegree=doctor.degree||"";if(window.localStorage?.getItem("satataReportDoctorDebug")==="1"){console.info("[Satata report doctor diagnostic]",{invoiceId:inv.id,invoiceNo:inv.invoice_no,patientId:p.id,patientDoctorId:p.doctor_id??null,invoiceDoctorId:inv.doctor_id??null,referringDoctorId:inv.referring_doctor_id??null,resolvedDoctorId:doctorId,doctorFound:!!doctor.id,doctorName:doctor.name??null,doctorCount:reportDoctors.length,previewHasReferrer:!!((doctor.name||doctorDegree||doctor.specialization))});}
