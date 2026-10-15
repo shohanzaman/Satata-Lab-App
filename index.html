@@ -65,7 +65,7 @@
         </section>
         <section id="view-new-invoice" class="view" hidden>
           <div class="section-intro"><div><h2>Patient Registration & Invoice</h2><p>Register the patient, add tests and services, and record payment in one form.</p></div><span class="pill">Single-step workflow</span></div>
-          <form id="invoice-form">
+          <div class="invoice-patient-mode card form-card"><div class="card-heading"><div><h3>Patient Type</h3><p>Choose a new registration or add tests to a previously registered patient.</p></div></div><div class="invoice-mode-switch"><label><input type="radio" name="invoice-patient-mode" value="new" checked> New Patient</label><label><input type="radio" name="invoice-patient-mode" value="existing"> Old Patient · Add Test</label></div><div id="existing-patient-picker" hidden><label>Find Existing Patient<input id="existing-patient-search" type="search" placeholder="Search by patient name, Patient ID or mobile number" autocomplete="off"></label><div id="existing-patient-results" class="existing-patient-results" aria-live="polite"></div><div id="existing-patient-selected" class="selected-existing-patient" hidden></div><button id="clear-existing-patient" class="btn btn-secondary btn-small" type="button" hidden>Change Patient</button></div></div><form id="invoice-form">
             <article class="card form-card"><div class="card-heading"><div><h3>Patient Information</h3><p>Fields marked * are required.</p></div><span class="step-badge">01</span></div>
               <div class="form-grid three-col">
                 <label>Patient Name *<input name="patient_name" required maxlength="150" placeholder="Enter full name"></label>
