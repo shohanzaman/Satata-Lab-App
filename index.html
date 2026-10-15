@@ -196,17 +196,7 @@
               <div id="ultrasound-report-actions" class="form-actions report-print-actions"></div>
             </form>
           </article>
-          <article class="card report-diagnostic-card">
-            <div class="card-heading"><div><h3>Print Error Diagnostics</h3><p>If the ultrasound print button hangs, enable capture, reproduce the issue, then copy the diagnostic report.</p></div></div>
-            <label class="report-error-toggle"><input id="report-error-capture-toggle" type="checkbox" checked> Enable error capture</label>
-            <div class="form-actions" style="justify-content:flex-start">
-              <button class="btn btn-secondary" id="run-report-diagnostics" type="button">Collect Diagnostics</button>
-              <button class="btn btn-primary" id="copy-report-diagnostics" type="button">Copy Diagnostic Report</button>
-              <span id="report-debug-status" class="helper" role="status">Error capture enabled.</span>
-            </div>
-            <label class="report-debug-label" for="report-debug-output">Diagnostic report (copy and send this text)</label>
-            <textarea id="report-debug-output" rows="10" readonly spellcheck="false" placeholder="Click Collect Diagnostics after reproducing the print issue."></textarea>
-          </article>
+
         </section>
         <section id="view-accounts" class="view" hidden>
 <div class="section-intro"><div><h2>Accounts</h2><p>Track operating expenses and review collection and due totals.</p></div><button class="btn btn-secondary" id="refresh-accounts" type="button">Refresh</button></div>
