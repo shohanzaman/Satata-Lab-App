@@ -47,9 +47,14 @@
       // Do not make Supabase data requests inside onAuthStateChange: the auth lock can
       // block those requests. Update UI synchronously, then refresh data after the callback returns.
       client.auth.onAuthStateChange((_event,session)=>{
-        // Session UI only. Data loading is owned by afterAuth() to avoid duplicate
-        // concurrent Supabase queries while auth state transitions are in progress.
+        // Update UI synchronously; schedule data loading after the Supabase auth callback
+        // returns so queries do not run while the auth lock is held.
+        const previousUserId=state.session?.user?.id||null;
         setAuthUI(session);
+        const nextUserId=session?.user?.id||null;
+        if(nextUserId && nextUserId!==previousUserId){
+          window.setTimeout(()=>afterAuth(session),0);
+        }
       });
     }else setAuthUI(null);
   }
