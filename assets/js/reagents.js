@@ -7,6 +7,10 @@
   const daysUntil=date=>date?Math.ceil((new Date(date+"T00:00:00")-new Date(todayISO()+"T00:00:00"))/86400000):null;
   const fmtQty=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:3});
   const batchCostPerUnit=b=>Number(b.quantity_received)>0?Number(b.purchase_cost||0)/Number(b.quantity_received):0;
+  const todayISO=()=>new Date().toISOString().slice(0,10);
+  const daysUntil=date=>date?Math.ceil((new Date(date+"T00:00:00")-new Date(todayISO()+"T00:00:00"))/86400000):null;
+  const fmtQty=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:3});
+  const batchCostPerUnit=b=>Number(b.quantity_received)>0?Number(b.purchase_cost||0)/Number(b.quantity_received):0;
   const deptLabel=d=>({blood:"Haematology",biochemistry:"Biochemistry",serology:"Serology",hormone:"Hormone",other:"Other"}[d]||d||"—");
   const totalFor=id=>batches.filter(b=>b.reagent_id===id).reduce((n,b)=>n+Number(b.quantity_remaining||0),0);
   const availableFor=id=>batches.filter(b=>b.reagent_id===id&&(!b.expiry_date||b.expiry_date>=new Date().toISOString().slice(0,10))).reduce((n,b)=>n+Number(b.quantity_remaining||0),0);
@@ -19,8 +23,24 @@
     recipeTest.innerHTML='<option value="">Select diagnostic test</option>'+tests.filter(t=>t.active&&t.service_type==="lab_test").map(t=>'<option value="'+esc(t.id)+'">'+esc(t.name)+' · '+esc(deptLabel(t.department))+'</option>').join("");if(additional)additional.innerHTML='<option value="">Select reagent</option>'+reagents.filter(r=>r.active).map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+' · '+esc(unitLabel(r.unit))+'</option>').join("");
   }
   function renderStock(){
-    const rows=reagents.map(r=>{const total=totalFor(r.id),available=availableFor(r.id),low=available<=Number(r.low_stock_threshold||0);return '<tr><td><b>'+esc(r.name)+'</b><small>'+esc(r.notes||"")+'</small></td><td>'+esc(deptLabel(r.department))+'</td><td>'+esc(unitLabel(r.unit))+'</td><td>'+esc(total.toFixed(3).replace(/\.000$/,""))+'</td><td>'+esc(available.toFixed(3).replace(/\.000$/,""))+'</td><td>'+esc(Number(r.low_stock_threshold||0))+' '+esc(unitLabel(r.unit))+'</td><td><span class="pill">'+(low?'Low stock':'In stock')+'</span></td></tr>'}).join("");
-    $("#reagent-stock-table").innerHTML=rows?'<table class="data-table"><thead><tr><th>Reagent / Kit</th><th>Department</th><th>Unit</th><th>Total Remaining</th><th>Usable (non-expired)</th><th>Alert Threshold</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div class="empty-state">No reagents yet. Add your first reagent above.</div>';
+    const alerts=batches.filter(b=>Number(b.quantity_remaining)>0&&b.expiry_date&&daysUntil(b.expiry_date)<=30)
+      .map(b=>{const d=daysUntil(b.expiry_date),r=reagentById(b.reagent_id);return '<li><b>'+esc(r.name||"Reagent")+'</b> · Batch '+esc(b.batch_no)+' · '+(d<0?'Expired '+Math.abs(d)+' day(s) ago':d===0?'Expires today':'Expires in '+d+' day(s)')+' ('+esc(b.expiry_date)+')</li>';});
+    const rows=reagents.map(r=>{
+      const total=totalFor(r.id),available=availableFor(r.id),low=available<=Number(r.low_stock_threshold||0);
+      const expiring=batches.some(b=>b.reagent_id===r.id&&Number(b.quantity_remaining)>0&&b.expiry_date&&daysUntil(b.expiry_date)<=30);
+      const status=low?'Low stock':expiring?'Expiry alert':'In stock';
+      return '<tr><td><b>'+esc(r.name)+'</b><small>'+esc(r.notes||"")+'</small></td><td>'+esc(deptLabel(r.department))+'</td><td>'+esc(unitLabel(r.unit))+'</td><td>'+esc(fmtQty(total))+'</td><td>'+esc(fmtQty(available))+'</td><td>'+esc(fmtQty(r.low_stock_threshold))+' '+esc(unitLabel(r.unit))+'</td><td><span class="pill">'+status+'</span></td></tr>';
+    }).join("");
+    const alertHtml=alerts.length?'<div class="notice '+(batches.some(b=>Number(b.quantity_remaining)>0&&b.expiry_date&&daysUntil(b.expiry_date)<0)?'error':'info')+'"><b>Expiry alerts · 30-day window</b><ul>'+alerts.join("")+'</ul></div>':'';
+    $("#reagent-stock-table").innerHTML=alertHtml+(rows?'<table class="data-table"><thead><tr><th>Reagent / Kit</th><th>Department</th><th>Unit</th><th>Total Remaining</th><th>Usable (non-expired)</th><th>Reorder Threshold</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div class="empty-state">No reagents yet. Add your first reagent above.</div>');
+    renderBatchCosts();
+  }
+  function renderBatchCosts(){
+    const rows=batches.filter(b=>Number(b.quantity_received)>0).slice(0,100).map(b=>{
+      const r=reagentById(b.reagent_id),d=daysUntil(b.expiry_date),status=!b.expiry_date?'No expiry date':d<0?'Expired':d<=30?'Expiry alert':'OK';
+      return '<tr><td>'+esc(r.name||"Reagent")+'</td><td>'+esc(b.batch_no)+'</td><td>'+esc(fmtQty(b.quantity_received))+' '+esc(unitLabel(r.unit))+'</td><td>৳ '+esc(Number(b.purchase_cost||0).toFixed(2))+'</td><td>৳ '+esc(batchCostPerUnit(b).toFixed(4))+' / '+esc(unitLabel(r.unit))+'</td><td>'+esc(b.expiry_date||"—")+'</td><td>'+esc(status)+'</td></tr>';
+    }).join("");
+    const el=$("#reagent-batch-cost-table");if(el)el.innerHTML=rows?'<table class="data-table"><thead><tr><th>Reagent</th><th>Batch</th><th>Received</th><th>Purchase Total</th><th>Cost per unit (calculated)</th><th>Expiry</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div class="empty-state">No received batches yet.</div>';
   }
   function renderRecipes(){
     const rows=recipes.map(r=>{const t=testById(r.test_id),g=reagentById(r.reagent_id);return '<tr><td><b>'+esc(t.name||"Unknown test")+'</b><small>'+esc(deptLabel(t.department))+'</small></td><td>'+esc(g.name||"Unknown reagent")+'</td><td>'+esc(Number(r.quantity_per_test))+' '+esc(unitLabel(g.unit))+'</td><td>'+esc(r.active?"Active":"Inactive")+'</td><td><button class="btn btn-secondary btn-small" type="button" data-disable-recipe="'+esc(r.id)+'" '+(!r.active?'disabled':'')+'>Disable</button></td></tr>'}).join("");
@@ -66,7 +86,7 @@
     e.preventDefault();const form=e.currentTarget,btn=$("#save-reagent-batch");
     try{
       requireClient();const f=new FormData(form),reagentId=String(f.get("reagent_id")||"");if(!reagentById(reagentId).id)throw new Error("Select a valid reagent.");
-      const quantity=Number(f.get("quantity_received")),cost=Number(f.get("purchase_cost")||0);if(!Number.isFinite(quantity)||quantity<=0)throw new Error("Quantity must be greater than zero.");if(!Number.isFinite(cost)||cost<0)throw new Error("Purchase cost cannot be negative.");
+      const quantity=Number(f.get("quantity_received")),cost=Number(f.get("purchase_cost")||0);if(!Number.isFinite(quantity)||quantity<=0)throw new Error("Quantity must be greater than zero.");if(!Number.isFinite(cost)||cost<0)throw new Error("Purchase cost cannot be negative.");if(!Number.isFinite(cost)||cost<0)throw new Error("Purchase cost cannot be negative.");
       const expiry=String(f.get("expiry_date")||"")||null;if(expiry&&expiry<String(f.get("received_date")||new Date().toISOString().slice(0,10)))throw new Error("Expiry date cannot be earlier than received date.");
       setBusy(btn,true,"Receiving stock…");
       const q=await client.rpc("receive_reagent_batch",{p_reagent_id:reagentId,p_batch_no:String(f.get("batch_no")||"").trim(),p_received_date:String(f.get("received_date")||"")||null,p_expiry_date:expiry,p_quantity:quantity,p_purchase_cost:cost,p_supplier:String(f.get("supplier")||"").trim()||null,p_notes:String(f.get("notes")||"").trim()||null});
@@ -123,7 +143,7 @@
     const updateBatchEstimate=()=>{const q=Number(batchForm.elements.quantity_received.value),c=Number(batchForm.elements.purchase_cost.value);const el=$("#batch-cost-estimate");if(el)el.textContent=q>0&&c>=0?"Estimated cost per "+unitLabel(reagentById(batchForm.elements.reagent_id.value).unit)+": ৳ "+(c/q).toFixed(4):"Enter quantity and total purchase cost to calculate unit cost.";};
     ["quantity_received","purchase_cost","reagent_id"].forEach(n=>batchForm.elements[n].addEventListener("input",updateBatchEstimate));
     batchForm.elements.reagent_id.addEventListener("change",updateBatchEstimate);
-    $("#reagent-form").addEventListener("submit",saveReagent);$("#reagent-batch-form").addEventListener("submit",receiveBatch);$("#reagent-recipe-form").addEventListener("submit",saveRecipe);$("#refresh-reagents").addEventListener("click",load);
+    const batchForm=$("#reagent-batch-form");const updateBatchEstimate=()=>{const q=Number(batchForm.elements.quantity_received.value),c=Number(batchForm.elements.purchase_cost.value),r=reagentById(batchForm.elements.reagent_id.value),el=$("#batch-cost-estimate");if(el)el.textContent=q>0&&c>=0?"Estimated cost per "+unitLabel(r.unit)+": ৳ "+(c/q).toFixed(4):"Enter quantity and total purchase cost to calculate unit cost.";};["quantity_received","purchase_cost","reagent_id"].forEach(n=>batchForm.elements[n].addEventListener("input",updateBatchEstimate));batchForm.elements.reagent_id.addEventListener("change",updateBatchEstimate);$("#reagent-form").addEventListener("submit",saveReagent);$("#reagent-batch-form").addEventListener("submit",receiveBatch);$("#reagent-recipe-form").addEventListener("submit",saveRecipe);$("#refresh-reagents").addEventListener("click",load);
     $("#reagent-recipes-table").addEventListener("click",e=>{const b=e.target.closest("[data-disable-recipe]");if(b)disableRecipe(b.dataset.disableRecipe)});
     $("#reagent-additional-usage-form").addEventListener("submit",saveAdditionalUsage);$("#refresh-reagent-history").addEventListener("click",loadHistory);$("#reagent-history-from").addEventListener("change",loadHistory);$("#reagent-history-to").addEventListener("change",loadHistory);$("#reagent-history-search").addEventListener("input",()=>{clearTimeout(window.__satataReagentHistoryTimer);window.__satataReagentHistoryTimer=setTimeout(loadHistory,250)});$("#additional-usage-date").value=today;
 
