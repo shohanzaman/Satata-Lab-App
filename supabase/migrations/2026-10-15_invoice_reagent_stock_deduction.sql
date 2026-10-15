@@ -116,7 +116,7 @@ drop trigger if exists trg_consume_reagents_on_report_value_insert on public.lab
 
 drop trigger if exists trg_invoice_item_reagent_stock on public.invoice_items;
 create trigger trg_invoice_item_reagent_stock
-after insert or update of test_id, quantity, service_type or delete on public.invoice_items
+after insert or update or delete on public.invoice_items
 for each row execute function public.sync_invoice_item_reagent_stock();
 
 comment on table public.reagent_invoice_consumptions is
