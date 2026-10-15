@@ -261,12 +261,13 @@
 <div id="settings-page-templates" class="settings-page">
 <article class="card"><div class="card-heading"><div><h3>Report Templates</h3><p>Maintain test-wise parameters and reference ranges. Use Edit to change existing templates.</p></div></div>
             <form id="report-template-form" class="form-grid">
-              <label class="span-3">Search Test<input id="template-test-search" type="search" placeholder="Search by test name, code, category or department…" autocomplete="off"></label><label class="span-3">Test in Catalog *<select id="template-test-select" required><option value="">Select laboratory test…</option></select></label>
+              <label class="span-3">Test in Catalog *<select id="template-test-select" required><option value="">Select laboratory test…</option></select></label>
               <label>Template Title *<input id="template-title" required maxlength="150" placeholder="e.g. Complete Blood Count (CBC)"></label>
               <label>Department *<select id="template-department"><option value="blood">Blood</option><option value="urine">Urine</option><option value="biochemistry">Biochemistry</option><option value="serology">Serology</option><option value="hormone">Hormone</option><option value="immunology">Immunology</option><option value="microbiology">Microbiology</option><option value="stool">Stool</option><option value="cytology">Cytology</option><option value="histopathology">Histopathology</option></select></label>
               <label class="span-3">Report Parameters *<textarea id="template-fields-input" rows="8" required placeholder="One parameter per line: Key | Display name | Unit | Reference range&#10;haemoglobin | Haemoglobin (Hb) | g/dL | Male 13.0–18.0; Female 12.0–16.0"></textarea><small class="helper">One parameter per line; add as many rows as needed (e.g. 15–20 for Urine R/E or 4 for Widal). Format: key | label | unit | reference range. Reference intervals must be checked against your analyser, reagent insert, and laboratory-approved SOP.</small></label>
               <div class="span-3 form-actions"><button class="btn btn-primary" id="save-report-template" type="submit">Save Template</button></div>
             </form>
+            <label class="span-3">Search Test<input id="template-test-search" type="search" placeholder="Search by test name, code, category or department…" autocomplete="off"></label>
             <div id="report-templates-list" class="table-wrap"><div class="empty-state">Sign in to load templates.</div></div>
           </article>
 </div>
