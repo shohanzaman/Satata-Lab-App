@@ -582,3 +582,11 @@ body,button,input,select,textarea{font-family:"Roboto",Arial,sans-serif}
 
 /* Invoice payment status appears in the open space left of the totals calculation. */
 .invoice-payment-status{grid-column:1/-1;align-self:center;justify-self:start;margin-top:2px;font-size:23px;font-weight:850;letter-spacing:1px;line-height:1.2;color:#c62828}.invoice-payment-status.is-due{color:#c62828}.invoice-payment-status.is-paid{color:#16803c}
+
+
+/* Preview adjustment: move the report signature row slightly lower, to the marked position. */
+.lab-report-signatures{transform:translateY(.25in)!important;}
+@media print{
+ body.print-report-mode #lab-report-print-root .lab-report-signatures,
+ body.print-report-mode #report-preview-content .lab-report-signatures{transform:translateY(.25in)!important;}
+}
