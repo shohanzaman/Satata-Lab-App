@@ -844,3 +844,7 @@ body.print-report-mode #lab-report-print-root .fixed-usg-breast {
   text-transform: none !important;
   -webkit-text-transform: none !important;
 }
+
+/* Report Template catalog search */
+#template-test-search{width:100%;}
+#template-test-search:focus{border-color:var(--primary,#45b1e6);outline:2px solid color-mix(in srgb,var(--primary,#45b1e6) 20%,transparent);outline-offset:1px;}
