@@ -595,3 +595,16 @@ body,button,input,select,textarea{font-family:"Roboto",Arial,sans-serif}
 /* Invoice preview: payment status in the open left area beside totals. */
 .print-payment-status{float:left;width:30%;box-sizing:border-box;margin-top:18px;padding:10px 8px;font-size:22px;font-weight:850;letter-spacing:1px;line-height:1.2;text-align:center;color:#c62828}.print-payment-status.is-due{color:#c62828}.print-payment-status.is-paid{color:#16803c}.print-totals{float:right;width:65%;max-width:65%}.print-footer{clear:both}.print-authorized-signature{margin-top:1in!important;align-self:flex-start}
 @media print{body.print-invoice-mode #invoice-preview-content .print-payment-status{font-size:20px!important;margin-top:12px!important}body.print-invoice-mode #invoice-preview-content .print-authorized-signature{margin-top:1in!important}}
+
+/* Existing patient / add another invoice workflow */
+.invoice-mode-switch{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.invoice-mode-switch label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--border-color,#d7e0e8);border-radius:10px;background:var(--surface,#fff);cursor:pointer;font-weight:600}
+.invoice-mode-switch input{accent-color:var(--primary,#1677b8)}
+#existing-patient-picker{margin-top:12px;max-width:760px}
+#existing-patient-search{width:100%;margin-top:6px}
+.existing-patient-results{display:grid;gap:8px;margin-top:10px;max-height:260px;overflow:auto}
+.existing-patient-option{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:12px;border:1px solid var(--border-color,#d7e0e8);border-radius:9px;background:var(--surface,#fff);color:inherit;cursor:pointer}
+.existing-patient-option:hover,.existing-patient-option:focus{border-color:var(--primary,#1677b8);background:var(--surface-soft,#f1f7fb)}
+.existing-patient-option small{display:block;opacity:.75;margin-top:3px}
+.selected-existing-patient{padding:12px;margin:10px 0;border:1px solid #16803c;border-radius:9px;background:rgba(22,128,60,.07)}
+body.theme-dark .existing-patient-option,body.theme-dark .invoice-mode-switch label{background:var(--surface,#1c2733)}
