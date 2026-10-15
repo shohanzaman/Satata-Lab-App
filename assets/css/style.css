@@ -769,3 +769,7 @@ body.dark .dialog::backdrop{background:#020811cc}
  .fixed-usg-title,.fixed-usg-grid,.fixed-usg-comment,.fixed-usg-signature,.fixed-usg-pregnancy,.fixed-usg-comments-label,.fixed-usg-comments-line,.fixed-usg-breast{color:#000!important}
  .fixed-usg-row,.fixed-usg-comment,.fixed-usg-breast p{break-inside:avoid}
 }
+
+
+.fixed-usg-ready-card .report-test-heading{margin-bottom:8px}
+.fixed-usg-ready-card .helper{margin:4px 0}
