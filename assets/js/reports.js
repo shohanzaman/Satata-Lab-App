@@ -80,7 +80,7 @@
   return heading+'<table class="lab-report-values lab-report-section-table"><colgroup><col style="width:43%"><col style="width:24%"><col style="width:33%"></colgroup><tbody>'+rows.join("")+noteRows+'</tbody></table>'
  }).join("");
  const content='<table class="lab-report-values lab-report-column-header"><thead><tr><th>Test</th><th>Result</th><th>Reference Value</th></tr></thead></table>'+bodySections+'<div class="lab-report-end-report">★★★END REPORT★★★</div>';
- const date=inv.created_at?new Date(inv.created_at).toLocaleDateString("en-GB"):"—",printed=new Date().toLocaleString("en-GB",{dateStyle:"short",timeStyle:"short"});
+ const date=inv.created_at?new Date(inv.created_at).toLocaleDateString("en-GB"):"—",printed=new Date().toLocaleString("en-US",{dateStyle:"short",timeStyle:"short",hour12:true});
  const brand=layout.showCenterName&&layout.centerName?'<div class="lab-report-configured-brand">'+esc(layout.centerName)+'</div>':"";
  const doctorDegree=doctor.degree||"";if(window.localStorage?.getItem("satataReportDoctorDebug")==="1"){console.info("[Satata report doctor diagnostic]",{invoiceId:inv.id,invoiceNo:inv.invoice_no,patientId:p.id,patientDoctorId:p.doctor_id??null,invoiceDoctorId:inv.doctor_id??null,referringDoctorId:inv.referring_doctor_id??null,resolvedDoctorId:doctorId,doctorFound:!!doctor.id,doctorName:doctor.name??null,doctorCount:reportDoctors.length,previewHasReferrer:!!((doctor.name||doctorDegree||doctor.specialization))});}
  const doctorSpecialization=doctor.specialization||"";
