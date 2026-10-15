@@ -1,4 +1,4 @@
--- Add CXR and ultrasound services as invoice-only catalog items for active admin accounts.
+-- Add CXR as invoice-only and ultrasound as report-capable imaging services for active admin accounts.
 -- Re-runnable; existing invoice item snapshots and historical totals are not changed.
 -- Additional USG services can be added later by extending this VALUES list or a new migration.
 begin;
@@ -9,8 +9,8 @@ select
   u.id,
   v.code,
   v.name,
-  'Invoice-only',
-  'invoice_only',
+  case when v.code = 'CXR-PA' then 'Invoice-only' else 'Ultrasound' end,
+  case when v.code = 'CXR-PA' then 'invoice_only' else 'imaging_report' end,
   v.department,
   v.price,
   null,
