@@ -590,3 +590,8 @@ body,button,input,select,textarea{font-family:"Roboto",Arial,sans-serif}
  body.print-report-mode #lab-report-print-root .lab-report-signatures,
  body.print-report-mode #report-preview-content .lab-report-signatures{transform:translateY(.25in)!important;}
 }
+
+
+/* Invoice preview: payment status in the open left area beside totals. */
+.print-payment-status{float:left;width:30%;box-sizing:border-box;margin-top:18px;padding:10px 8px;font-size:22px;font-weight:850;letter-spacing:1px;line-height:1.2;text-align:center;color:#c62828}.print-payment-status.is-due{color:#c62828}.print-payment-status.is-paid{color:#16803c}.print-totals{float:right;width:65%;max-width:65%}.print-footer{clear:both}.print-authorized-signature{margin-top:1in!important;align-self:flex-start}
+@media print{body.print-invoice-mode #invoice-preview-content .print-payment-status{font-size:20px!important;margin-top:12px!important}body.print-invoice-mode #invoice-preview-content .print-authorized-signature{margin-top:1in!important}}
