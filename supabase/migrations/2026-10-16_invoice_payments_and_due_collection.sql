@@ -41,6 +41,7 @@ alter table public.invoice_payments enable row level security;
 drop policy if exists invoice_payments_select_own on public.invoice_payments;
 create policy invoice_payments_select_own on public.invoice_payments
   for select to authenticated using (user_id = auth.uid());
+grant select on public.invoice_payments to authenticated;
 -- Inserts/updates are performed only by the SECURITY DEFINER RPC below.
 
 create or replace function public.collect_invoice_due(
