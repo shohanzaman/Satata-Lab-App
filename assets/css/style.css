@@ -913,3 +913,16 @@ body.dark .directory-search-wrap{background:#102536;border-color:#345064}
 .pay-due-history h4{margin:0 0 10px}
 .pay-due-dialog .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:600px){.pay-due-dialog{padding:16px}.pay-due-dialog .form-grid,.pay-due-summary{grid-template-columns:1fr}.pay-due-dialog .form-actions{flex-wrap:wrap}.pay-due-dialog .form-actions button{flex:1}}
+
+/* Due collection fields and live-search directory dropdowns */
+.styled-filter-select{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:10px 38px 10px 13px;background-color:var(--surface);color:var(--text);font:inherit;box-shadow:0 1px 2px rgba(20,35,50,.04);}
+.pay-due-dialog label{display:flex;flex-direction:column;gap:8px;line-height:1.4;margin:0 0 14px;}
+.pay-due-dialog input[readonly]{background:var(--surface-2);color:var(--text);font-weight:700;cursor:not-allowed;}
+.pay-due-dialog .remaining-due-field input{color:var(--primary-dark);font-weight:700;}
+.directory-value-select{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;}
+.directory-picker{position:relative;}
+.directory-search-options{position:absolute;z-index:30;top:100%;left:0;right:0;max-height:230px;overflow:auto;margin-top:4px;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:0 12px 28px rgba(20,35,50,.16);}
+.directory-search-options[hidden]{display:none!important;}
+.directory-search-option{display:block;width:100%;padding:10px 12px;border:0;border-radius:7px;background:transparent;color:var(--text);text-align:left;font:inherit;cursor:pointer;}
+.directory-search-option:hover,.directory-search-option:focus{background:var(--surface-2);outline:0;}
+.directory-search-empty{padding:10px 12px;color:var(--muted);font-size:12px;}
