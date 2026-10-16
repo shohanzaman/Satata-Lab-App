@@ -846,8 +846,22 @@ body.print-report-mode #lab-report-print-root .fixed-usg-breast {
 }
 
 /* Report Template catalog search */
-#template-test-search{width:100%;display:block;margin:0 0 14px;}
-#template-test-search:focus{border-color:var(--primary,#45b1e6);outline:2px solid color-mix(in srgb,var(--primary,#45b1e6) 20%,transparent);outline-offset:1px;}
+/* Report Templates search — visually aligned with the app's form controls and card surfaces. */
+.template-search-panel{width:100%;margin:2px 0 16px;padding:13px 14px 12px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(135deg,var(--surface-2),var(--surface));box-shadow:0 3px 10px #19334a08}
+.template-search-label{display:flex;align-items:center;gap:8px;margin:0 0 9px;color:var(--text);font-size:12px;font-weight:750;letter-spacing:.1px}
+.template-search-icon{display:inline-grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:8px;background:color-mix(in srgb,var(--primary) 12%,var(--surface));color:var(--primary);font-size:23px;line-height:1}
+.template-search-input-wrap{position:relative;display:flex;align-items:center;min-width:0}
+#template-test-search{display:block;width:100%;min-width:0;min-height:46px;margin:0;padding:11px 82px 11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;line-height:1.4;box-shadow:inset 0 1px 2px #19334a08;transition:border-color .16s ease,box-shadow .16s ease,background .16s ease;appearance:none;-webkit-appearance:none}
+#template-test-search::placeholder{color:var(--muted);opacity:.9}
+#template-test-search::-webkit-search-cancel-button{cursor:pointer}
+#template-test-search:focus{border-color:var(--primary);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 16%,transparent)}
+.template-search-shortcut{position:absolute;right:8px;top:50%;transform:translateY(-50%);padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:var(--surface-2);color:var(--muted);font-size:10px;font-weight:700;pointer-events:none}
+.template-search-hint{display:block;margin:8px 1px 0;color:var(--muted);font-size:10px;line-height:1.5}
+body.dark .template-search-panel{background:linear-gradient(135deg,#142b3d,#102536);box-shadow:0 4px 14px #0002}
+body.dark .template-search-icon{background:#23455c;color:#80d1f7}
+body.dark #template-test-search{background:#0f2231;border-color:#345064;box-shadow:none}
+body.dark .template-search-shortcut{background:#183448;border-color:#345064;color:#b1c4d3}
+@media(max-width:520px){.template-search-panel{padding:11px;margin:0 0 13px;border-radius:12px}.template-search-label{font-size:12px;margin-bottom:8px}#template-test-search{min-height:44px;padding:10px 72px 10px 11px;font-size:12px}.template-search-shortcut{right:7px;padding:4px 7px;font-size:9px}.template-search-hint{font-size:10px}}
 
 
 /* Modern responsive tables and page polish — screen UI only; report print styles remain unchanged. */
