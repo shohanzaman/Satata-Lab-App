@@ -956,52 +956,34 @@ body.print-report-mode .lab-report-sheet:has(.urine-report-section) .urine-compa
 body.print-report-mode .lab-report-sheet:has(.urine-report-section) .lab-report-end-report{margin-top:3px!important}
 
 
-/* Compact structured lab reports: avoid subgroup-sized blank rows and orphaned signature pages. */
+/* Keep structured urine/semen report typography consistent with other reports.
+   Remove only excess subgroup spacing and extra blank table-row height. */
 @media print {
- body.print-report-mode #lab-report-print-root .lab-report-sheet:has(.urine-report-section) {
-  padding: 7mm 8mm 5mm !important;
-  font-size: 9pt !important;
-  line-height: 1.12 !important;
- }
- body.print-report-mode #lab-report-print-root .lab-report-sheet:has(.urine-report-section) .lab-report-patient {
-  margin: 3px 0 5px !important;
-  gap: 2px 10px !important;
- }
  body.print-report-mode #lab-report-print-root .lab-report-sheet:has(.urine-report-section) .urine-report-section {
-  margin: 0 0 1px !important;
+  margin: 0 0 5px !important;
   padding: 0 !important;
   break-inside: auto !important;
   page-break-inside: auto !important;
  }
  body.print-report-mode #lab-report-print-root .lab-report-sheet:has(.urine-report-section) .urine-report-section .report-subgroup-heading {
-  margin: 1px 0 0 !important;
+  margin: 3px 0 1px !important;
   padding: 0 !important;
-  line-height: 1 !important;
-  font-size: 8pt !important;
+  line-height: 1.2 !important;
+  font-size: 10pt !important;
  }
- body.print-report-mode #lab-report-print-root .lab-report-sheet:has(.urine-report-section) .urine-compact-table,
- body.print-report-mode #lab-report-print-root .lab-report-sheet:has(.urine-report-section) .urine-compact-table tbody,
- body.print-report-mode #lab-report-print-root .lab-report-sheet:has(.urine-report-section) .urine-compact-table tr {
+ body.print-report-mode #lab-report-print-root .lab-report-sheet:has(.urine-report-section) .urine-compact-table {
   margin: 0 !important;
-  padding: 0 !important;
+  border-spacing: 0 !important;
  }
  body.print-report-mode #lab-report-print-root .lab-report-sheet:has(.urine-report-section) .urine-compact-table td {
-  padding: 0 3px !important;
-  line-height: 1.02 !important;
-  font-size: 7.5pt !important;
-  border-top: 0 !important;
-  border-bottom: 0 !important;
- }
- body.print-report-mode #lab-report-print-root .lab-report-sheet:has(.urine-report-section) .lab-report-end-report {
-  margin: 3px 0 0 !important;
+  padding: 2px 5px !important;
+  line-height: 1.2 !important;
+  font-size: 11px !important;
  }
  body.print-report-mode #lab-report-print-root .lab-report-sheet:has(.urine-report-section) .lab-report-footer {
-  margin-top: 8px !important;
-  padding-top: 4px !important;
+  margin-top: 18px !important;
+  padding-top: 8px !important;
   break-inside: avoid !important;
   page-break-inside: avoid !important;
- }
- body.print-report-mode #lab-report-print-root .lab-report-sheet:has(.urine-report-section) .lab-report-footer * {
-  font-size: 7.5pt !important;
  }
 }
