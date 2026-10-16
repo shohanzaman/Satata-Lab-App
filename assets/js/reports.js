@@ -141,16 +141,17 @@
    const best=active.slice().sort((a,b)=>fields.filter(f=>f.template_id===b.id).length-fields.filter(f=>f.template_id===a.id).length)[0];
    const currentCount=best?fields.filter(f=>f.template_id===best.id).length:0;
    if(best&&currentCount>=spec.fields.length)continue;
-   if(active.length){
-    const {error}=await client.from("lab_report_templates").update({active:false}).eq("test_id",test.id).eq("user_id",state.session.user.id).eq("active",true);
-    if(error)throw error;
-    templates.forEach(t=>{if(t.test_id===test.id)t.active=false});
-   }
-   const q=await client.from("lab_report_templates").insert({user_id:state.session.user.id,test_id:test.id,title:spec.title,department:test.department,active:true}).select("id").single();
+   // A unique(user_id, test_id) constraint allows only one template row per test.
+   // Upsert that row instead of inserting a duplicate; preserve saved report records.
+   const q=await client.from("lab_report_templates").upsert({user_id:state.session.user.id,test_id:test.id,title:spec.title,department:test.department,active:true},{onConflict:"user_id,test_id"}).select("id").single();
    if(q.error)throw q.error;
+   const del=await client.from("lab_report_template_fields").delete().eq("template_id",q.data.id);
+   if(del.error)throw del.error;
    const parsed=spec.fields.map((f,i)=>({field_key:f[0],label:f[1],unit:f[2]||null,reference_range:f[3]||null,display_order:i+1,template_id:q.data.id}));
    const ins=await client.from("lab_report_template_fields").insert(parsed);
    if(ins.error)throw ins.error;
+   templates=templates.filter(t=>t.test_id!==test.id);
+   fields=fields.filter(f=>f.template_id!==q.data.id);
    templates.push({id:q.data.id,test_id:test.id,title:spec.title,department:test.department,active:true});
    fields.push(...parsed);
   }
