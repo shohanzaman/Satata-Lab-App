@@ -935,3 +935,13 @@ body.dark .directory-search-wrap{background:#102536;border-color:#345064}
 .referrer-export-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
 .referrer-export-actions .btn{flex:1 1 180px;min-height:44px;white-space:normal;}
 @media(max-width:520px){.referrer-export-actions{display:grid;grid-template-columns:1fr;}.referrer-export-actions .btn{width:100%;}}
+
+/* Compact grouped Urine R/E report print layout */
+.urine-report-section{margin:0 0 10px;break-inside:avoid;page-break-inside:avoid;}
+.urine-report-section .report-subgroup-heading{font-size:10pt;font-weight:700;text-transform:uppercase;letter-spacing:.25px;margin:8px 0 3px;padding:0;border:0;}
+.urine-compact-table{margin:0!important;width:100%;border-collapse:collapse;}
+.urine-compact-table td{padding:2px 5px!important;line-height:1.2;vertical-align:top;border:0!important;}
+.urine-compact-table td:first-child{width:30%;}
+.urine-compact-table td:nth-child(2){width:25%;}
+.urine-compact-table td:nth-child(3){width:45%;}
+.urine-report-section .report-result-cell{white-space:normal;}
