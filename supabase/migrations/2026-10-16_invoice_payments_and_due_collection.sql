@@ -21,6 +21,22 @@ create index if not exists idx_invoice_payments_user_invoice_date
 create index if not exists idx_invoice_payments_user_date
   on public.invoice_payments(user_id, received_at desc);
 
+-- Preserve a visible baseline history for amounts already recorded as paid on existing invoices.
+-- This does not change invoice totals and will not duplicate rows on re-run.
+insert into public.invoice_payments(
+  user_id, invoice_id, amount, payment_method, payer_responsibility,
+  reference, notes, received_at, received_by
+)
+select i.user_id, i.id, i.paid, coalesce(nullif(i.payment_method, ''), 'cash'),
+       case when i.payer_responsibility = 'referrer' then 'referrer' else 'patient' end,
+       null, 'Opening recorded payment (migrated from invoice total)', i.created_at, i.user_id
+from public.invoices i
+where coalesce(i.paid, 0) > 0
+  and not exists (
+    select 1 from public.invoice_payments p
+    where p.invoice_id = i.id and p.user_id = i.user_id
+  );
+
 alter table public.invoice_payments enable row level security;
 drop policy if exists invoice_payments_select_own on public.invoice_payments;
 create policy invoice_payments_select_own on public.invoice_payments
