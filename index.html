@@ -267,7 +267,14 @@
               <label class="span-3">Report Parameters *<textarea id="template-fields-input" rows="8" required placeholder="One parameter per line: Key | Display name | Unit | Reference range&#10;haemoglobin | Haemoglobin (Hb) | g/dL | Male 13.0–18.0; Female 12.0–16.0"></textarea><small class="helper">One parameter per line; add as many rows as needed (e.g. 15–20 for Urine R/E or 4 for Widal). Format: key | label | unit | reference range. Reference intervals must be checked against your analyser, reagent insert, and laboratory-approved SOP.</small></label>
               <div class="span-3 form-actions"><button class="btn btn-primary" id="save-report-template" type="submit">Save Template</button></div>
             </form>
-            <label class="span-3">Search Test<input id="template-test-search" type="search" placeholder="Search by test name, code, category or department…" autocomplete="off"></label>
+            <div class="template-search-panel">
+              <label for="template-test-search" class="template-search-label"><span class="template-search-icon" aria-hidden="true">⌕</span><span>Search tests &amp; templates</span></label>
+              <div class="template-search-input-wrap">
+                <input id="template-test-search" type="search" placeholder="Search by test name, code, category or department…" autocomplete="off" aria-describedby="template-search-hint">
+                <span class="template-search-shortcut" aria-hidden="true">Search</span>
+              </div>
+              <small id="template-search-hint" class="template-search-hint">Find a saved report template or browse the test catalog below.</small>
+            </div>
             <div id="report-templates-list" class="table-wrap" aria-live="polite"><div class="empty-state">Loading test catalog and saved templates…</div></div>
 
           </article>
