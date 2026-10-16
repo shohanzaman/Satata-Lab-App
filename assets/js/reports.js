@@ -119,64 +119,33 @@
  }
 
  async function seedDefaultSpecialLabTemplates(){
-  const norm=s=>String(s||"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim().replace(/\\s+/g," ");
+  const norm=s=>String(s||"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
   const specs=[
    {aliases:["semen analysis","semen examination","semen analysis test","semen r e","semen r/e","semen routine examination"],title:"Semen Analysis",fields:[
-    ["abstinence_period","Abstinence Period","Days","2–7 days"],
-    ["collection_method","Collection Method","","Masturbation / Other"],
-    ["collection_time","Time of Collection","",""],
-    ["analysis_time","Time of Analysis","",""],
-    ["volume","Volume","mL","Laboratory-specific reference; commonly ≥1.4 mL"],
-    ["colour","Colour","","Greyish white / opalescent"],
-    ["liquefaction_time","Liquefaction Time","Minutes","Usually within 60 minutes"],
-    ["viscosity","Viscosity","","Normal / Increased"],
-    ["ph","pH","","Usually ≥7.2"],
-    ["sperm_concentration","Sperm Concentration","million/mL","Laboratory-specific reference; WHO 2021 lower reference limit 16 million/mL"],
-    ["total_sperm_number","Total Sperm Number","million/ejaculate","Laboratory-specific reference; WHO 2021 lower reference limit 39 million/ejaculate"],
-    ["total_motility","Total Motility","%","Laboratory-specific reference; WHO 2021 lower reference limit 42%"],
-    ["progressive_motility","Progressive Motility","%","Laboratory-specific reference; WHO 2021 lower reference limit 30%"],
-    ["non_progressive_motility","Non-progressive Motility","%",""],
-    ["immotile","Immotile","%",""],
-    ["morphology_normal_forms","Normal Morphology","%","Laboratory-specific reference; WHO 2021 lower reference limit 4%"],
-    ["vitality","Vitality / Live Sperm","%","Laboratory-specific reference; WHO 2021 lower reference limit 54%"],
-    ["pus_cells","Pus Cells","/HPF",""],
-    ["rbc","RBC","/HPF",""],
-    ["epithelial_cells","Epithelial Cells","/HPF",""],
-    ["agglutination","Agglutination","","Absent / Present"],
-    ["other_findings","Other Findings","",""],
-    ["impression","Impression / Remarks","","Interpret with clinical history and laboratory reference intervals"]
+    ["abstinence_period","Abstinence Period","Days","2–7 days"],["collection_method","Collection Method","","Masturbation / Other"],["collection_time","Time of Collection","",""],["analysis_time","Time of Analysis","",""],["volume","Volume","mL","Laboratory-specific reference interval"],["colour","Colour","","Greyish white / opalescent"],["liquefaction_time","Liquefaction Time","Minutes","Usually within 60 minutes"],["viscosity","Viscosity","","Normal / Increased"],["ph","pH","","Use laboratory-validated interval"],["sperm_concentration","Sperm Concentration","million/mL","WHO 2021 lower reference limit commonly 16 million/mL"],["total_sperm_number","Total Sperm Number","million/ejaculate","WHO 2021 lower reference limit commonly 39 million/ejaculate"],["total_motility","Total Motility","%","WHO 2021 lower reference limit commonly 42%"],["progressive_motility","Progressive Motility","%","WHO 2021 lower reference limit commonly 30%"],["non_progressive_motility","Non-progressive Motility","%",""],["immotile","Immotile","%",""],["morphology_normal_forms","Normal Morphology","%","WHO 2021 lower reference limit commonly 4%"],["vitality","Vitality / Live Sperm","%","WHO 2021 lower reference limit commonly 54%"],["pus_cells","Pus Cells","/HPF",""],["rbc","RBC","/HPF",""],["epithelial_cells","Epithelial Cells","/HPF",""],["agglutination","Agglutination","","Absent / Present"],["other_findings","Other Findings","",""],["impression","Impression / Remarks","","Correlate with clinical history and laboratory method"]
    ]},
    {aliases:["urine for analyzer","urine for analyser","urine analyzer","urine analyser","urine test analyzer","urine test analyser","urine r e analyzer","urine r/e analyzer","urine routine analyzer","urine routine analyser","urine routine examination analyzer","urine routine examination analyser","urine analyzer test","urine analyser test"],title:"Urine Test (Analyzer)",fields:[
-    ["colour","Colour","","Pale yellow / Yellow / Amber"],
-    ["clarity","Clarity","","Clear"],
-    ["specific_gravity","Specific Gravity","","Use analyzer-specific validated interval"],
-    ["ph","pH","","Use analyzer-specific validated interval"],
-    ["leukocytes","Leukocytes","","Negative"],
-    ["nitrite","Nitrite","","Negative"],
-    ["protein","Protein","","Negative"],
-    ["glucose","Glucose","","Negative"],
-    ["ketone","Ketone","","Negative"],
-    ["urobilinogen","Urobilinogen","","Analyzer-specific reference"],
-    ["bilirubin","Bilirubin","","Negative"],
-    ["blood","Blood / Hemoglobin","","Negative"],
-    ["ascorbic_acid","Ascorbic Acid","","Analyzer-specific reference"],
-    ["microalbumin","Microalbumin","","Only if supported by analyzer"],
-    ["creatinine","Urine Creatinine","","Only if supported by analyzer"],
-    ["calcium","Urine Calcium","","Only if supported by analyzer"],
-    ["comments","Comments / Remarks","",""]
+    ["colour","Colour","","Pale yellow / Yellow / Amber"],["clarity","Clarity","","Clear"],["specific_gravity","Specific Gravity","","Analyzer-specific validated interval"],["ph","pH","","Analyzer-specific validated interval"],["leukocytes","Leukocytes","","Negative"],["nitrite","Nitrite","","Negative"],["protein","Protein","","Negative"],["glucose","Glucose","","Negative"],["ketone","Ketone","","Negative"],["urobilinogen","Urobilinogen","","Analyzer-specific reference"],["bilirubin","Bilirubin","","Negative"],["blood","Blood / Hemoglobin","","Negative"],["ascorbic_acid","Ascorbic Acid","","Analyzer-specific reference"],["microalbumin","Microalbumin","","Only if supported by analyzer"],["creatinine","Urine Creatinine","","Only if supported by analyzer"],["calcium","Urine Calcium","","Only if supported by analyzer"],["microscopy_epithelial_cells","Microscopy — Epithelial Cells","/HPF",""],["microscopy_pus_cells","Microscopy — Pus Cells","/HPF",""],["microscopy_rbc","Microscopy — RBC","/HPF",""],["microscopy_casts","Microscopy — Casts","/LPF",""],["microscopy_crystals","Microscopy — Crystals","",""],["microscopy_bacteria","Microscopy — Bacteria","",""],["microscopy_yeast","Microscopy — Yeast","",""],["microscopy_mucus","Microscopy — Mucus Threads","",""],["comments","Comments / Remarks","",""]
    ]},
    {aliases:["mt test","mt","mantoux test","mantoux","tuberculin skin test","tst mantoux"],title:"MT (Mantoux) Test",fields:[
-    ["test_date","Test Date","",""],
-    ["reading_time","Reading Time After Injection","Hours","Read at 48–72 hours"],
-    ["induration","Induration (Transverse Diameter)","mm","Record measured induration in mm; do not use erythema"],
-    ["erythema","Erythema (if noted)","mm","Not used to interpret the test"],
-    ["interpretation","Interpretation","","Interpret according to risk category and current national/local guideline"],
-    ["remarks","Remarks","","Correlate with exposure history, clinical findings and relevant risk factors"]
+    ["test_date","Test Date","",""],["reading_time","Reading Time After Injection","Hours","Read at 48–72 hours"],["induration","Induration (Transverse Diameter)","mm","Record induration in mm; do not measure erythema for interpretation"],["erythema","Erythema (if noted)","mm","Not used to interpret the test"],["interpretation","Interpretation","","Interpret by risk category and current national/local guideline"],["remarks","Remarks","","Correlate with exposure history and clinical findings"]
+   ]},
+   {aliases:["urine r/e","urine re","urine routine examination","urine routine","urine r/e m/e","urine routine examination m/e"],title:"Urine R/E",fields:[
+    ["colour","Colour","","Straw / Yellow / Amber"],["appearance","Appearance / Clarity","","Clear / Slightly turbid / Turbid"],["specific_gravity","Specific Gravity","","Use laboratory-validated interval"],["reaction_ph","Reaction / pH","","Use laboratory-validated interval"],["protein","Protein / Albumin","","Negative / Trace / Positive"],["glucose","Glucose / Sugar","","Negative / Trace / Positive"],["ketone","Ketone Bodies","","Negative / Trace / Positive"],["bilirubin","Bilirubin","","Negative"],["urobilinogen","Urobilinogen","","Use laboratory-validated interval"],["blood","Blood / Hemoglobin","","Negative"],["microscopy_epithelial_cells","Epithelial Cells","/HPF",""],["microscopy_pus_cells","Pus Cells","/HPF",""],["microscopy_rbc","RBC","/HPF",""],["microscopy_casts","Casts","/LPF","None or occasional hyaline casts"],["microscopy_crystals","Crystals","","None or occasional; interpret with specimen context"],["microscopy_bacteria","Bacteria","","Not seen / Few / Present"],["microscopy_yeast","Yeast cells","","Not seen"],["microscopy_mucus","Mucus Threads","","Absent / Few"],["other_findings","Other Findings / Remarks","",""]
    ]}
   ];
   for(const spec of specs){
    const test=catalog.find(t=>spec.aliases.some(a=>norm(a)===norm(t.name)||norm(a)===norm(t.code)));
-   if(!test||templates.some(t=>t.test_id===test.id&&t.active))continue;
+   if(!test)continue;
+   const active=templates.filter(t=>t.test_id===test.id&&t.active);
+   const best=active.slice().sort((a,b)=>fields.filter(f=>f.template_id===b.id).length-fields.filter(f=>f.template_id===a.id).length)[0];
+   const currentCount=best?fields.filter(f=>f.template_id===best.id).length:0;
+   if(best&&currentCount>=spec.fields.length)continue;
+   if(active.length){
+    const {error}=await client.from("lab_report_templates").update({active:false}).eq("test_id",test.id).eq("user_id",state.session.user.id).eq("active",true);
+    if(error)throw error;
+    templates.forEach(t=>{if(t.test_id===test.id)t.active=false});
+   }
    const q=await client.from("lab_report_templates").insert({user_id:state.session.user.id,test_id:test.id,title:spec.title,department:test.department,active:true}).select("id").single();
    if(q.error)throw q.error;
    const parsed=spec.fields.map((f,i)=>({field_key:f[0],label:f[1],unit:f[2]||null,reference_range:f[3]||null,display_order:i+1,template_id:q.data.id}));
