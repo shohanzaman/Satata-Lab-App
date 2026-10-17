@@ -92,9 +92,9 @@
     const invoices=visibleInvoices(r).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
     const selected=invoices.filter(i=>r.department==="all"||data.items.some(x=>x.invoice_id===i.id&&deptMatch(x.department,r)));
     summary([["Invoices",selected.length],["Invoice Value",money(sum(selected,i=>n(i.total)))],["Actual Receipts",money(sum(selected,i=>paidFor(i.id)))],["Outstanding Due",money(sum(selected,i=>n(i.due)))]]);
-    $("#accounts-report-content").innerHTML=table(["Invoice","Date","Patient","Department","Payer",{label:"Subtotal",numeric:true},{label:"Discount",numeric:true},{label:"Total",numeric:true},{label:"Paid",numeric:true},{label:"Due",numeric:true}],selected.map(i=>{
-      const p=patient(i),items=data.items.filter(x=>x.invoice_id===i.id),departments=[...new Set(items.map(x=>deptName(x.department)))].join(", ")||"—";
-      return row([{html:"<b>"+esc(i.invoice_no||"—")+"</b>"},fmtDate(i.created_at),p.patient_name||"Unknown patient",departments,i.payer_responsibility==="referrer"?"Referrer":"Patient",{html:money(i.subtotal),numeric:true},{html:money(i.discount),numeric:true},{html:money(i.total),numeric:true},{html:money(paidFor(i.id)),numeric:true},{html:"<b>"+money(i.due)+"</b>",numeric:true}]);
+    $("#accounts-report-content").innerHTML=table(["Invoice","Date","Patient","Department","Payer",{label:"Subtotal (allocated)",numeric:true},{label:"Discount (allocated)",numeric:true},{label:"Total (allocated)",numeric:true},{label:"Paid (allocated)",numeric:true},{label:"Due (allocated)",numeric:true}],selected.map(i=>{
+      const p=patient(i),items=data.items.filter(x=>x.invoice_id===i.id),departments=[...new Set(items.map(x=>deptName(x.department)))].join(", ")||"—",share=invoiceDeptShare(i,r);
+      return row([{html:"<b>"+esc(i.invoice_no||"—")+"</b>"},fmtDate(i.created_at),p.patient_name||"Unknown patient",departments,i.payer_responsibility==="referrer"?"Referrer":"Patient",{html:money(n(i.subtotal)*share),numeric:true},{html:money(n(i.discount)*share),numeric:true},{html:money(n(i.total)*share),numeric:true},{html:money(paidFor(i.id)*share),numeric:true},{html:"<b>"+money(n(i.due)*share)+"</b>",numeric:true}]);
     }).join(""));
   }
   function renderPayments(r){
@@ -143,10 +143,10 @@
     $("#accounts-report-content").innerHTML=table(["Date","Invoice","Patient",{label:"Invoice Discount (allocated)",numeric:true},{label:"Extra Discount (allocated)",numeric:true},{label:"Extra Due Discount (allocated)",numeric:true},"Due Discount Reason"],invoices.map(i=>{const p=patient(i),dd=discounts.filter(d=>d.invoice_id===i.id),share=invoiceDeptShare(i,r);return row([fmtDate(i.created_at),i.invoice_no||"—",p.patient_name||"Unknown patient",{html:money(n(i.discount)*share),numeric:true},{html:money(n(i.extra_discount)*share),numeric:true},{html:money(sum(dd,d=>r.department==="all"?n(d.amount):dueDiscountShare(d,r))),numeric:true},dd.map(d=>d.reason).filter(Boolean).join("; ")||"—"])}).join(""));
   }
   function renderDiscountAudit(r){
-    const rows=data.discounts.filter(d=>inRange(d.created_at,r)).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
-    const gaps=data.invoices.filter(i=>inRange(i.created_at,r)&&n(i.extra_discount)>0).length;
-    summary([["Audited Due Discounts",rows.length],["Total Extra Due Discount",money(sum(rows,d=>n(d.amount)))],["Records With Reason",rows.filter(d=>String(d.reason||"").trim()).length],["Invoice-entry Reason Gaps",gaps]]);
-    $("#accounts-report-content").innerHTML=table(["Date","Invoice","Patient",{label:"Discount",numeric:true},"Reason","Approved By (User ID)","Notes"],rows.map(d=>{const i=inv(d.invoice_id),p=patient(i);return row([fmtDate(d.created_at),i.invoice_no||"—",p.patient_name||"Unknown patient",{html:money(d.amount),numeric:true},d.reason||"Missing reason",d.approved_by||"—",d.notes||"—"])}).join(""));
+    const rows=data.discounts.filter(d=>inRange(d.created_at,r)&&invoiceDeptShare(inv(d.invoice_id),r)>0).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+    const gaps=data.invoices.filter(i=>inRange(i.created_at,r)&&n(i.extra_discount)>0&&invoiceDeptShare(i,r)>0).length;
+    summary([["Audited Due Discounts",rows.length],["Extra Due Discount (allocated)",money(sum(rows,d=>r.department==="all"?n(d.amount):dueDiscountShare(d,r)))],["Records With Reason",rows.filter(d=>String(d.reason||"").trim()).length],["Invoice-entry Reason Gaps",gaps]]);
+    $("#accounts-report-content").innerHTML=table(["Date","Invoice","Patient",{label:r.department==="all"?"Discount":"Discount (allocated)",numeric:true},"Reason","Approved By (User ID)","Notes"],rows.map(d=>{const i=inv(d.invoice_id),p=patient(i),amount=r.department==="all"?n(d.amount):dueDiscountShare(d,r);return row([fmtDate(d.created_at),i.invoice_no||"—",p.patient_name||"Unknown patient",{html:money(amount),numeric:true},d.reason||"Missing reason",d.approved_by||"—",d.notes||"—"])}).join(""));
   }
   function renderExpenses(r){
     const rows=visibleExpenses(r).sort((a,b)=>String(b.expense_date).localeCompare(String(a.expense_date))),groups=new Map();
