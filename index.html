@@ -186,7 +186,7 @@
             </form>
             <div id="reagent-recipes-table" class="table-wrap"><div class="empty-state">Sign in to load recipes.</div></div>
           </article>
-          <article class="card"><div class="card-heading"><div><h3>Current Stock</h3><p>On-hand quantity is calculated from all reagent batches.</p></div></div><div id="reagent-stock-table" class="table-wrap"><div class="empty-state">Sign in to load reagent stock.</div></div></article>
+          <article class="card reagent-stock-card"><div class="card-heading reagent-stock-heading"><div><h3>Current Stock</h3><p>Search by reagent name or department. Usable stock excludes expired batches.</p></div><label class="reagent-stock-search">Search stock<input id="reagent-stock-search" type="search" placeholder="Reagent or department…"></label></div><div id="reagent-stock-summary" class="reagent-stock-summary" aria-live="polite"></div><div id="reagent-stock-table" class="table-wrap"><div class="empty-state">Sign in to load reagent stock.</div></div></article>
           <article class="card"><div class="card-heading"><div><h3>Additional / Outside Test Usage</h3><p>Record reagent consumption for an additional test that is not linked to a regular invoice. Shortages require explicit confirmation.</p></div></div>
             <form id="reagent-additional-usage-form" class="form-grid three-col">
               <label>Usage Date *<input name="usage_date" id="additional-usage-date" type="date" required></label>
