@@ -1179,3 +1179,24 @@ body.print-report-mode .lab-report-sheet:has(.urine-report-section) .lab-report-
  .analytics-filter-grid label,.accounts-report-filters>label{font-size:11px}
  .analytics-filters .form-actions .btn,.accounts-report-filters .form-actions .btn{flex:1 1 calc(50% - 8px);min-height:42px}
 }
+
+
+/* Reagent inventory focused stock overview and search */
+#view-reagents .reagent-stock-heading{align-items:flex-end}
+#view-reagents .reagent-stock-search{display:flex;flex-direction:column;gap:6px;min-width:min(280px,100%);font-size:12px;font-weight:700}
+#view-reagents .reagent-stock-search input{min-height:42px;border:1px solid var(--line);border-radius:11px;padding:9px 12px;background:var(--surface)}
+#view-reagents .reagent-stock-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+#view-reagents .reagent-stock-stat{display:flex;flex-direction:column;gap:7px;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2)}
+#view-reagents .reagent-stock-stat span{font-size:11px;line-height:1.4;color:var(--muted)}
+#view-reagents .reagent-stock-stat b{font-size:23px;line-height:1.1;font-variant-numeric:tabular-nums}
+#view-reagents #reagent-stock-table .pill{display:inline-flex;align-items:center;white-space:nowrap;border-radius:999px;padding:5px 9px;background:var(--surface-2);font-size:11px;font-weight:700}
+#view-reagents #reagent-stock-table .pill.warning{background:#fff0d8;color:#87530b}
+#view-reagents #reagent-stock-table .pill.info{background:#e3f3ff;color:#125d8a}
+#view-reagents #reagent-stock-table .pill.success{background:#e4f5eb;color:#17663d}
+@media(max-width:560px){
+ #view-reagents .reagent-stock-heading{align-items:stretch;flex-direction:column}
+ #view-reagents .reagent-stock-search{min-width:0;width:100%}
+ #view-reagents .reagent-stock-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #view-reagents .reagent-stock-stat{padding:11px 12px}
+ #view-reagents .reagent-stock-stat b{font-size:21px}
+}
