@@ -22,6 +22,8 @@
       <button class="nav-item" data-view="test-catalog"><span>⌕</span> Test Catalog</button>
       <button class="nav-item" data-view="reports"><span>▤</span> Lab Reports</button>
       <button class="nav-item" data-view="ultrasound-reports"><span>⌁</span> Ultrasound Reports</button>
+      <div class="nav-label">ANALYTICS</div>
+      <button class="nav-item" data-view="analytics"><span>▥</span> Analytics &amp; Reports</button>
       <div class="nav-label">DIRECTORY</div>
       <button class="nav-item" data-view="doctors"><span>✚</span> Doctors</button>
       <button class="nav-item" data-view="referrers"><span>♧</span> Local Referrers</button>
@@ -200,6 +202,12 @@
           </article>
 
         </section>
+        <section id="view-analytics" class="view" hidden>
+          <div class="section-heading"><div><h2>Analytics &amp; Reports</h2><p class="muted">Test volume, doctor performance, referrer activity and outstanding invoices.</p></div><button id="analytics-refresh" class="btn btn-secondary" type="button">Refresh</button></div>
+          <div class="card analytics-filters"><div class="form-grid three-col"><label>Date From<input id="analytics-date-from" type="date" required></label><label>Date To<input id="analytics-date-to" type="date" required></label><label>Referrer<select id="analytics-referrer"><option value="">All referrers</option></select></label></div><div class="form-actions"><button type="button" class="btn btn-primary" id="analytics-run">Generate Report</button><button type="button" class="btn btn-secondary" id="analytics-today">Today</button><button type="button" class="btn btn-secondary" id="analytics-month">This Month</button><button type="button" class="btn btn-secondary" id="analytics-export">Export CSV</button></div><p class="helper">Date range applies to invoice creation date. Test count uses invoice item quantity. Referrer outstanding shows only invoices assigned to referrer responsibility.</p></div>
+          <div id="analytics-summary" class="analytics-summary"></div>
+          <div class="card"><div class="analytics-tabs" role="tablist"><button type="button" class="btn btn-primary" data-analytics-tab="tests">Test-wise Count</button><button type="button" class="btn btn-secondary" data-analytics-tab="doctors">Doctor-wise</button><button type="button" class="btn btn-secondary" data-analytics-tab="referrers">Referrer-wise</button><button type="button" class="btn btn-secondary" data-analytics-tab="outstanding">Outstanding</button></div><div id="analytics-report-content"><div class="empty-state">Select a date range and generate a report.</div></div></div>
+        </section>
         <section id="view-accounts" class="view" hidden>
 <div class="section-intro"><div><h2>Accounts</h2><p>Track operating expenses and review collection and due totals.</p></div><button class="btn btn-secondary" id="refresh-accounts" type="button">Refresh</button></div>
 <article class="card"><div class="card-heading"><div><h3>Record Expense</h3><p>Record operational expenses without changing existing invoices.</p></div></div>
@@ -329,6 +337,7 @@
   <script src="/assets/js/vendor/qrcode.min.js"></script>
 
   <script src="/assets/js/reports.js"></script>
+  <script src="/assets/js/analytics.js"></script>
   <script src="/assets/js/doctors.js"></script>
   <script src="/assets/js/referrers.js"></script>
   <script src="/assets/js/app.js"></script>
