@@ -987,3 +987,7 @@ body.print-report-mode .lab-report-sheet:has(.urine-report-section) .lab-report-
   page-break-inside: avoid !important;
  }
 }
+.admin-due-discount { grid-column: 1 / -1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:12px; border:1px solid var(--border-color,#d0d5dd); border-radius:10px; background:var(--surface-soft,#f8fafc); }
+.admin-due-discount[hidden] { display:none !important; }
+.admin-due-discount .field-help { grid-column:1/-1; margin:0; font-size:.875rem; color:var(--text-muted,#667085); }
+@media(max-width:600px){.admin-due-discount{grid-template-columns:1fr}.admin-due-discount .field-help{grid-column:1}}
