@@ -19,7 +19,7 @@
     const target=$("#view-"+view);
     if(!target){A.showNotice?.("This section is not available in the current app version. Refresh the app and try again.","error");return;}
     $$(".view").forEach(v=>{v.hidden=true;});target.hidden=false;
-    $(".nav-item[data-view]").forEach(b=>{const isAnalyticsChild=b.dataset.view==="analytics"&&Boolean(b.dataset.analyticsTab);const active=b.dataset.view===view&&(view!=="settings"||b.dataset.settingsPage===(settingsPage||"templates"))&&(!isAnalyticsChild||b.dataset.analyticsTab===(analyticsTab||"tests"))&&(!analyticsTab||b.dataset.analyticsTab===analyticsTab||!isAnalyticsChild);b.classList.toggle("active",active);});
+    $$(".nav-item[data-view]").forEach(b=>{const isAnalyticsChild=b.dataset.view==="analytics"&&Boolean(b.dataset.analyticsTab);const active=b.dataset.view===view&&(view!=="settings"||b.dataset.settingsPage===(settingsPage||"templates"))&&(!isAnalyticsChild||b.dataset.analyticsTab===(analyticsTab||"tests"))&&(!analyticsTab||b.dataset.analyticsTab===analyticsTab||!isAnalyticsChild);b.classList.toggle("active",active);});
     if(view==="settings")applySettingsPage(settingsPage||"templates");
     const heading=$("#page-title");if(heading)heading.textContent=view==="settings"?({templates:"Report Templates",configuration:"Report Configuration",ultrasound:"Ultrasound Signatory",application:"Application Settings",invoice:"Invoice Settings"}[settingsPage||"templates"]||"Settings"):(titles[view]||"Dashboard");
     if(view==="analytics")toggleAnalyticsMenu(true);
