@@ -79,7 +79,7 @@
   function visiblePayments(r){return data.payments.filter(p=>inRange(p.received_at,r))}
   function visibleExpenses(r){return data.expenses.filter(e=>inRange(e.expense_date,r))}
   function setPanel(){
-    const expense=activeTab==="expenses";$("#accounts-report-panel").hidden=expense;
+    const expense=activeTab==="expenses";$("#accounts-report-panel").hidden=false;
     document.querySelectorAll(".accounts-expenses-panel").forEach(el=>el.hidden=!expense);
     $("#accounts-report-title").textContent=labels[activeTab][0];$("#accounts-report-description").textContent=labels[activeTab][1];
     document.querySelectorAll(".accounts-submenu [data-accounts-tab]").forEach(b=>{const on=b.dataset.accountsTab===activeTab;b.classList.toggle("active",on);b.setAttribute("aria-current",on?"page":"false")});
