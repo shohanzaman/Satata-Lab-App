@@ -45,6 +45,7 @@ body.print-report-mode #report-preview-content .lab-report-sheet:last-child{brea
 .lab-report-code small{font-size:7pt;margin-top:4px;overflow-wrap:anywhere}
 .lab-report-referrer{grid-column:1/-1;display:grid;grid-template-columns:100px 1fr;gap:5px;border-top:1px solid #bbb;padding-top:5px}
 .lab-report-title{text-align:center;text-decoration:underline;text-underline-offset:3px;font-size:17pt;line-height:1.2;margin:16px 0 18px;font-weight:800}
+.lab-report-machine-note{text-align:center;font-size:9pt;line-height:1.25;margin:-10px 0 12px;color:#333;font-style:italic}
 .lab-report-test-block{margin:0 0 12px;break-inside:auto;page-break-inside:auto}
 .lab-report-test-block>h3{font-size:12pt;font-weight:800;margin:12px 0 5px}
 .lab-report-values{width:100%;border-collapse:collapse;font-size:9.5pt;margin:4px 0 10px}
