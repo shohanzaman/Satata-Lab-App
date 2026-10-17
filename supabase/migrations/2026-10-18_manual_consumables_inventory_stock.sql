@@ -17,7 +17,7 @@ cross join (values
   ('Urine Pot','other'),
   ('Syringe','blood')
 ) as x(name,department)
-on conflict(user_id,name) do nothing;
+on conflict(user_id,name) do update set low_stock_threshold=case when excluded.name='Syringe' then 20 else public.reagents.low_stock_threshold end;
 
 -- A syringe is consumed once when the first result for a billed blood test is entered.
 insert into public.reagent_test_recipes(user_id,test_id,reagent_id,quantity_per_test,active,notes)
@@ -35,8 +35,8 @@ declare v_syringe_id uuid;
 begin
   if new.department='blood' and new.active then
     insert into public.reagents(user_id,name,department,unit,low_stock_threshold,active,notes)
-    values(new.user_id,'Syringe','blood','piece',5,true,'Consumable stock item; one syringe per blood test result entry.')
-    on conflict(user_id,name) do update set active=true;
+    values(new.user_id,'Syringe','blood','piece',20,true,'Consumable stock item; one syringe per blood test result entry.')
+    on conflict(user_id,name) do update set active=true,low_stock_threshold=20;
     select id into v_syringe_id from public.reagents where user_id=new.user_id and name='Syringe' and active;
     if v_syringe_id is not null then
       insert into public.reagent_test_recipes(user_id,test_id,reagent_id,quantity_per_test,active,notes)
