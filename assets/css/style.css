@@ -1153,3 +1153,29 @@ body.print-report-mode .lab-report-sheet:has(.urine-report-section) .lab-report-
 @media(prefers-reduced-motion:reduce){
   #view-test-catalog *,#view-reagents *{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* Analytics and Accounts report filters: paired date controls and clear people filters */
+.analytics-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.analytics-filter-grid label,
+.accounts-report-filters>label{display:flex;flex-direction:column;gap:7px;min-width:0;font-size:12px;font-weight:700;color:var(--text)}
+.analytics-filter-grid input,
+.analytics-filter-grid select,
+.accounts-report-filters input,
+.accounts-report-filters select{width:100%;min-width:0;min-height:44px;border-radius:11px}
+.analytics-filters{padding:clamp(14px,2.5vw,22px)}
+.analytics-filters .form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.analytics-filters .helper{margin:12px 0 0;line-height:1.55}
+.accounts-report-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.accounts-report-filters>label:nth-child(3){grid-column:1/-1}
+.accounts-report-filters>.form-actions{grid-column:1/-1;display:flex;gap:9px;flex-wrap:wrap}
+@media(min-width:900px){
+ .analytics-filter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .accounts-report-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .accounts-report-filters>label:nth-child(3){grid-column:auto}
+}
+@media(max-width:420px){
+ .analytics-filter-grid,.accounts-report-filters{gap:10px}
+ .analytics-filter-grid label,.accounts-report-filters>label{font-size:11px}
+ .analytics-filters .form-actions .btn,.accounts-report-filters .form-actions .btn{flex:1 1 calc(50% - 8px);min-height:42px}
+}
