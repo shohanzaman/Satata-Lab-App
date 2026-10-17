@@ -307,7 +307,7 @@ DECLARE
  v_discount numeric(12,2) := round(coalesce(p_discount_amount,0));
  v_new_paid numeric(12,2);
  v_new_due numeric(12,2);
- v_method text := lower(coalesce(nullif(trim(p_payment_method,''),' '),'cash'));
+ v_method text := lower(coalesce(nullif(trim(coalesce(p_payment_method,'')),''),'cash'));
  v_reason text := nullif(trim(coalesce(p_discount_reason,'')),'');
 BEGIN
  IF v_uid IS NULL THEN RAISE EXCEPTION 'Authentication required'; END IF;
