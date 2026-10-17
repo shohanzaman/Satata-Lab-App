@@ -22,6 +22,7 @@
     $(".nav-item[data-view]").forEach(b=>{const isAnalyticsChild=b.dataset.view==="analytics"&&Boolean(b.dataset.analyticsTab);const active=b.dataset.view===view&&(view!=="settings"||b.dataset.settingsPage===(settingsPage||"templates"))&&(!isAnalyticsChild||b.dataset.analyticsTab===(analyticsTab||"tests"))&&(!analyticsTab||b.dataset.analyticsTab===analyticsTab||!isAnalyticsChild);b.classList.toggle("active",active);});
     if(view==="settings")applySettingsPage(settingsPage||"templates");
     const heading=$("#page-title");if(heading)heading.textContent=view==="settings"?({templates:"Report Templates",configuration:"Report Configuration",ultrasound:"Ultrasound Signatory",application:"Application Settings",invoice:"Invoice Settings"}[settingsPage||"templates"]||"Settings"):(titles[view]||"Dashboard");
+    if(view==="analytics")toggleAnalyticsMenu(true);
     closeSidebar();
     // Navigation must succeed even if a section's data refresh fails.
     try{
@@ -48,8 +49,19 @@
     const labels={templates:"Report Templates",configuration:"Report Configuration",ultrasound:"Ultrasound Signatory",application:"Application Settings",invoice:"Invoice Settings"};
     const heading=$("#page-title");if(heading)heading.textContent=labels[selected]||"Settings";
   }
+  function toggleAnalyticsMenu(expand){
+    const button=$('[data-analytics-toggle="true"]'),submenu=$("#analytics-submenu");
+    if(!button||!submenu)return false;
+    const next=typeof expand==="boolean"?expand:button.getAttribute("aria-expanded")!=="true";
+    button.setAttribute("aria-expanded",String(next));submenu.hidden=!next;
+    button.classList.toggle("submenu-open",next);
+    const chevron=button.querySelector(".nav-chevron");if(chevron)chevron.textContent=next?"▾":"▸";
+    return next;
+  }
   function handleDocumentClick(e){
     const target=e.target instanceof Element?e.target:null;if(!target)return;
+    const analyticsToggle=target.closest('.nav-item[data-analytics-toggle="true"]');
+    if(analyticsToggle){e.preventDefault();const expanded=toggleAnalyticsMenu();if(expanded)go("analytics",null,"tests");return;}
     const item=target.closest(".nav-item[data-view]");
     if(item){e.preventDefault();go(item.dataset.view,item.dataset.settingsPage,item.dataset.analyticsTab);return;}
     const shortcut=target.closest("[data-go]");
