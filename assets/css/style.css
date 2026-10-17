@@ -1008,3 +1008,13 @@ body.print-report-mode .lab-report-sheet:has(.urine-report-section) .lab-report-
  body.print-invoice-mode .print-paper-receipt .print-head-main{display:block!important}
  body.print-invoice-mode .print-paper-receipt .print-invoice-qr{display:none!important}
 }
+/* Diagnostic letterhead upload and PDF export controls */
+.report-letterhead-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
+.report-letterhead-preview{display:block;width:min(100%,320px);max-height:420px;object-fit:contain;object-position:top left;border:1px solid var(--line,#d7dee6);border-radius:10px;background:#fff;margin-top:12px;}
+.report-letterhead-preview[hidden]{display:none!important;}
+.report-export-pdf{flex:1 1 100%;min-height:48px;white-space:normal;}
+#report-print-actions,#ultrasound-report-actions{display:flex;flex-wrap:wrap;gap:10px;}
+.lab-report-sheet{position:relative;isolation:isolate;}
+.report-letterhead-background{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;z-index:-1!important;pointer-events:none!important;display:block!important;}
+.lab-report-sheet.has-letterhead{background:transparent!important;min-height:277mm;}
+@media print{body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead{background:transparent!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;min-height:277mm!important;}body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead .report-letterhead-background{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;z-index:-1!important;}body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead{position:relative!important;isolation:isolate!important;}}
