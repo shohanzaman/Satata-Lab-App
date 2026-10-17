@@ -991,3 +991,20 @@ body.print-report-mode .lab-report-sheet:has(.urine-report-section) .lab-report-
 .admin-due-discount[hidden] { display:none !important; }
 .admin-due-discount .field-help { grid-column:1/-1; margin:0; font-size:.875rem; color:var(--text-muted,#667085); }
 @media(max-width:600px){.admin-due-discount{grid-template-columns:1fr}.admin-due-discount .field-help{grid-column:1}}
+
+/* Invoice settings controls and selectable print paper sizes */
+.invoice-setting-toggles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px;border:1px solid var(--border-color,#d0d5dd);border-radius:10px}
+.invoice-setting-toggles>strong{grid-column:1/-1}
+.invoice-setting-toggles label{display:flex;align-items:center;gap:8px;font-weight:500}
+.invoice-setting-toggles input{width:auto;min-width:16px}
+@media(max-width:700px){.invoice-setting-toggles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{
+ body.print-invoice-mode .print-invoice.print-paper-a4{width:190mm!important;min-height:270mm!important;padding:8mm!important;font-size:11pt!important}
+ body.print-invoice-mode .print-invoice.print-paper-a5{width:140mm!important;min-height:190mm!important;padding:5mm!important;font-size:9pt!important}
+ body.print-invoice-mode .print-invoice.print-paper-receipt{width:72mm!important;min-height:0!important;padding:3mm!important;font-size:8pt!important}
+ body.print-invoice-mode .print-paper-receipt .print-patient-grid{grid-template-columns:1fr!important}
+ body.print-invoice-mode .print-paper-receipt .print-items{font-size:7.5pt!important}
+ body.print-invoice-mode .print-paper-receipt .print-items th:nth-child(3),body.print-invoice-mode .print-paper-receipt .print-items td:nth-child(3){display:none!important}
+ body.print-invoice-mode .print-paper-receipt .print-head-main{display:block!important}
+ body.print-invoice-mode .print-paper-receipt .print-invoice-qr{display:none!important}
+}
