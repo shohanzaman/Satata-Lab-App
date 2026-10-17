@@ -75,7 +75,16 @@
     const accountsToggle=target.closest('.nav-item[data-accounts-toggle="true"]');
     if(accountsToggle){e.preventDefault();const expanded=toggleAccountsMenu();if(expanded)go("accounts",null,null,"transactions");return;}
     const item=target.closest(".nav-item[data-view]");
-    if(item){e.preventDefault();go(item.dataset.view,item.dataset.settingsPage,item.dataset.analyticsTab,item.dataset.accountsTab);return;}
+    if(item){
+      e.preventDefault();
+      // Read submenu targets explicitly and switch the report tab before refreshing data.
+      const view=item.getAttribute("data-view");
+      const analyticsTab=item.getAttribute("data-analytics-tab");
+      const accountsTab=item.getAttribute("data-accounts-tab");
+      const settingsPage=item.getAttribute("data-settings-page");
+      go(view,settingsPage,analyticsTab,accountsTab);
+      return;
+    }
     const shortcut=target.closest("[data-go]");
     if(shortcut){e.preventDefault();go(shortcut.dataset.go);return;}
     const sidebar=$("#sidebar"),menu=$("#mobile-menu");
