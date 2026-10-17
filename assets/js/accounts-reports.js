@@ -61,6 +61,8 @@
   function referrer(i){const p=patient(i);return p.referrer_id?(data.referrers.get(p.referrer_id)||"Referrer record unavailable"):"No Referrer Assigned"}
   function paymentsFor(id){return data.paymentsByInvoice.get(id)||[]}
   function paidFor(id){return sum(paymentsFor(id),p=>n(p.amount))}
+  function paymentShare(p,r){if(r.department==="all")return n(p.amount);const invoice=inv(p.invoice_id),items=data.items.filter(i=>i.invoice_id===p.invoice_id&&deptMatch(i.department,r)),subtotal=n(invoice.subtotal);return subtotal>0?n(p.amount)*sum(items,i=>n(i.amount))/subtotal:0}
+  function paymentMatches(p,r){return r.department==="all"||data.items.some(i=>i.invoice_id===p.invoice_id&&deptMatch(i.department,r))}
   function allocation(item,invoice){
     const gross=n(item.amount??n(item.rate)*n(item.quantity||1)),subtotal=n(invoice.subtotal),total=n(invoice.total);
     const net=subtotal>0?gross*total/subtotal:0;
@@ -94,13 +96,13 @@
     }).join(""));
   }
   function renderPayments(r){
-    const rows=visiblePayments(r).sort((a,b)=>String(b.received_at).localeCompare(String(a.received_at)));
-    summary([["Receipts",rows.length],["Total Collected",money(sum(rows,p=>n(p.amount)))],["Cash",money(sum(rows,p=>p.payment_method==="cash"?n(p.amount):0))],["Non-cash",money(sum(rows,p=>p.payment_method!=="cash"?n(p.amount):0))]]);
-    $("#accounts-report-content").innerHTML=table(["Received","Invoice","Patient","Payer","Method",{label:"Amount",numeric:true},"Reference","Notes"],rows.map(p=>{const i=inv(p.invoice_id),pt=patient(i);return row([fmtDate(p.received_at),i.invoice_no||"—",pt.patient_name||"Unknown patient",p.payer_responsibility==="referrer"?"Referrer":"Patient",p.payment_method,{html:money(p.amount),numeric:true},p.reference||"—",p.notes||"—"])}).join(""));
+    const rows=visiblePayments(r).filter(p=>paymentMatches(p,r)).sort((a,b)=>String(b.received_at).localeCompare(String(a.received_at)));
+    summary([["Receipts",rows.length],["Total Collected",money(sum(rows,p=>paymentShare(p,r)))],["Cash",money(sum(rows,p=>p.payment_method==="cash"?paymentShare(p,r):0))],["Non-cash",money(sum(rows,p=>p.payment_method!=="cash"?paymentShare(p,r):0))]]);
+    $("#accounts-report-content").innerHTML=table(["Received","Invoice","Patient","Payer","Method",{label:"Amount",numeric:true},"Reference","Notes"],rows.map(p=>{const i=inv(p.invoice_id),pt=patient(i);return row([fmtDate(p.received_at),i.invoice_no||"—",pt.patient_name||"Unknown patient",p.payer_responsibility==="referrer"?"Referrer":"Patient",p.payment_method,{html:money(paymentShare(p,r)),numeric:true},p.reference||"—",p.notes||"—"])}).join(""));
   }
   function renderCollections(r){
     const map=new Map();
-    for(const p of visiblePayments(r)){const d=dateKey(p.received_at);if(!map.has(d))map.set(d,{date:d,count:0,total:0,cash:0,noncash:0,patient:0,referrer:0});const x=map.get(d);x.count++;x.total+=n(p.amount);if(p.payment_method==="cash")x.cash+=n(p.amount);else x.noncash+=n(p.amount);if(p.payer_responsibility==="referrer")x.referrer+=n(p.amount);else x.patient+=n(p.amount)}
+    for(const p of visiblePayments(r).filter(p=>paymentMatches(p,r))){const amount=paymentShare(p,r),d=dateKey(p.received_at);if(!map.has(d))map.set(d,{date:d,count:0,total:0,cash:0,noncash:0,patient:0,referrer:0});const x=map.get(d);x.count++;x.total+=amount;if(p.payment_method==="cash")x.cash+=amount;else x.noncash+=amount;if(p.payer_responsibility==="referrer")x.referrer+=amount;else x.patient+=amount}
     const rows=[...map.values()].sort((a,b)=>b.date.localeCompare(a.date));
     summary([["Collection Days",rows.length],["Actual Collections",money(sum(rows,x=>x.total))],["Patient Receipts",money(sum(rows,x=>x.patient))],["Referrer Receipts",money(sum(rows,x=>x.referrer))]]);
     $("#accounts-report-content").innerHTML=table(["Date",{label:"Receipts",numeric:true},{label:"Cash",numeric:true},{label:"Non-cash",numeric:true},{label:"Patient",numeric:true},{label:"Referrer",numeric:true},{label:"Total",numeric:true}],rows.map(x=>row([fmtDate(x.date),{html:String(x.count),numeric:true},{html:money(x.cash),numeric:true},{html:money(x.noncash),numeric:true},{html:money(x.patient),numeric:true},{html:money(x.referrer),numeric:true},{html:"<b>"+money(x.total)+"</b>",numeric:true}])).join(""));
@@ -180,7 +182,7 @@
       data.invoices=invoices;data.invoiceMap=new Map(invoices.map(i=>[i.id,i]));data.payments=payments;data.paymentsByInvoice=new Map();
       payments.forEach(p=>{if(!data.paymentsByInvoice.has(p.invoice_id))data.paymentsByInvoice.set(p.invoice_id,[]);data.paymentsByInvoice.get(p.invoice_id).push(p)});
       data.discounts=discounts;data.expenses=expenses;data.patients=new Map(patients.map(p=>[p.id,p.patient_name? p: p]));data.doctors=new Map(doctors.map(d=>[d.id,d.name]));data.referrers=new Map(referrers.map(x=>[x.id,x.name]));
-      const r=filters(),ids=invoices.filter(i=>inRange(i.created_at,r)).map(i=>i.id);data.items=await fetchItems(ids);
+      const r=filters(),idsSet=new Set(invoices.filter(i=>inRange(i.created_at,r)).map(i=>i.id));payments.filter(p=>inRange(p.received_at,r)).forEach(p=>idsSet.add(p.invoice_id));data.items=await fetchItems([...idsSet]);
       $("#accounts-collected").textContent=money(sum(payments,p=>n(p.amount)));$("#accounts-due").textContent=money(sum(invoices,i=>n(i.due)));$("#accounts-expenses").textContent=money(sum(expenses,e=>n(e.amount)));
       loaded=true;setPanel();render();
     }catch(err){
