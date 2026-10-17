@@ -75,8 +75,11 @@
     return {gross,net,paid,due};
   }
   function table(headers,rows){
-    if(!rows.length)return '<div class="accounts-report-empty">No records found for the selected filters.</div>';
-    return '<div class="accounts-report-content-wrap"><table class="accounts-report-table"><thead><tr>'+headers.map(h=>'<th'+(h.numeric?' class="numeric"':'')+'>'+esc(h.label||h)+'</th>').join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table></div>';
+    // Renderers pass either an array of row fragments or a pre-joined HTML string.
+    // Normalize both forms here so every Accounts submenu can render safely.
+    const body=Array.isArray(rows)?rows.join(""):String(rows??"");
+    if(!body.trim())return '<div class="accounts-report-empty">No records found for the selected filters.</div>';
+    return '<div class="accounts-report-content-wrap"><table class="accounts-report-table"><thead><tr>'+headers.map(h=>'<th'+(h.numeric?' class="numeric"':'')+'>'+esc(h.label||h)+'</th>').join("")+'</tr></thead><tbody>'+body+'</tbody></table></div>';
   }
   function row(cells){return '<tr>'+cells.map(c=>typeof c==="object"&&c.html!==undefined?'<td'+(c.numeric?' class="numeric"':'')+'>'+c.html+'</td>':'<td>'+esc(c??"—")+'</td>').join("")+'</tr>'}
   function kpi(label,value){return '<article class="stat-card"><span class="stat-label">'+esc(label)+'</span><strong>'+value+'</strong></article>'}
