@@ -47,6 +47,8 @@
     return qty>0?bs.reduce((n,b)=>n+Number(b.purchase_cost||0),0)/qty:0;
   }
   function renderRecipes(){
+    const list=$("#reagent-recipes-table"),toggle=$("#toggle-reagent-recipes"),count=$("#reagent-recipe-count");
+    if(count)count.textContent=recipes.length+" consumption recipe"+(recipes.length===1?"":"s");
     const rows=recipes.map(r=>{
       const t=testById(r.test_id),g=reagentById(r.reagent_id),use=Number(r.quantity_per_test)||0;
       const unitCost=reagentCostPerUnit(r.reagent_id),cost=unitCost*use,available=availableFor(r.reagent_id);
@@ -54,7 +56,10 @@
       const percent=available>0&&use>0?Math.min(100,Math.max(0,possible*use/available*100)):0;
       return '<article class="reagent-recipe-card '+(!r.active?'is-inactive':'')+'"><div class="recipe-card-top"><div><span class="recipe-card-kicker">'+esc(deptLabel(t.department))+'</span><h4>'+esc(t.name||"Unknown test")+'</h4></div><span class="recipe-status '+(r.active?'active':'inactive')+'">'+(r.active?'Active':'Inactive')+'</span></div><div class="recipe-reagent-name"><span class="recipe-flask">⚗</span><div><small>Reagent</small><b>'+esc(g.name||"Unknown reagent")+'</b></div></div><div class="recipe-metrics"><div><small>Per test</small><strong>'+esc(fmtQty(useQty))+' <small>'+esc(unitLabel(g.unit))+'</small></strong></div><div><small>Usable stock</small><strong>'+esc(fmtQty(stockQty))+' <small>'+esc(unitLabel(g.unit))+'</small></strong></div><div><small>Tests possible</small><strong class="recipe-test-count">'+esc(fmtQty(possible))+'</strong></div></div><div class="recipe-progress"><span style="width:'+percent+'%"></span></div><div class="recipe-card-bottom"><span>Est. reagent cost / test <b>৳ '+esc(cost.toFixed(2))+'</b></span><button class="btn btn-secondary btn-small" type="button" data-disable-recipe="'+esc(r.id)+'" '+(!r.active?'disabled':'')+'>'+(r.active?'Disable':'Disabled')+'</button></div>'+(r.notes?'<p class="recipe-note">'+esc(r.notes)+'</p>':'')+'</article>';
     }).join("");
-    $("#reagent-recipes-table").innerHTML=rows||'<div class="empty-state">No consumption recipes configured yet. Select a test and reagent above to create the first recipe card.</div>';
+    list.innerHTML=rows||'<div class="empty-state">No consumption recipes configured yet. Select a test and reagent above to create the first recipe card.</div>';
+    const expanded=toggle?.getAttribute("aria-expanded")==="true";
+    list.hidden=!expanded;
+    if(toggle){toggle.hidden=recipes.length===0;toggle.textContent=expanded?"Hide recipes":"Show recipes";toggle.setAttribute("aria-expanded",String(expanded));}
   }
   function renderMovements(){
     const rows=movements.map(m=>{const r=reagentById(m.reagent_id);return '<tr><td>'+esc(new Date(m.created_at).toLocaleString("en-GB"))+'</td><td>'+esc(r.name||"Reagent")+'</td><td>'+esc(m.movement_type)+'</td><td>'+esc(fmtQty(fromStoredQty(m.quantity_delta,m.unit)))+' '+esc(unitLabel(m.unit))+'</td><td>'+esc(m.batch_id?batches.find(b=>b.id===m.batch_id)?.batch_no||"—":"—")+'</td><td>'+esc(m.note||"")+'</td></tr>'}).join("");
@@ -155,6 +160,7 @@
     ["quantity_received","purchase_cost","reagent_id"].forEach(n=>batchForm.elements[n].addEventListener("input",updateBatchEstimate));
     batchForm.elements.reagent_id.addEventListener("change",updateBatchEstimate);
     $("#reagent-stock-search")?.addEventListener("input",renderStock);$("#reagent-form").addEventListener("submit",saveReagent);$("#reagent-batch-form").addEventListener("submit",receiveBatch);$("#reagent-recipe-form").addEventListener("submit",saveRecipe);$("#refresh-reagents").addEventListener("click",load);
+    $("#toggle-reagent-recipes")?.addEventListener("click",()=>{const list=$("#reagent-recipes-table"),btn=$("#toggle-reagent-recipes"),expanded=btn.getAttribute("aria-expanded")==="true";btn.setAttribute("aria-expanded",String(!expanded));btn.textContent=expanded?"Show recipes":"Hide recipes";list.hidden=expanded;});
     $("#reagent-recipes-table").addEventListener("click",e=>{const b=e.target.closest("[data-disable-recipe]");if(b)disableRecipe(b.dataset.disableRecipe)});
     $("#reagent-additional-usage-form").addEventListener("submit",saveAdditionalUsage);$("#refresh-reagent-history").addEventListener("click",loadHistory);$("#reagent-history-from").addEventListener("change",loadHistory);$("#reagent-history-to").addEventListener("change",loadHistory);$("#reagent-history-search").addEventListener("input",()=>{clearTimeout(window.__satataReagentHistoryTimer);window.__satataReagentHistoryTimer=setTimeout(loadHistory,250)});$("#additional-usage-date").value=today;
 
