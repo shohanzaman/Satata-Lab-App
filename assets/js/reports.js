@@ -290,7 +290,7 @@
    requireClient();
    const items=currentItems();if(!items.length)throw new Error("Select an invoice first.");
    const pending=[];for(const item of items){const d=valuesFor(item);if(d&&Object.values(d.values).some(v=>v))pending.push({item,...d})}
-   if(!pending.length)throw new Error("Enter at least one result for at least one test.");
+   if(!pending.length){if(opts.pdf){const saved=currentItems().filter(i=>reportMap().has(i.id)&&getTemplate(i));if(!saved.length)throw new Error("No saved report results found. Enter the results and tap Save All Reports first.");showPrintPreview(saved,reportMode);await exportReportPdf(true);return}throw new Error("Enter at least one result for at least one test.")}
    const newItems=pending.filter(d=>!reportMap().has(d.item.id));
    const stockResults=await Promise.all(newItems.map(d=>checkReportStock(d.item.test_id,d.item.quantity)));
    const overrides=new Set();
