@@ -15,11 +15,11 @@
     $("#sidebar")?.classList.add("open");$("#sidebar-overlay")?.classList.add("open");document.body.classList.add("sidebar-open");
     $("#mobile-menu")?.setAttribute("aria-expanded","true");
   }
-  function go(view,settingsPage){
+  function go(view,settingsPage,analyticsTab){
     const target=$("#view-"+view);
     if(!target){A.showNotice?.("This section is not available in the current app version. Refresh the app and try again.","error");return;}
     $$(".view").forEach(v=>{v.hidden=true;});target.hidden=false;
-    $$(".nav-item[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view&&(view!=="settings"||b.dataset.settingsPage===(settingsPage||"templates"))));
+    $(".nav-item[data-view]").forEach(b=>{const isAnalyticsChild=b.dataset.view==="analytics"&&Boolean(b.dataset.analyticsTab);const active=b.dataset.view===view&&(view!=="settings"||b.dataset.settingsPage===(settingsPage||"templates"))&&(!isAnalyticsChild||b.dataset.analyticsTab===(analyticsTab||"tests"))&&(!analyticsTab||b.dataset.analyticsTab===analyticsTab||!isAnalyticsChild);b.classList.toggle("active",active);});
     if(view==="settings")applySettingsPage(settingsPage||"templates");
     const heading=$("#page-title");if(heading)heading.textContent=view==="settings"?({templates:"Report Templates",configuration:"Report Configuration",ultrasound:"Ultrasound Signatory",application:"Application Settings",invoice:"Invoice Settings"}[settingsPage||"templates"]||"Settings"):(titles[view]||"Dashboard");
     closeSidebar();
@@ -32,7 +32,7 @@
       else if(view==="referrers")m.referrers?.render?.();
       else if(view==="results")m.results?.load?.();
       else if(view==="reports"||view==="ultrasound-reports")m.reports?.load?.();
-      else if(view==="analytics")m.analytics?.load?.();
+      else if(view==="analytics"){if(analyticsTab)m.analytics?.setTab?.(analyticsTab);m.analytics?.load?.();}
       else if(view==="reagents")m.reagents?.load?.();
       else if(view==="accounts"||view==="hr")m.accounts?.load?.();
       else if(view==="dashboard")m.dashboard?.render?.();
@@ -51,7 +51,7 @@
   function handleDocumentClick(e){
     const target=e.target instanceof Element?e.target:null;if(!target)return;
     const item=target.closest(".nav-item[data-view]");
-    if(item){e.preventDefault();go(item.dataset.view,item.dataset.settingsPage);return;}
+    if(item){e.preventDefault();go(item.dataset.view,item.dataset.settingsPage,item.dataset.analyticsTab);return;}
     const shortcut=target.closest("[data-go]");
     if(shortcut){e.preventDefault();go(shortcut.dataset.go);return;}
     const sidebar=$("#sidebar"),menu=$("#mobile-menu");
