@@ -178,7 +178,8 @@
               <label class="span-3">Notes<input name="notes" maxlength="500" placeholder="Optional usage notes"></label>
               <div class="span-3 form-actions"><button type="submit" class="btn btn-primary" id="save-reagent-recipe">Save Consumption Recipe</button></div>
             </form>
-            <div id="reagent-recipes-table" class="reagent-recipe-grid"><div class="empty-state">Sign in to load recipes.</div></div>
+            <div class="recipe-list-toolbar"><div><strong id="reagent-recipe-count">Consumption recipes</strong><small>Detailed test-wise stock calculations are hidden until requested.</small></div><button type="button" id="toggle-reagent-recipes" class="btn btn-secondary btn-small" aria-expanded="false">Show recipes</button></div>
+            <div id="reagent-recipes-table" class="reagent-recipe-grid" hidden><div class="empty-state">Sign in to load recipes.</div></div>
           </article>
           <article class="card reagent-stock-card"><div class="card-heading reagent-stock-heading"><div><h3>Current Stock</h3><p>Search by reagent name or department. Usable stock excludes expired batches.</p></div><label class="reagent-stock-search">Search stock<input id="reagent-stock-search" type="search" placeholder="Reagent or department…"></label></div><div id="reagent-stock-summary" class="reagent-stock-summary" aria-live="polite"></div><div id="reagent-stock-table" class="table-wrap"><div class="empty-state">Sign in to load reagent stock.</div></div></article>
           <article class="card"><div class="card-heading"><div><h3>Additional / Outside Test Usage</h3><p>Record reagent consumption for an additional test that is not linked to a regular invoice. Shortages require explicit confirmation.</p></div></div>
