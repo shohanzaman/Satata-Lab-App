@@ -14,7 +14,9 @@
     "discount-summary":["Discount Summary","Invoice discount is counted once; extra_discount is displayed as a breakdown."],
     "discount-audit":["Extra Discount Audit","Audited due-discount records with reason and approver ID; older invoice-entry discounts may lack a stored reason."],
     expenses:["Expense Entry & Summary","Use the existing expense form and view date-filtered expense records."],
-    financial:["Financial Statements","Cash movement uses actual receipts less expenses. Profit/loss is an indicative operational summary."]
+    "daily-cash":["Daily Cash Summary","Actual payment receipts less recorded expenses, grouped by date."],
+    financial:["Financial Statement","Invoice value, actual collections and current receivables; department values are allocated proportionally."],
+    "profit-loss":["Profit/Loss Summary","Indicative operating result from net invoice value, audited due discounts and recorded expenses."]
   };
   const tabs=Object.keys(labels);
   let activeTab="transactions",loaded=false,busy=false;
@@ -163,9 +165,29 @@
     const rows=[...days.values()].sort((a,b)=>b.date.localeCompare(a.date));
     $("#accounts-report-content").innerHTML=table(["Date",{label:"Net Invoices",numeric:true},{label:"Payments Received",numeric:true},{label:"Expenses",numeric:true},{label:"Net Cash Movement",numeric:true}],rows.map(x=>row([fmtDate(x.date),{html:money(x.billed),numeric:true},{html:money(x.paid),numeric:true},{html:money(x.expense),numeric:true},{html:money(x.paid-x.expense),numeric:true}])).join(""))+'<p class="helper">Operational summary only, not a statutory balance sheet. Indicative P/L = net invoice value − audited extra due discounts − recorded expenses. If staff salaries are also entered as expenses, do not subtract payroll a second time.'+(r.department==="all"?"":" Department-filtered expenses are excluded because expenses have no department field in the current database.")+'</p>';
   }
+  function renderDailyCash(r){
+    const payments=visiblePayments(r).filter(p=>paymentMatches(p,r)),expenses=r.department==="all"?visibleExpenses(r):[],days=new Map();
+    const ensure=d=>{if(!days.has(d))days.set(d,{date:d,cash:0,noncash:0,expense:0});return days.get(d)};
+    payments.forEach(p=>{const x=ensure(dateKey(p.received_at)),amount=paymentShare(p,r);if(p.payment_method==="cash")x.cash+=amount;else x.noncash+=amount});
+    expenses.forEach(e=>ensure(dateKey(e.expense_date)).expense+=n(e.amount));
+    const rows=[...days.values()].sort((a,b)=>b.date.localeCompare(a.date)),cash=sum(rows,x=>x.cash),noncash=sum(rows,x=>x.noncash),expense=sum(rows,x=>x.expense);
+    summary([["Cash Receipts",money(cash)],["Non-cash Receipts",money(noncash)],["Expenses",r.department==="all"?money(expense):"Not department-tagged"],["Net Cash Movement",money(cash+noncash-expense)]]);
+    $("#accounts-report-content").innerHTML=table(["Date",{label:"Cash",numeric:true},{label:"Non-cash",numeric:true},{label:"Total Receipts",numeric:true},{label:"Expenses",numeric:true},{label:"Net Movement",numeric:true}],rows.map(x=>row([fmtDate(x.date),{html:money(x.cash),numeric:true},{html:money(x.noncash),numeric:true},{html:money(x.cash+x.noncash),numeric:true},{html:money(x.expense),numeric:true},{html:money(x.cash+x.noncash-x.expense),numeric:true}])).join(""))+(r.department==="all"?"":'<p class="helper">Expenses are not department-tagged in the current schema and are excluded from department-filtered cash summaries.</p>');
+  }
+  function renderProfitLoss(r){
+    const invoices=visibleInvoices(r).filter(i=>invoiceDeptShare(i,r)>0),discounts=data.discounts.filter(d=>inRange(d.created_at,r)),expenses=r.department==="all"?visibleExpenses(r):[];
+    const revenue=sum(invoices,i=>n(i.total)*invoiceDeptShare(i,r)),dueDiscount=sum(discounts,d=>r.department==="all"?n(d.amount):dueDiscountShare(d,r)),expense=sum(expenses,e=>n(e.amount));
+    summary([["Net Invoice Revenue",money(revenue)],["Extra Due Discounts",money(dueDiscount)],["Recorded Expenses",r.department==="all"?money(expense):"Not department-tagged"],["Indicative Profit/Loss",money(revenue-dueDiscount-expense)]]);
+    const days=new Map(),ensure=d=>{if(!days.has(d))days.set(d,{date:d,revenue:0,discount:0,expense:0});return days.get(d)};
+    invoices.forEach(i=>ensure(dateKey(i.created_at)).revenue+=n(i.total)*invoiceDeptShare(i,r));
+    discounts.forEach(d=>ensure(dateKey(d.created_at)).discount+=r.department==="all"?n(d.amount):dueDiscountShare(d,r));
+    expenses.forEach(e=>ensure(dateKey(e.expense_date)).expense+=n(e.amount));
+    const rows=[...days.values()].sort((a,b)=>b.date.localeCompare(a.date));
+    $("#accounts-report-content").innerHTML=table(["Date",{label:"Net Invoice Revenue",numeric:true},{label:"Extra Due Discount",numeric:true},{label:"Expenses",numeric:true},{label:"Indicative Result",numeric:true}],rows.map(x=>row([fmtDate(x.date),{html:money(x.revenue),numeric:true},{html:money(x.discount),numeric:true},{html:money(x.expense),numeric:true},{html:money(x.revenue-x.discount-x.expense),numeric:true}])).join(""))+'<p class="helper">Operational estimate, not a statutory P/L statement. Invoice-entry extra_discount is already included in invoice total/discount and is not subtracted again. If salaries are also entered as expenses, avoid double-counting payroll.'+(r.department==="all"?"":" Department-filtered expenses are excluded because expenses have no department field in the current schema.")+'</p>';
+  }
   function render(){
     const r=filters();if(!r.from||!r.to||r.from>r.to)throw new Error("Select a valid date range.");
-    if(activeTab==="transactions")renderTransactions(r);else if(activeTab==="payments")renderPayments(r);else if(activeTab==="collections")renderCollections(r);else if(activeTab==="category-income")renderCategory(r);else if(activeTab==="doctor-income")renderPeople(r,"doctor");else if(activeTab==="referrer-income")renderPeople(r,"referrer");else if(activeTab==="date-income")renderDateIncome(r);else if(activeTab==="patient-due")renderDue(r,"patient");else if(activeTab==="referrer-due")renderDue(r,"referrer");else if(activeTab==="discount-summary")renderDiscountSummary(r);else if(activeTab==="discount-audit")renderDiscountAudit(r);else if(activeTab==="expenses")renderExpenses(r);else renderFinancial(r);
+    if(activeTab==="transactions")renderTransactions(r);else if(activeTab==="payments")renderPayments(r);else if(activeTab==="collections")renderCollections(r);else if(activeTab==="category-income")renderCategory(r);else if(activeTab==="doctor-income")renderPeople(r,"doctor");else if(activeTab==="referrer-income")renderPeople(r,"referrer");else if(activeTab==="date-income")renderDateIncome(r);else if(activeTab==="patient-due")renderDue(r,"patient");else if(activeTab==="referrer-due")renderDue(r,"referrer");else if(activeTab==="discount-summary")renderDiscountSummary(r);else if(activeTab==="discount-audit")renderDiscountAudit(r);else if(activeTab==="expenses")renderExpenses(r);else if(activeTab==="daily-cash")renderDailyCash(r);else if(activeTab==="profit-loss")renderProfitLoss(r);else renderFinancial(r);
   }
   function setTab(tab){activeTab=tabs.includes(tab)?tab:"transactions";setPanel();if(loaded){try{render()}catch(e){$("#accounts-report-content").innerHTML='<div class="accounts-report-empty">'+esc(e.message||"Could not render report.")+'</div>'}}}
   async function load(){
