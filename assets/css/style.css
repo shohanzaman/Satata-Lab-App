@@ -1200,3 +1200,41 @@ body.print-report-mode .lab-report-sheet:has(.urine-report-section) .lab-report-
  #view-reagents .reagent-stock-stat{padding:11px 12px}
  #view-reagents .reagent-stock-stat b{font-size:21px}
 }
+
+
+/* Test Catalog: simpler searchable catalog and compact responsive taxonomy */
+#view-test-catalog .catalog-list-heading{align-items:center}
+#view-test-catalog .catalog-list-heading h3{margin:0 0 4px}
+#view-test-catalog .catalog-list-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+#view-test-catalog .catalog-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 15px}
+#view-test-catalog .catalog-stat{display:flex;flex-direction:column;gap:7px;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2)}
+#view-test-catalog .catalog-stat span{font-size:11px;line-height:1.4;color:var(--muted)}
+#view-test-catalog .catalog-stat b{font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}
+#view-test-catalog .catalog-filter-bar{display:grid;grid-template-columns:minmax(220px,2fr) repeat(2,minmax(150px,1fr));gap:10px;align-items:end;padding:12px;margin-bottom:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2)}
+#view-test-catalog .catalog-filter-bar label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:11px;font-weight:700;color:var(--text)}
+#view-test-catalog .catalog-filter-bar input,#view-test-catalog .catalog-filter-bar select{width:100%;min-width:0;min-height:42px;border-radius:10px;background:var(--surface)}
+#view-test-catalog #catalog-table .data-table{min-width:700px}
+#view-test-catalog #catalog-table .data-table th{font-size:11px;white-space:nowrap}
+#view-test-catalog #catalog-table .data-table td{vertical-align:middle}
+#view-test-catalog #catalog-table .data-table td small{display:block;margin-top:3px;color:var(--muted);font-size:11px}
+#view-test-catalog .catalog-rate{font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+#view-test-catalog .catalog-type{display:inline-flex;padding:5px 8px;border-radius:999px;font-size:10px;line-height:1.3;font-weight:700;background:var(--surface-2);white-space:nowrap}
+#view-test-catalog .catalog-type.lab-test{color:#17663d;background:#e4f5eb}
+#view-test-catalog .catalog-type.imaging-report{color:#125d8a;background:#e3f3ff}
+#view-test-catalog .catalog-type.invoice-only{color:#87530b;background:#fff0d8}
+#view-test-catalog #taxonomy-table{margin-top:14px}
+#view-test-catalog #taxonomy-table .data-table{min-width:420px}
+#view-test-catalog #group-form,#view-test-catalog #subgroup-form{align-content:start;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+#view-test-catalog #group-form button,#view-test-catalog #subgroup-form button{width:100%;min-height:42px}
+#view-test-catalog #catalog-dialog .form-grid{gap:13px}
+@media(max-width:700px){
+ #view-test-catalog .catalog-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #view-test-catalog .catalog-stat{padding:11px 12px}
+ #view-test-catalog .catalog-stat b{font-size:20px}
+ #view-test-catalog .catalog-list-heading{align-items:stretch;flex-direction:column}
+ #view-test-catalog .catalog-list-heading>.btn{width:100%;min-height:42px}
+ #view-test-catalog .catalog-filter-bar{grid-template-columns:minmax(0,1fr);padding:10px}
+ #view-test-catalog .catalog-filter-bar label{font-size:12px}
+ #view-test-catalog #group-form,#view-test-catalog #subgroup-form{padding:11px}
+ #view-test-catalog #catalog-table .data-table{min-width:650px}
+}
