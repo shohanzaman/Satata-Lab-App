@@ -1,10 +1,10 @@
-const CACHE_NAME = "satata-lab-shell-v182";
+const CACHE_NAME = "satata-lab-shell-v183";
 const SHELL = [
   "/", "/index.html", "/manifest.json", "/assets/css/style.css", "/assets/icons/satata-lab.svg",
   "/assets/js/config.js", "/assets/js/core.js", "/assets/js/vendor/qrcode.min.js", "/assets/js/auth.js",
   "/assets/js/navigation.js", "/assets/js/dashboard.js", "/assets/js/invoice.js",
   "/assets/js/patients.js", "/assets/js/results.js", "/assets/js/reagents.js", "/assets/js/reports.js",
-  "/assets/js/test-catalog.js", "/assets/js/doctors.js", "/assets/js/referrers.js", "/assets/js/analytics.js", "/assets/js/app.js"
+  "/assets/js/test-catalog.js", "/assets/js/doctors.js", "/assets/js/referrers.js", "/assets/js/analytics.js", "/assets/js/accounts-reports.js", "/assets/js/app.js"
 ];
 self.addEventListener("install", event => {
   // One missing optional shell asset must not prevent the updated worker from activating.

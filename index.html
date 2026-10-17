@@ -34,7 +34,26 @@
       <button class="nav-item" data-view="doctors"><span>✚</span> Doctors</button>
       <button class="nav-item" data-view="referrers"><span>♧</span> Local Referrers</button>
       <div class="nav-label">ACCOUNTS & HR</div>
-      <button class="nav-item" data-view="accounts"><span>৳</span> Accounts</button>
+      <button class="nav-item" data-view="accounts" data-accounts-toggle="true" aria-expanded="false" aria-controls="accounts-submenu"><span>৳</span> Accounts <span class="nav-chevron" aria-hidden="true">▸</span></button>
+      <div class="nav-submenu accounts-submenu" id="accounts-submenu" aria-label="Accounts report sections" hidden>
+        <div class="nav-subgroup-label">Transactions &amp; Collections</div>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="transactions">View Transactions</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="payments">Payment Receive List</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="collections">Collection History</button>
+        <div class="nav-subgroup-label">Income Reports</div>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="category-income">Daily Test Category-wise Report</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="doctor-income">Doctor-wise Test Income</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="referrer-income">Referrer-wise Income</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="date-income">Date-to-date Income Report</button>
+        <div class="nav-subgroup-label">Due &amp; Discount</div>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="patient-due">Patient Due Report</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="referrer-due">Referrer Due Report</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="discount-summary">Discount Summary</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="discount-audit">Extra Discount Audit</button>
+        <div class="nav-subgroup-label">Expenses &amp; Financial Statements</div>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="expenses">Expense Entry &amp; Summary</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="financial">Financial Statements</button>
+      </div>
       <button class="nav-item" data-view="reagents"><span>⚗</span> Reagent Inventory</button>
       <button class="nav-item" data-view="hr"><span>♙</span> Human Resources</button>
       <div class="nav-label">SETTINGS</div>
@@ -215,8 +234,19 @@
           <div class="card"><div id="analytics-report-content"><div class="empty-state">Select a date range and generate a report.</div></div></div>
         </section>
         <section id="view-accounts" class="view" hidden>
-<div class="section-intro"><div><h2>Accounts</h2><p>Track operating expenses and review collection and due totals.</p></div><button class="btn btn-secondary" id="refresh-accounts" type="button">Refresh</button></div>
-<article class="card"><div class="card-heading"><div><h3>Record Expense</h3><p>Record operational expenses without changing existing invoices.</p></div></div>
+<div class="section-intro"><div><h2>Accounts</h2><p>Transactions, actual collections, outstanding balances, discounts and department-wise financial reports.</p></div><button class="btn btn-secondary" id="refresh-accounts" type="button">Refresh</button></div>
+<article class="card accounts-report-card" id="accounts-report-panel">
+  <div class="card-heading"><div><h3 id="accounts-report-title">View Transactions</h3><p id="accounts-report-description">Invoice ledger by invoice date.</p></div><button class="btn btn-secondary btn-small" id="accounts-report-export" type="button">Export CSV</button></div>
+  <div class="form-grid three-col accounts-report-filters">
+    <label>From date<input id="accounts-date-from" type="date"></label><label>To date<input id="accounts-date-to" type="date"></label>
+    <label>Department<select id="accounts-department-filter"><option value="all">All Departments</option><option value="lab">Lab Department</option><option value="xray">X-Ray Department</option><option value="ecg">ECG</option></select></label>
+    <div class="span-3 form-actions"><button class="btn btn-primary" id="accounts-report-run" type="button">Generate Report</button><button class="btn btn-secondary" id="accounts-report-today" type="button">Today</button><button class="btn btn-secondary" id="accounts-report-month" type="button">This Month</button></div>
+  </div>
+  <p class="helper accounts-report-note">Collections use recorded payment entries, not invoice value. Doctor-wise and referrer-wise views are separate breakdowns and must not be added together.</p>
+  <div id="accounts-report-summary" class="stats-grid accounts-report-summary"></div>
+  <div id="accounts-report-content" class="table-wrap"><div class="empty-state">Choose a report from the Accounts menu.</div></div>
+</article>
+<article class="card accounts-expenses-panel" id="accounts-expense-entry-panel"><div class="card-heading"><div><h3>Record Expense</h3><p>Record operational expenses without changing existing invoices.</p></div></div>
 <form id="expense-form" class="form-grid three-col">
 <label>Date *<input name="expense_date" id="expense-date" type="date" required></label>
 <label>Category *<select name="category" required><option>Supplies</option><option>Salary</option><option>Utilities</option><option>Rent</option><option>Maintenance</option><option>Transport</option><option>Other</option></select></label>
@@ -224,8 +254,8 @@
 <label>Payment Method *<select name="payment_method"><option value="cash">Cash</option><option value="mobile_banking">Mobile Banking</option><option value="bank_transfer">Bank Transfer</option><option value="card">Card</option><option value="other">Other</option></select></label>
 <label class="span-3">Description<input name="description" maxlength="300"></label>
 <div class="span-3 form-actions"><button class="btn btn-primary" type="submit" id="save-expense">Save Expense</button></div></form></article>
-<div class="stats-grid"><article class="stat-card"><span class="stat-label">Invoice Collection</span><strong id="accounts-collected">৳ —</strong></article><article class="stat-card"><span class="stat-label">Outstanding Due</span><strong id="accounts-due">৳ —</strong></article><article class="stat-card"><span class="stat-label">Recorded Expenses</span><strong id="accounts-expenses">৳ —</strong></article></div>
-<article class="card"><div class="card-heading"><h3>Expense Ledger</h3></div><div id="expenses-table" class="table-wrap"><div class="empty-state">Sign in to load expenses.</div></div></article></section>
+<div class="stats-grid accounts-expenses-panel" id="accounts-existing-summary"><article class="stat-card"><span class="stat-label">Invoice Collection</span><strong id="accounts-collected">৳ —</strong></article><article class="stat-card"><span class="stat-label">Outstanding Due</span><strong id="accounts-due">৳ —</strong></article><article class="stat-card"><span class="stat-label">Recorded Expenses</span><strong id="accounts-expenses">৳ —</strong></article></div>
+<article class="card accounts-expenses-panel" id="accounts-expense-ledger-panel"><div class="card-heading"><h3>Expense Ledger</h3></div><div id="expenses-table" class="table-wrap"><div class="empty-state">Sign in to load expenses.</div></div></article></section>
 <section id="view-hr" class="view" hidden>
 <div class="section-intro"><div><h2>Human Resources</h2><p>Manage employee records, daily attendance, leave requests and monthly payroll.</p></div><button class="btn btn-secondary" id="refresh-hr" type="button">Refresh</button></div>
 <article class="card"><div class="card-heading"><div><h3>Employee Directory</h3><p>Staff profile and monthly salary.</p></div></div><form id="hr-employee-form" class="form-grid three-col">

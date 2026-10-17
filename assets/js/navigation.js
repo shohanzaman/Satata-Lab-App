@@ -15,7 +15,7 @@
     $("#sidebar")?.classList.add("open");$("#sidebar-overlay")?.classList.add("open");document.body.classList.add("sidebar-open");
     $("#mobile-menu")?.setAttribute("aria-expanded","true");
   }
-  function go(view,settingsPage,analyticsTab){
+  function go(view,settingsPage,analyticsTab,accountsTab){
     const target=$("#view-"+view);
     if(!target){A.showNotice?.("This section is not available in the current app version. Refresh the app and try again.","error");return;}
     $$(".view").forEach(v=>{v.hidden=true;});target.hidden=false;
@@ -23,6 +23,7 @@
     if(view==="settings")applySettingsPage(settingsPage||"templates");
     const heading=$("#page-title");if(heading)heading.textContent=view==="settings"?({templates:"Report Templates",configuration:"Report Configuration",ultrasound:"Ultrasound Signatory",application:"Application Settings",invoice:"Invoice Settings"}[settingsPage||"templates"]||"Settings"):(titles[view]||"Dashboard");
     if(view==="analytics")toggleAnalyticsMenu(true);
+    if(view==="accounts"){toggleAccountsMenu(true);A.modules.accountsReports?.setTab?.(accountsTab||"transactions");}
     closeSidebar();
     // Navigation must succeed even if a section's data refresh fails.
     try{
@@ -35,7 +36,8 @@
       else if(view==="reports"||view==="ultrasound-reports")m.reports?.load?.();
       else if(view==="analytics"){if(analyticsTab)m.analytics?.setTab?.(analyticsTab);m.analytics?.load?.();}
       else if(view==="reagents")m.reagents?.load?.();
-      else if(view==="accounts"||view==="hr")m.accounts?.load?.();
+      else if(view==="accounts"){m.accounts?.load?.();m.accountsReports?.load?.();}
+      else if(view==="hr")m.accounts?.load?.();
       else if(view==="dashboard")m.dashboard?.render?.();
     }catch(err){console.error("Satata navigation section refresh failed:",err);A.showNotice?.("Section opened, but its data could not refresh. Check the connection and try Refresh.","error");}
   }
@@ -58,12 +60,22 @@
     const chevron=button.querySelector(".nav-chevron");if(chevron)chevron.textContent=next?"▾":"▸";
     return next;
   }
+  function toggleAccountsMenu(expand){
+    const button=$('[data-accounts-toggle="true"]'),submenu=$("#accounts-submenu");
+    if(!button||!submenu)return false;
+    const next=typeof expand==="boolean"?expand:button.getAttribute("aria-expanded")!=="true";
+    button.setAttribute("aria-expanded",String(next));submenu.hidden=!next;button.classList.toggle("submenu-open",next);
+    const chevron=button.querySelector(".nav-chevron");if(chevron)chevron.textContent=next?"▾":"▸";
+    return next;
+  }
   function handleDocumentClick(e){
     const target=e.target instanceof Element?e.target:null;if(!target)return;
     const analyticsToggle=target.closest('.nav-item[data-analytics-toggle="true"]');
     if(analyticsToggle){e.preventDefault();const expanded=toggleAnalyticsMenu();if(expanded)go("analytics",null,"tests");return;}
+    const accountsToggle=target.closest('.nav-item[data-accounts-toggle="true"]');
+    if(accountsToggle){e.preventDefault();const expanded=toggleAccountsMenu();if(expanded)go("accounts",null,null,"transactions");return;}
     const item=target.closest(".nav-item[data-view]");
-    if(item){e.preventDefault();go(item.dataset.view,item.dataset.settingsPage,item.dataset.analyticsTab);return;}
+    if(item){e.preventDefault();go(item.dataset.view,item.dataset.settingsPage,item.dataset.analyticsTab,item.dataset.accountsTab);return;}
     const shortcut=target.closest("[data-go]");
     if(shortcut){e.preventDefault();go(shortcut.dataset.go);return;}
     const sidebar=$("#sidebar"),menu=$("#mobile-menu");
