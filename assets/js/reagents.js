@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const A=window.Satata,{ $,esc,money,state,client,showNotice,setBusy,requireClient }=A;
-  let reagents=[],batches=[],recipes=[],tests=[],movements=[];
+  let reagents=[],batches=[],recipes=[],tests=[],movements=[],bloodInvoiceItems=[];
   const unitLabel=u=>({piece:"piece",microliter:"mL",drop:"drop"}[u]||u||"—");
   const toStoredQty=(n,u)=>Number(n||0)*(u==="microliter"?1000:1);
   const fromStoredQty=(n,u)=>Number(n||0)/(u==="microliter"?1000:1);
@@ -26,8 +26,8 @@
       .map(b=>{const d=daysUntil(b.expiry_date),r=reagentById(b.reagent_id);return '<li><b>'+esc(r.name||"Reagent")+'</b> · Batch '+esc(b.batch_no)+' · '+(d<0?'Expired '+Math.abs(d)+' day(s) ago':d===0?'Expires today':'Expires in '+d+' day(s)')+' ('+esc(b.expiry_date)+')</li>';});
     const stock=reagents.map(r=>{const total=totalFor(r.id),available=availableFor(r.id),low=available<=Number(r.low_stock_threshold||0),expiring=batches.some(b=>b.reagent_id===r.id&&Number(b.quantity_remaining)>0&&b.expiry_date&&daysUntil(b.expiry_date)<=30);return {...r,total,available,low,expiring,status:low?'Low stock':expiring?'Expiry alert':'In stock'};});
     const q=String($("#reagent-stock-search")?.value||"").trim().toLocaleLowerCase();
-    const summary=$("#reagent-stock-summary");
-    if(summary)summary.innerHTML='<div class="reagent-stock-stat"><span>Total reagents</span><b>'+stock.length+'</b></div><div class="reagent-stock-stat"><span>Low stock</span><b>'+stock.filter(r=>r.low).length+'</b></div><div class="reagent-stock-stat"><span>Expiry alerts</span><b>'+stock.filter(r=>r.expiring).length+'</b></div><div class="reagent-stock-stat"><span>Active items</span><b>'+stock.filter(r=>r.active).length+'</b></div>';
+    const summary=$("#reagent-stock-summary"),syringe=reagents.find(r=>r.name.toLowerCase()==="syringe"),syringeBatches=syringe?batches.filter(b=>b.reagent_id===syringe.id):[],syringeUsed=syringe?movements.filter(m=>m.reagent_id===syringe.id&&m.movement_type==="consumption").reduce((n,m)=>n+Math.max(0,-Number(m.quantity_delta||0)),0):0,syringeIn=syringeBatches.reduce((n,b)=>n+Number(b.quantity_received||0),0),syringeRemaining=syringeBatches.reduce((n,b)=>n+Number(b.quantity_remaining||0),0),bloodInvoiceCount=new Set(bloodInvoiceItems.filter(x=>x.department==="blood"&&x.service_type==="lab_test"&&x.category!=="Consumables").map(x=>x.invoice_id)).size,reorder=syringe?Number(syringe.low_stock_threshold||20):20;
+    if(summary)summary.innerHTML='<div class="reagent-stock-stat"><span>Total Blood Invoices</span><b>'+fmtQty(bloodInvoiceCount)+'</b></div><div class="reagent-stock-stat"><span>Syringe Used</span><b>'+fmtQty(syringeUsed)+' pcs</b></div><div class="reagent-stock-stat"><span>Stock In</span><b>'+fmtQty(syringeIn)+' pcs</b></div><div class="reagent-stock-stat"><span>Remaining Stock</span><b>'+fmtQty(syringeRemaining)+' pcs</b></div><div class="reagent-stock-stat"><span>Reorder Alert</span><b>'+fmtQty(reorder)+' pcs</b></div>';
     const filtered=stock.filter(r=>(r.name+" "+deptLabel(r.department)+" "+(r.notes||"")).toLocaleLowerCase().includes(q));
     const rows=filtered.map(r=>'<tr><td><b>'+esc(r.name)+'</b><small>'+esc(r.notes||"")+'</small></td><td>'+esc(deptLabel(r.department))+'</td><td>'+esc(unitLabel(r.unit))+'</td><td>'+esc(fmtQty(fromStoredQty(r.total,r.unit)))+'</td><td>'+esc(fmtQty(fromStoredQty(r.available,r.unit)))+'</td><td>'+esc(fmtQty(fromStoredQty(r.low_stock_threshold,r.unit)))+' '+esc(unitLabel(r.unit))+'</td><td><span class="pill '+(r.low?'warning':r.expiring?'info':'success')+'">'+esc(r.status)+'</span></td></tr>').join("");
     const alertHtml=alerts.length?'<div class="notice '+(batches.some(b=>Number(b.quantity_remaining)>0&&b.expiry_date&&daysUntil(b.expiry_date)<0)?'error':'info')+'"><b>Expiry alerts · 30-day window</b><ul>'+alerts.join("")+'</ul></div>':'';
@@ -69,10 +69,11 @@
         client.from("reagent_batches").select("id,reagent_id,batch_no,received_date,expiry_date,quantity_received,quantity_remaining,purchase_cost,supplier,created_at").order("expiry_date",{ascending:true}),
         client.from("reagent_test_recipes").select("id,test_id,reagent_id,quantity_per_test,active,notes").order("created_at",{ascending:false}),
         client.from("test_catalog").select("id,name,code,department,service_type,active").eq("active",true).order("name"),
-        client.from("reagent_stock_movements").select("id,reagent_id,batch_id,movement_type,quantity_delta,unit,reference_table,reference_id,note,created_at").order("created_at",{ascending:false}).limit(200)
+        client.from("reagent_stock_movements").select("id,reagent_id,batch_id,movement_type,quantity_delta,unit,reference_table,reference_id,note,created_at").order("created_at",{ascending:false}).limit(200),
+        client.from("invoice_items").select("invoice_id,department,service_type,category").eq("department","blood").limit(10000)
       ]);
       for(const q of qs)if(q.error)throw q.error;
-      [reagents,batches,recipes,tests,movements]=qs.map(q=>q.data||[]);
+      [reagents,batches,recipes,tests,movements,bloodInvoiceItems]=qs.map(q=>q.data||[]);
       renderSelectors();renderStock();renderRecipes();renderMovements();await loadHistory();
     }catch(err){
       const msg=err.message||"Could not load reagent inventory.";
