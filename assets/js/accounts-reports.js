@@ -63,6 +63,8 @@
   function paidFor(id){return sum(paymentsFor(id),p=>n(p.amount))}
   function paymentShare(p,r){if(r.department==="all")return n(p.amount);const invoice=inv(p.invoice_id),items=data.items.filter(i=>i.invoice_id===p.invoice_id&&deptMatch(i.department,r)),subtotal=n(invoice.subtotal);return subtotal>0?n(p.amount)*sum(items,i=>n(i.amount))/subtotal:0}
   function paymentMatches(p,r){return r.department==="all"||data.items.some(i=>i.invoice_id===p.invoice_id&&deptMatch(i.department,r))}
+  function invoiceDeptShare(invoice,r){if(r.department==="all")return 1;const subtotal=n(invoice.subtotal),gross=sum(data.items.filter(i=>i.invoice_id===invoice.id&&deptMatch(i.department,r)),i=>n(i.amount));return subtotal>0?gross/subtotal:0}
+  function dueDiscountShare(d,r){return n(d.amount)*invoiceDeptShare(inv(d.invoice_id),r)}
   function allocation(item,invoice){
     const gross=n(item.amount??n(item.rate)*n(item.quantity||1)),subtotal=n(invoice.subtotal),total=n(invoice.total);
     const net=subtotal>0?gross*total/subtotal:0;
@@ -123,17 +125,17 @@
   }
   function renderDateIncome(r){
     const map=new Map();const ensure=d=>{if(!map.has(d))map.set(d,{date:d,invoices:0,billed:0,discount:0,collection:0,expenses:0,due:0});return map.get(d)};
-    for(const i of visibleInvoices(r)){const x=ensure(dateKey(i.created_at));x.invoices++;x.billed+=n(i.total);x.discount+=n(i.discount);x.due+=n(i.due)}
-    for(const p of visiblePayments(r))ensure(dateKey(p.received_at)).collection+=n(p.amount);
-    for(const e of visibleExpenses(r))ensure(dateKey(e.expense_date)).expenses+=n(e.amount);
+    for(const i of visibleInvoices(r)){const share=invoiceDeptShare(i,r);if(!share)continue;const x=ensure(dateKey(i.created_at));x.invoices++;x.billed+=n(i.total)*share;x.discount+=n(i.discount)*share;x.due+=n(i.due)*share}
+    for(const p of visiblePayments(r).filter(p=>paymentMatches(p,r)))ensure(dateKey(p.received_at)).collection+=paymentShare(p,r);
+    const reportExpenses=r.department==="all"?visibleExpenses(r):[];for(const e of reportExpenses)ensure(dateKey(e.expense_date)).expenses+=n(e.amount);
     const rows=[...map.values()].sort((a,b)=>b.date.localeCompare(a.date));
-    summary([["Invoice Value",money(sum(rows,x=>x.billed))],["Payments Received",money(sum(rows,x=>x.collection))],["Outstanding Due",money(sum(visibleInvoices(r),i=>n(i.due)))],["Expenses",money(sum(rows,x=>x.expenses))]]);
-    $("#accounts-report-content").innerHTML=table(["Date",{label:"Invoices",numeric:true},{label:"Net Invoice Value",numeric:true},{label:"Discount",numeric:true},{label:"Payments Received",numeric:true},{label:"Expenses",numeric:true},{label:"Current Due",numeric:true}],rows.map(x=>row([fmtDate(x.date),{html:String(x.invoices),numeric:true},{html:money(x.billed),numeric:true},{html:money(x.discount),numeric:true},{html:money(x.collection),numeric:true},{html:money(x.expenses),numeric:true},{html:money(x.due),numeric:true}])).join(""));
+    summary([["Invoice Value",money(sum(rows,x=>x.billed))],["Payments Received",money(sum(rows,x=>x.collection))],["Outstanding Due",money(sum(rows,x=>x.due))],["Expenses",r.department==="all"?money(sum(rows,x=>x.expenses)):"Not department-tagged"]]);
+    $("#accounts-report-content").innerHTML=table(["Date",{label:"Invoices",numeric:true},{label:"Net Invoice Value",numeric:true},{label:"Discount",numeric:true},{label:"Payments Received",numeric:true},{label:"Expenses",numeric:true},{label:"Current Due",numeric:true}],rows.map(x=>row([fmtDate(x.date),{html:String(x.invoices),numeric:true},{html:money(x.billed),numeric:true},{html:money(x.discount),numeric:true},{html:money(x.collection),numeric:true},{html:money(x.expenses),numeric:true},{html:money(x.due),numeric:true}])).join(""))+(r.department==="all"?"":'<p class="helper">Expenses are not assigned to a department in the current database, so they are excluded from this department-filtered report.</p>');
   }
   function renderDue(r,kind){
-    const payer=kind==="referrer"?"referrer":"patient",rows=data.invoices.filter(i=>n(i.due)>0&&i.payer_responsibility===payer&&inRange(i.created_at,r)&&(r.department==="all"||data.items.some(x=>x.invoice_id===i.id&&deptMatch(x.department,r)))).sort((a,b)=>n(b.due)-n(a.due));
-    summary([[kind==="referrer"?"Referrer Due Invoices":"Patient Due Invoices",rows.length],["Total Outstanding",money(sum(rows,i=>n(i.due)))],["Invoice Value",money(sum(rows,i=>n(i.total)))],["Actual Receipts",money(sum(rows,i=>paidFor(i.id)))]]);
-    $("#accounts-report-content").innerHTML=table(["Invoice","Date","Patient",kind==="referrer"?"Assigned Referrer":"Doctor","Payment Method",{label:"Total",numeric:true},{label:"Paid",numeric:true},{label:"Due",numeric:true}],rows.map(i=>{const p=patient(i);return row([{html:"<b>"+esc(i.invoice_no||"—")+"</b>"},fmtDate(i.created_at),p.patient_name||"Unknown patient",kind==="referrer"?referrer(i):doctor(i),i.payment_method,{html:money(i.total),numeric:true},{html:money(paidFor(i.id)),numeric:true},{html:"<b>"+money(i.due)+"</b>",numeric:true}])}).join(""));
+    const payer=kind==="referrer"?"referrer":"patient",rows=data.invoices.filter(i=>n(i.due)>0&&i.payer_responsibility===payer&&inRange(i.created_at,r)&&invoiceDeptShare(i,r)>0).sort((a,b)=>n(b.due)-n(a.due));
+    summary([[kind==="referrer"?"Referrer Due Invoices":"Patient Due Invoices",rows.length],["Total Outstanding",money(sum(rows,i=>n(i.due)*invoiceDeptShare(i,r)))],["Invoice Value",money(sum(rows,i=>n(i.total)*invoiceDeptShare(i,r)))],["Actual Receipts",money(sum(rows,i=>paidFor(i.id)*invoiceDeptShare(i,r)))]]);
+    $("#accounts-report-content").innerHTML=table(["Invoice","Date","Patient",kind==="referrer"?"Assigned Referrer":"Doctor","Payment Method",{label:"Total (allocated)",numeric:true},{label:"Paid (allocated)",numeric:true},{label:"Due (allocated)",numeric:true}],rows.map(i=>{const p=patient(i),share=invoiceDeptShare(i,r);return row([{html:"<b>"+esc(i.invoice_no||"—")+"</b>"},fmtDate(i.created_at),p.patient_name||"Unknown patient",kind==="referrer"?referrer(i):doctor(i),i.payment_method,{html:money(n(i.total)*share),numeric:true},{html:money(paidFor(i.id)*share),numeric:true},{html:"<b>"+money(n(i.due)*share)+"</b>",numeric:true}])}).join(""));
   }
   function renderDiscountSummary(r){
     const invoices=visibleInvoices(r),discounts=data.discounts.filter(d=>inRange(d.created_at,r));
