@@ -3,7 +3,7 @@
   const A=window.Satata;
   if(!A)return;
   const {$,$$}=A;
-  const titles={dashboard:"Dashboard","new-invoice":"New Patient & Invoice",patients:"Patients & Invoices","test-catalog":"Test Catalog",doctors:"Doctors",referrers:"Local Referrers",results:"Result Entry",reports:"Lab Reports","ultrasound-reports":"Ultrasound Reports",reagents:"Reagent Inventory",accounts:"Accounts",hr:"Human Resources",settings:"Settings"};
+  const titles={dashboard:"Dashboard","new-invoice":"New Patient & Invoice",patients:"Patients & Invoices","test-catalog":"Test Catalog",doctors:"Doctors",referrers:"Local Referrers",results:"Result Entry",reports:"Lab Reports","ultrasound-reports":"Ultrasound Reports",reagents:"Reagent Inventory",accounts:"Accounts",hr:"Human Resources",settings:"Settings",analytics:"Analytics & Reports"};
   let initialized=false;
   function closeSidebar(){
     const sidebar=$("#sidebar"),overlay=$("#sidebar-overlay"),menu=$("#mobile-menu");
@@ -32,6 +32,7 @@
       else if(view==="referrers")m.referrers?.render?.();
       else if(view==="results")m.results?.load?.();
       else if(view==="reports"||view==="ultrasound-reports")m.reports?.load?.();
+      else if(view==="analytics")m.analytics?.load?.();
       else if(view==="reagents")m.reagents?.load?.();
       else if(view==="accounts"||view==="hr")m.accounts?.load?.();
       else if(view==="dashboard")m.dashboard?.render?.();
