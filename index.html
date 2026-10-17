@@ -23,8 +23,8 @@
       <button class="nav-item" data-view="reports"><span>▤</span> Lab Reports</button>
       <button class="nav-item" data-view="ultrasound-reports"><span>⌁</span> Ultrasound Reports</button>
       <div class="nav-label">ANALYTICS</div>
-      <button class="nav-item" data-view="analytics"><span>▥</span> Analytics &amp; Reports</button>
-      <div class="nav-submenu" aria-label="Analytics report types">
+      <button class="nav-item" data-view="analytics" data-analytics-toggle="true" aria-expanded="false" aria-controls="analytics-submenu"><span>▥</span> Analytics &amp; Reports <span class="nav-chevron" aria-hidden="true">▸</span></button>
+      <div class="nav-submenu" id="analytics-submenu" aria-label="Analytics report types" hidden>
         <button class="nav-item nav-subitem" data-view="analytics" data-analytics-tab="tests">Test-wise Count</button>
         <button class="nav-item nav-subitem" data-view="analytics" data-analytics-tab="doctors">Doctor-wise Report</button>
         <button class="nav-item nav-subitem" data-view="analytics" data-analytics-tab="referrers">Referrer-wise Report</button>
