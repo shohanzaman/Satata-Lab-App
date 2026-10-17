@@ -21,14 +21,14 @@
   function renderStock(){
     const alerts=batches.filter(b=>Number(b.quantity_remaining)>0&&b.expiry_date&&daysUntil(b.expiry_date)<=30)
       .map(b=>{const d=daysUntil(b.expiry_date),r=reagentById(b.reagent_id);return '<li><b>'+esc(r.name||"Reagent")+'</b> · Batch '+esc(b.batch_no)+' · '+(d<0?'Expired '+Math.abs(d)+' day(s) ago':d===0?'Expires today':'Expires in '+d+' day(s)')+' ('+esc(b.expiry_date)+')</li>';});
-    const rows=reagents.map(r=>{
-      const total=totalFor(r.id),available=availableFor(r.id),low=available<=Number(r.low_stock_threshold||0);
-      const expiring=batches.some(b=>b.reagent_id===r.id&&Number(b.quantity_remaining)>0&&b.expiry_date&&daysUntil(b.expiry_date)<=30);
-      const status=low?'Low stock':expiring?'Expiry alert':'In stock';
-      return '<tr><td><b>'+esc(r.name)+'</b><small>'+esc(r.notes||"")+'</small></td><td>'+esc(deptLabel(r.department))+'</td><td>'+esc(unitLabel(r.unit))+'</td><td>'+esc(fmtQty(total))+'</td><td>'+esc(fmtQty(available))+'</td><td>'+esc(fmtQty(r.low_stock_threshold))+' '+esc(unitLabel(r.unit))+'</td><td><span class="pill">'+status+'</span></td></tr>';
-    }).join("");
+    const stock=reagents.map(r=>{const total=totalFor(r.id),available=availableFor(r.id),low=available<=Number(r.low_stock_threshold||0),expiring=batches.some(b=>b.reagent_id===r.id&&Number(b.quantity_remaining)>0&&b.expiry_date&&daysUntil(b.expiry_date)<=30);return {...r,total,available,low,expiring,status:low?'Low stock':expiring?'Expiry alert':'In stock'};});
+    const q=String($("#reagent-stock-search")?.value||"").trim().toLocaleLowerCase();
+    const summary=$("#reagent-stock-summary");
+    if(summary)summary.innerHTML='<div class="reagent-stock-stat"><span>Total reagents</span><b>'+stock.length+'</b></div><div class="reagent-stock-stat"><span>Low stock</span><b>'+stock.filter(r=>r.low).length+'</b></div><div class="reagent-stock-stat"><span>Expiry alerts</span><b>'+stock.filter(r=>r.expiring).length+'</b></div><div class="reagent-stock-stat"><span>Active items</span><b>'+stock.filter(r=>r.active).length+'</b></div>';
+    const filtered=stock.filter(r=>(r.name+" "+deptLabel(r.department)+" "+(r.notes||"")).toLocaleLowerCase().includes(q));
+    const rows=filtered.map(r=>'<tr><td><b>'+esc(r.name)+'</b><small>'+esc(r.notes||"")+'</small></td><td>'+esc(deptLabel(r.department))+'</td><td>'+esc(unitLabel(r.unit))+'</td><td>'+esc(fmtQty(r.total))+'</td><td>'+esc(fmtQty(r.available))+'</td><td>'+esc(fmtQty(r.low_stock_threshold))+' '+esc(unitLabel(r.unit))+'</td><td><span class="pill '+(r.low?'warning':r.expiring?'info':'success')+'">'+esc(r.status)+'</span></td></tr>').join("");
     const alertHtml=alerts.length?'<div class="notice '+(batches.some(b=>Number(b.quantity_remaining)>0&&b.expiry_date&&daysUntil(b.expiry_date)<0)?'error':'info')+'"><b>Expiry alerts · 30-day window</b><ul>'+alerts.join("")+'</ul></div>':'';
-    $("#reagent-stock-table").innerHTML=alertHtml+(rows?'<table class="data-table"><thead><tr><th>Reagent / Kit</th><th>Department</th><th>Unit</th><th>Total Remaining</th><th>Usable (non-expired)</th><th>Reorder Threshold</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div class="empty-state">No reagents yet. Add your first reagent above.</div>');
+    $("#reagent-stock-table").innerHTML=alertHtml+(rows?'<table class="data-table"><thead><tr><th>Reagent / Kit</th><th>Department</th><th>Unit</th><th>Total Remaining</th><th>Usable (non-expired)</th><th>Reorder Threshold</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div class="empty-state">'+(q?'No reagents match your search.':'No reagents yet. Add your first reagent above.')+'</div>');
     renderBatchCosts();
   }
   function renderBatchCosts(){
@@ -149,7 +149,7 @@
     const updateBatchEstimate=()=>{const q=Number(batchForm.elements.quantity_received.value),c=Number(batchForm.elements.purchase_cost.value),r=reagentById(batchForm.elements.reagent_id.value),el=$("#batch-cost-estimate");if(el)el.textContent=q>0&&c>=0?"Estimated cost per "+unitLabel(r.unit)+": ৳ "+(c/q).toFixed(4):"Enter quantity and total purchase cost to calculate unit cost.";};
     ["quantity_received","purchase_cost","reagent_id"].forEach(n=>batchForm.elements[n].addEventListener("input",updateBatchEstimate));
     batchForm.elements.reagent_id.addEventListener("change",updateBatchEstimate);
-    $("#reagent-form").addEventListener("submit",saveReagent);$("#reagent-batch-form").addEventListener("submit",receiveBatch);$("#reagent-recipe-form").addEventListener("submit",saveRecipe);$("#refresh-reagents").addEventListener("click",load);
+    $("#reagent-stock-search")?.addEventListener("input",renderStock);$("#reagent-form").addEventListener("submit",saveReagent);$("#reagent-batch-form").addEventListener("submit",receiveBatch);$("#reagent-recipe-form").addEventListener("submit",saveRecipe);$("#refresh-reagents").addEventListener("click",load);
     $("#reagent-recipes-table").addEventListener("click",e=>{const b=e.target.closest("[data-disable-recipe]");if(b)disableRecipe(b.dataset.disableRecipe)});
     $("#reagent-additional-usage-form").addEventListener("submit",saveAdditionalUsage);$("#refresh-reagent-history").addEventListener("click",loadHistory);$("#reagent-history-from").addEventListener("change",loadHistory);$("#reagent-history-to").addEventListener("change",loadHistory);$("#reagent-history-search").addEventListener("input",()=>{clearTimeout(window.__satataReagentHistoryTimer);window.__satataReagentHistoryTimer=setTimeout(loadHistory,250)});$("#additional-usage-date").value=today;
 
