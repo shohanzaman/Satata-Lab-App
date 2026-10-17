@@ -1,4 +1,4 @@
--- Whole-taka invoice accounting.
+-- Whole-taka invoice accounting; every invoice includes one non-discountable ৳5 syringe. EDTA/RED/ESR/urine-pot are not auto-added.
 -- Apply ONLY to new/updated invoice operations after this migration.
 -- Existing invoice rows and payment/discout history are not backfilled or rewritten.
 -- Rounding policy: round subtotal to whole BDT; round combined percentage + extra
@@ -34,6 +34,7 @@ DECLARE
  v_patient_no text;
  v_invoice_no text;
  v_subtotal numeric(12,2) := 0;
+ v_test_subtotal numeric(12,2) := 0;
  v_discount numeric(12,2) := 0;
  v_total numeric(12,2) := 0;
  v_due numeric(12,2) := 0;
@@ -80,9 +81,14 @@ BEGIN
    VALUES(v_uid,v_invoice_id,v_test_id,v_name,v_code,v_category,v_service_type,v_department,v_qty,v_rate,v_qty*v_rate);
  END LOOP;
 
+ INSERT INTO public.invoice_items(user_id,invoice_id,test_id,item_name,item_code,category,service_type,department,quantity,rate,amount)
+ VALUES(v_uid,v_invoice_id,NULL,'Syringe','CON-SYRINGE','Consumables','invoice_only','blood',1,5,5);
+
  SELECT round(coalesce(sum(amount),0)) INTO v_subtotal
    FROM public.invoice_items WHERE invoice_id=v_invoice_id AND user_id=v_uid;
- v_discount := least(v_subtotal,round(v_subtotal*v_pct/100+v_extra));
+ SELECT round(coalesce(sum(amount),0)) INTO v_test_subtotal
+   FROM public.invoice_items WHERE invoice_id=v_invoice_id AND user_id=v_uid AND item_code<>'CON-SYRINGE';
+ v_discount := least(v_test_subtotal,round(v_test_subtotal*v_pct/100+v_extra));
  IF v_paid > v_subtotal-v_discount THEN RAISE EXCEPTION 'Paid amount cannot exceed invoice total'; END IF;
  v_total := greatest(0,v_subtotal-v_discount);
  v_due := greatest(0,v_total-v_paid);
@@ -120,6 +126,7 @@ DECLARE
  v_invoice_id uuid;
  v_invoice_no text;
  v_subtotal numeric(12,2) := 0;
+ v_test_subtotal numeric(12,2) := 0;
  v_discount numeric(12,2) := 0;
  v_total numeric(12,2) := 0;
  v_due numeric(12,2) := 0;
@@ -159,9 +166,14 @@ BEGIN
    VALUES(v_uid,v_invoice_id,v_test_id,v_name,v_code,v_category,v_service_type,v_department,v_qty,v_rate,v_qty*v_rate);
  END LOOP;
 
+ INSERT INTO public.invoice_items(user_id,invoice_id,test_id,item_name,item_code,category,service_type,department,quantity,rate,amount)
+ VALUES(v_uid,v_invoice_id,NULL,'Syringe','CON-SYRINGE','Consumables','invoice_only','blood',1,5,5);
+
  SELECT round(coalesce(sum(amount),0)) INTO v_subtotal
    FROM public.invoice_items WHERE invoice_id=v_invoice_id AND user_id=v_uid;
- v_discount := least(v_subtotal,round(v_subtotal*v_pct/100+v_extra));
+ SELECT round(coalesce(sum(amount),0)) INTO v_test_subtotal
+   FROM public.invoice_items WHERE invoice_id=v_invoice_id AND user_id=v_uid AND item_code<>'CON-SYRINGE';
+ v_discount := least(v_test_subtotal,round(v_test_subtotal*v_pct/100+v_extra));
  IF v_paid > v_subtotal-v_discount THEN RAISE EXCEPTION 'Paid amount cannot exceed invoice total'; END IF;
  v_total := greatest(0,v_subtotal-v_discount);
  v_due := greatest(0,v_total-v_paid);
@@ -190,6 +202,7 @@ DECLARE
  v_uid uuid := auth.uid();
  v_invoice public.invoices%ROWTYPE;
  v_subtotal numeric(12,2);
+ v_test_subtotal numeric(12,2);
  v_discount numeric(12,2);
  v_total numeric(12,2);
  v_paid numeric(12,2) := greatest(0,round(coalesce(p_paid,0)));
@@ -206,21 +219,16 @@ BEGIN
 
  IF coalesce(array_length(p_codes,1),0)>0 THEN
    INSERT INTO public.invoice_items(user_id,invoice_id,test_id,item_name,item_code,category,service_type,department,quantity,rate,amount)
-   SELECT v_uid,p_invoice_id,NULL,x.item_name,x.item_code,'Consumables','invoice_only',x.department,1,x.rate,x.rate
-   FROM (VALUES
-     ('CON-EDTA','EDTA Tube','blood',10::numeric),
-     ('CON-RED','RED Tube','blood',5::numeric),
-     ('CON-ESR','ESR Tube','blood',10::numeric),
-     ('CON-SYRINGE','Syringe','blood',5::numeric),
-     ('CON-URINE-POT','Urine Pot','urine',10::numeric)
-   ) AS x(item_code,item_name,department,rate)
-   WHERE x.item_code=ANY(p_codes)
-     AND NOT EXISTS(SELECT 1 FROM public.invoice_items ii WHERE ii.invoice_id=p_invoice_id AND ii.user_id=v_uid AND ii.item_code=x.item_code AND ii.category='Consumables');
+   SELECT v_uid,p_invoice_id,NULL,'Syringe','CON-SYRINGE','Consumables','invoice_only','blood',1,5,5
+   WHERE 'CON-SYRINGE'=ANY(p_codes)
+     AND NOT EXISTS(SELECT 1 FROM public.invoice_items ii WHERE ii.invoice_id=p_invoice_id AND ii.user_id=v_uid AND ii.item_code='CON-SYRINGE' AND ii.category='Consumables');
  END IF;
 
  SELECT round(coalesce(sum(amount),0)) INTO v_subtotal
  FROM public.invoice_items WHERE invoice_id=p_invoice_id AND user_id=v_uid;
- v_discount := least(v_subtotal,round(v_subtotal*v_pct/100+v_extra));
+ SELECT round(coalesce(sum(amount),0)) INTO v_test_subtotal
+ FROM public.invoice_items WHERE invoice_id=p_invoice_id AND user_id=v_uid AND item_code<>'CON-SYRINGE';
+ v_discount := least(v_test_subtotal,round(v_test_subtotal*v_pct/100+v_extra));
  IF v_discount>v_subtotal THEN RAISE EXCEPTION 'Discount cannot exceed invoice subtotal'; END IF;
  v_total := greatest(0,v_subtotal-v_discount);
  IF v_paid>v_total THEN RAISE EXCEPTION 'Paid amount cannot exceed invoice total after consumables'; END IF;
