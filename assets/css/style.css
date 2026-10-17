@@ -1067,3 +1067,89 @@ body.print-report-mode .lab-report-sheet:has(.urine-report-section) .lab-report-
 .accounts-report-content-wrap{width:100%;overflow:auto}
 .accounts-report-empty{padding:26px 12px;text-align:center;color:var(--muted)}
 .accounts-expenses-panel[hidden],#accounts-report-panel[hidden]{display:none!important}
+
+
+/* Focused redesign: Test Catalog and Reagent Inventory (preserve existing controls/IDs) */
+#view-test-catalog .section-intro,
+#view-reagents .section-intro{align-items:center;gap:14px;margin-bottom:18px}
+#view-test-catalog .section-intro h2,
+#view-reagents .section-intro h2{font-size:clamp(22px,3vw,29px);letter-spacing:-.035em;margin:0 0 5px}
+#view-test-catalog .section-intro p,
+#view-reagents .section-intro p{max-width:680px;margin:0;color:var(--muted);line-height:1.6}
+#view-test-catalog>.card,
+#view-reagents>.card{border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.2vw,22px);margin-bottom:16px;box-shadow:0 4px 18px #15354b08}
+#view-test-catalog .card-heading,
+#view-reagents .card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}
+#view-test-catalog .card-heading h3,
+#view-reagents .card-heading h3{font-size:16px;letter-spacing:-.015em;margin:0 0 4px}
+#view-test-catalog .card-heading p,
+#view-reagents .card-heading p{font-size:12px;line-height:1.55;color:var(--muted);margin:0;max-width:720px}
+#view-test-catalog .list-toolbar,
+#view-reagents .list-toolbar{display:flex;align-items:center;gap:10px;padding:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;margin-bottom:14px}
+#view-test-catalog .list-toolbar input,
+#view-reagents .list-toolbar input{min-width:0;flex:1}
+#view-test-catalog .form-grid,
+#view-reagents .form-grid{gap:13px}
+#view-test-catalog label,
+#view-reagents label{font-size:12px;font-weight:650;color:var(--text);gap:6px}
+#view-test-catalog input,
+#view-test-catalog select,
+#view-test-catalog textarea,
+#view-reagents input,
+#view-reagents select,
+#view-reagents textarea{min-height:42px;border-radius:10px}
+#view-test-catalog .form-actions,
+#view-reagents .form-actions{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-top:2px}
+#view-test-catalog .btn,
+#view-reagents .btn{border-radius:10px}
+#view-test-catalog .table-wrap,
+#view-reagents .table-wrap{border:1px solid var(--line);border-radius:12px;overflow:auto}
+#view-test-catalog .data-table,
+#view-reagents .data-table{margin:0;border:0;min-width:680px}
+#view-test-catalog .data-table th,
+#view-reagents .data-table th{position:sticky;top:0;z-index:1;background:var(--surface-2);font-size:11px;letter-spacing:.035em}
+#view-test-catalog .data-table td,
+#view-test-catalog .data-table th,
+#view-reagents .data-table td,
+#view-reagents .data-table th{padding:11px 12px}
+#view-test-catalog .data-table tbody tr:hover td,
+#view-reagents .data-table tbody tr:hover td{background:var(--surface-2)}
+#view-test-catalog #taxonomy-table{margin-top:14px}
+#view-test-catalog #taxonomy-table .data-table{min-width:440px}
+#view-test-catalog #taxonomy-table .data-table table{min-width:0}
+#view-reagents #batch-cost-estimate{padding:10px 12px;background:var(--surface-2);border:1px dashed var(--line);border-radius:10px}
+#view-reagents #reagent-stock-table .data-table td:nth-child(7){font-weight:700}
+#view-reagents #reagent-stock-table .data-table tbody tr:has(td:nth-child(7)){transition:background .15s ease}
+#view-reagents #reagent-history-table,
+#view-reagents #reagent-movements-table{max-height:460px;overflow:auto}
+#view-test-catalog .empty-state,
+#view-reagents .empty-state{padding:22px 14px;text-align:center;line-height:1.6}
+@media(max-width:820px){
+  #view-test-catalog .section-intro,
+  #view-reagents .section-intro{align-items:stretch;flex-direction:column}
+  #view-test-catalog .section-intro>.btn,
+  #view-reagents .section-intro>.btn{width:100%;min-height:44px}
+  #view-test-catalog>.card,
+  #view-reagents>.card{padding:14px;border-radius:15px;margin-bottom:12px}
+  #view-test-catalog .card-heading,
+  #view-reagents .card-heading{margin-bottom:12px}
+  #view-test-catalog .list-toolbar,
+  #view-reagents .list-toolbar{align-items:stretch;flex-direction:column}
+  #view-test-catalog .list-toolbar input,
+  #view-reagents .list-toolbar input,
+  #view-test-catalog .list-toolbar .btn,
+  #view-reagents .list-toolbar .btn{width:100%;min-height:42px}
+  #view-test-catalog .form-grid.two-col,
+  #view-reagents .form-grid.three-col{grid-template-columns:minmax(0,1fr)}
+  #view-test-catalog .span-3,
+  #view-reagents .span-3{grid-column:auto}
+  #view-test-catalog .form-actions,
+  #view-reagents .form-actions{flex-wrap:wrap}
+  #view-test-catalog .form-actions .btn,
+  #view-reagents .form-actions .btn{width:100%;min-height:44px}
+  #view-test-catalog .table-wrap,
+  #view-reagents .table-wrap{-webkit-overflow-scrolling:touch}
+}
+@media(prefers-reduced-motion:reduce){
+  #view-test-catalog *,#view-reagents *{scroll-behavior:auto!important;transition:none!important}
+}
