@@ -1278,3 +1278,6 @@ body.print-report-mode .lab-report-sheet:has(.urine-report-section) .lab-report-
  #view-reagents .recipe-metrics strong{font-size:16px}
  #view-reagents .recipe-card-bottom{align-items:flex-start}
 }
+
+/* Compact reagent dashboard metrics */
+.reagent-stock-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0 16px}.reagent-stock-stat{min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:var(--surface-2)}.reagent-stock-stat span{display:block;color:var(--muted);font-size:11px;line-height:1.3}.reagent-stock-stat b{display:block;margin-top:5px;font-size:20px;line-height:1.2;font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}@media(max-width:760px){.reagent-stock-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.reagent-stock-stat{padding:10px}.reagent-stock-stat b{font-size:18px}}
