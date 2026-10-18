@@ -10,13 +10,15 @@ alter table public.reagents
 
 alter table public.reagents
   add constraint reagents_main_group_check
-  check (main_group in ('blood','urine','reagents','devices'));
+  check (main_group in ('liquid','kits','devices','strips','blood','urine','other'));
 
 update public.reagents
 set main_group = case
   when lower(trim(name)) in ('syringe','edta tube','red tube','esr tube') then 'blood'
   when lower(trim(name)) = 'urine pot' then 'urine'
-  when lower(trim(name)) like '%strip%' or lower(trim(name)) like '%device%' or lower(trim(name)) like '%analyzer%' then 'devices'
+  when lower(trim(name)) like '%strip%' or lower(trim(name)) like '%hbsag%' or lower(trim(name)) like '%pregnancy%' or lower(trim(name)) like '%vdrl%' or lower(trim(name)) like '%syphilis%' then 'strips'
+  when lower(trim(name)) like '%device%' or lower(trim(name)) like '%analyzer%' or lower(trim(name)) like '%dengue%' or lower(trim(name)) like '%hiv%' or lower(trim(name)) like '%hcv%' or lower(trim(name)) like '%h. pylori%' then 'devices'
+  when lower(trim(name)) like '%kit%' or lower(trim(name)) like '%hormone%' then 'kits'
   else 'reagents'
 end
 where main_group is null or main_group='reagents'
@@ -39,7 +41,7 @@ begin
      or lower(trim(new.name)) like '%device%'
      or lower(trim(new.name)) like '%analyzer%' then
     new.main_group := 'devices';
-  elsif new.main_group is null or new.main_group not in ('blood','urine','reagents','devices') then
+  elsif new.main_group is null or new.main_group not in ('liquid','kits','devices','strips','blood','urine','other') then
     new.main_group := 'reagents';
   end if;
   return new;
