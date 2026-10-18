@@ -154,6 +154,31 @@
 
   function init(){
     document.querySelectorAll("[data-inventory-tab]").forEach(btn=>btn.addEventListener("click",()=>{const key=btn.dataset.inventoryTab;document.querySelectorAll("[data-inventory-tab]").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll("[data-inventory-panel]").forEach(panel=>panel.hidden=panel.dataset.inventoryPanel!==key);}));
+    const template=$("#reagent-template");
+    const templates={
+      "Glucose": ["liquid","biochemistry","microliter"],
+      "Creatinine": ["liquid","biochemistry","microliter"],
+      "Uric Acid": ["liquid","biochemistry","microliter"],
+      "Blood Group Reagent": ["liquid","serology","drop"],
+      "Total Cholesterol": ["liquid","biochemistry","microliter"],
+      "TG": ["liquid","biochemistry","microliter"],"HDL": ["liquid","biochemistry","microliter"],
+      "Bilirubin": ["liquid","biochemistry","microliter"],"SGPT": ["liquid","biochemistry","microliter"],
+      "SGOT": ["liquid","biochemistry","microliter"],"Widal Reagent": ["liquid","serology","drop"],
+      "ASO Reagent": ["liquid","serology","drop"],"CRP Reagent": ["liquid","serology","drop"],
+      "RA Reagent": ["liquid","serology","drop"],"Haemoglobin Reagent": ["liquid","blood","microliter"],
+      "CBC Reagent": ["liquid","blood","microliter"],"Calcium": ["liquid","biochemistry","microliter"],
+      "Hormone Test Kit": ["kits","hormone","piece"],"TSH Kit": ["kits","hormone","piece"],
+      "FT4 Kit": ["kits","hormone","piece"],"FT3 Kit": ["kits","hormone","piece"],
+      "HIV Device": ["devices","serology","piece"],"Anti-HCV Device": ["devices","serology","piece"],
+      "H. pylori Device": ["devices","serology","piece"],"Dengue IgG/IgM Combo Device": ["devices","serology","piece"],
+      "Dengue NS1 Device": ["devices","serology","piece"],"HBsAg Strip": ["strips","serology","piece"],
+      "Pregnancy Test Strip": ["strips","other","piece"],"Syphilis Strip": ["strips","serology","piece"],
+      "VDRL Strip": ["strips","serology","piece"],"Urine Auto Strip": ["strips","other","piece"],
+      "Syringe": ["blood","blood","piece"],"EDTA Tube": ["blood","blood","piece"],
+      "RED Tube": ["blood","blood","piece"],"ESR Tube": ["blood","blood","piece"],
+      "Urine Pot": ["urine","other","piece"]
+    };
+    template?.addEventListener("change",()=>{const v=template.value;if(!v||!templates[v])return;const [group,dept,unit]=templates[v],form=$("#reagent-form");form.elements.name.value=v;form.elements.main_group.value=group;form.elements.department.value=dept;form.elements.unit.value=unit;});
     const today=new Date().toISOString().slice(0,10);$("#reagent-batch-form").elements.received_date.value=today;$("#additional-usage-date").value=today;$("#reagent-history-from").value=today;$("#reagent-history-to").value=today;
     $("#reagent-form").elements.department.addEventListener("change",()=>{});
     const batchForm=$("#reagent-batch-form");
