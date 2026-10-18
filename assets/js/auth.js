@@ -4,6 +4,7 @@
   const verificationMessage=(message,type="info")=>{const el=$("#verification-status");if(el){el.textContent=message;el.dataset.state=type;el.style.color=type==="error"?"#b42318":type==="success"?"#067647":""}};
   const setAuthUI=session=>{
     state.session=session;
+    document.body.classList.toggle("approval-pending",!!session);
     $("#auth-panel").hidden=!!session;
     $("#app-content").hidden=true;
     $("#verification-panel").hidden=true;
@@ -39,6 +40,7 @@
     if(!profile||!profile.active){showPending(session);verificationMessage("Your staff profile is not approved yet. Ask the administrator to review your account.","info");return;}
     if(profile.approved!==true){showPending(session);return;}
     $("#verification-panel").hidden=true;
+    document.body.classList.remove("approval-pending");
     $("#app-content").hidden=false;
     const tasks=[window.Satata.modules.app.loadAll(),window.Satata.modules.reports?.load?.(),window.Satata.modules.reagents?.load?.(),window.Satata.modules.accounts?.load?.()].filter(Boolean);
     const results=await Promise.allSettled(tasks);const failed=results.find(r=>r.status==="rejected");if(failed)console.error("One or more post-login sections failed to load:",failed.reason);
