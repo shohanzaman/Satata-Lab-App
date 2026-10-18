@@ -242,12 +242,14 @@
     const formPermissions={
       "invoice-form":"invoice.create","group-form":"catalog.manage","subgroup-form":"catalog.manage","catalog-form":"catalog.manage",
       "result-form":"results.create","reagent-form":"reagents.manage","reagent-batch-form":"reagents.manage","reagent-recipe-form":"reagents.manage",
-      "reagent-additional-usage-form":"reagents.manage","lab-report-form":"results.release","ultrasound-report-form":"ultrasound.manage",
+      "reagent-additional-usage-form":"reagents.manage","lab-report-form":"results.create","ultrasound-report-form":"ultrasound.manage",
       "expense-form":"expenses.manage","hr-employee-form":"hr.manage","hr-attendance-form":"hr.manage","hr-leave-form":"hr.manage","hr-payroll-form":"hr.manage",
       "directory-form":"directory.manage","pay-due-form":"payment.receive","invoice-settings-form":"settings.invoice.manage",
       "sonologist-settings-form":"settings.ultrasound.manage","report-layout-settings":"settings.configuration.manage","report-template-form":"settings.templates.manage"
     };
     Object.entries(formPermissions).forEach(([id,permission])=>{const form=$("#"+id);if(form)form.dataset.permission=permission;});
+    const buttonPermissions={"print-invoice":"invoice.print","print-lab-report":"reports.print","print-hr-id-card":"hr.manage"};
+    Object.entries(buttonPermissions).forEach(([id,permission])=>{const button=$("#"+id);if(button)button.dataset.permission=permission;});
     document.addEventListener("submit",event=>{
       const form=event.target instanceof HTMLFormElement?event.target:null;
       if(form?.dataset.permission&&!can(form.dataset.permission)){event.preventDefault();event.stopImmediatePropagation();A.showNotice("You do not have permission to perform this action.","error");}
