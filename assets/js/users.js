@@ -46,7 +46,7 @@
     settings:"settings.manage","user-management":"users.manage"
   };
   let currentPermissions={},profiles=[],templates=[],selectedUserId="",editingTemplateKey="";
-  const isAdmin=()=>String(A.state.session?.user?.id||"")===String(A.state.session?.user?.id||"")&&A.state.profile?.role==="admin";
+  const isAdmin=()=>A.state.profile?.active!==false&&A.state.profile?.role==="admin"&&!A.state.profile?.custom_role;
   const can=key=>isAdmin()||currentPermissions[key]===true;
   A.can=can;
   A.permissionKeys=ACTIONS.map(a=>a.key);
