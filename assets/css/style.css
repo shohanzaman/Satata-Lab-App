@@ -1488,3 +1488,24 @@ body.dark .pill-danger{background:#4b2428;color:#ffb4b4}
  .sidebar-footer{bottom:-12px}
 }
 @media(prefers-reduced-motion:reduce){.nav-item{transition:none}}
+
+
+/* Improve sidebar contrast in light mode and keep hidden navigation state reliable */
+:root{
+ --sidebar-bg:#ffffff;
+ --sidebar-fg:#26384b;
+ --sidebar-muted:#53677c;
+ --sidebar-hover:#edf6fc;
+ --sidebar-active:#e2f2ff;
+ --sidebar-accent:#116da8;
+ --sidebar-border:#d8e3ed;
+}
+.nav-label{color:var(--sidebar-muted);font-weight:850}
+.nav-item{color:var(--sidebar-muted)}
+.nav-item>span:first-child{color:inherit}
+.nav-item:hover{color:var(--sidebar-fg)}
+.nav-item.active{color:var(--sidebar-accent)}
+.nav-subgroup-label{color:var(--sidebar-muted);opacity:1}
+.nav-submenu{border-left-color:var(--sidebar-border)}
+.sidebar-footer{color:var(--sidebar-muted)}
+.nav-label[hidden],.nav-item[hidden],.nav-submenu[hidden],[data-user-tab][hidden]{display:none!important}
