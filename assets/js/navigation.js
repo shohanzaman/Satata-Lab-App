@@ -3,7 +3,7 @@
   const A=window.Satata;
   if(!A)return;
   const {$,$$}=A;
-  const titles={dashboard:"Dashboard","new-invoice":"New Patient & Invoice",patients:"Patients & Invoices","test-catalog":"Test Catalog",doctors:"Doctors",referrers:"Local Referrers",results:"Result Entry",reports:"Lab Reports","ultrasound-reports":"Ultrasound Reports",reagents:"Reagent Inventory",accounts:"Accounts",hr:"Human Resources",settings:"Settings",analytics:"Analytics & Reports"};
+  const titles={dashboard:"Dashboard","new-invoice":"New Patient & Invoice",patients:"Patients & Invoices","test-catalog":"Test Catalog",doctors:"Doctors",referrers:"Local Referrers",results:"Result Entry",reports:"Lab Reports","ultrasound-reports":"Ultrasound Reports",reagents:"Reagent Inventory",accounts:"Accounts",hr:"Human Resources",settings:"Settings",analytics:"Analytics & Reports","user-management":"User Management"};
   let initialized=false;
   function closeSidebar(){
     const sidebar=$("#sidebar"),overlay=$("#sidebar-overlay"),menu=$("#mobile-menu");
@@ -15,7 +15,9 @@
     $("#sidebar")?.classList.add("open");$("#sidebar-overlay")?.classList.add("open");document.body.classList.add("sidebar-open");
     $("#mobile-menu")?.setAttribute("aria-expanded","true");
   }
-  function go(view,settingsPage,analyticsTab,accountsTab){
+  function go(view,settingsPage,analyticsTab,accountsTab,userTab){
+    const permissionMap={"dashboard":"dashboard.view","new-invoice":"invoice.create","patients":"patients.view","test-catalog":"catalog.view","results":"results.view","reports":"reports.view","ultrasound-reports":"ultrasound.view","analytics":"analytics.view","doctors":"directory.manage","referrers":"directory.manage","accounts":"accounts.view","reagents":"reagents.view","hr":"hr.view","settings":"settings.manage","user-management":"users.manage"};
+    if(permissionMap[view]&&typeof A.can==="function"&&!A.can(permissionMap[view])){A.showNotice?.("You do not have permission to open this section.","error");return;}
     const target=$("#view-"+view);
     if(!target){A.showNotice?.("This section is not available in the current app version. Refresh the app and try again.","error");return;}
     $$(".view").forEach(v=>{v.hidden=true;});target.hidden=false;
@@ -24,6 +26,7 @@
     const heading=$("#page-title");if(heading)heading.textContent=view==="settings"?({templates:"Report Templates",configuration:"Report Configuration",ultrasound:"Ultrasound Signatory",application:"Application Settings",invoice:"Invoice Settings"}[settingsPage||"templates"]||"Settings"):(titles[view]||"Dashboard");
     if(view==="analytics")toggleAnalyticsMenu(true);
     if(view==="accounts"){toggleAccountsMenu(true);A.modules.accountsReports?.setTab?.(accountsTab||"transactions");}
+    if(view==="user-management"){toggleUserManagementMenu(true);A.modules.users?.setTab?.(userTab||"users");}
     closeSidebar();
     // Navigation must succeed even if a section's data refresh fails.
     try{
@@ -68,12 +71,22 @@
     const chevron=button.querySelector(".nav-chevron");if(chevron)chevron.textContent=next?"▾":"▸";
     return next;
   }
+  function toggleUserManagementMenu(expand){
+    const button=$('[data-user-toggle="true"]'),submenu=$("#user-management-submenu");
+    if(!button||!submenu)return false;
+    const next=typeof expand==="boolean"?expand:button.getAttribute("aria-expanded")!=="true";
+    button.setAttribute("aria-expanded",String(next));submenu.hidden=!next;button.classList.toggle("submenu-open",next);
+    const chevron=button.querySelector(".nav-chevron");if(chevron)chevron.textContent=next?"▾":"▸";
+    return next;
+  }
   function handleDocumentClick(e){
     const target=e.target instanceof Element?e.target:null;if(!target)return;
     const analyticsToggle=target.closest('.nav-item[data-analytics-toggle="true"]');
     if(analyticsToggle){e.preventDefault();const expanded=toggleAnalyticsMenu();if(expanded)go("analytics",null,"tests");return;}
     const accountsToggle=target.closest('.nav-item[data-accounts-toggle="true"]');
     if(accountsToggle){e.preventDefault();const expanded=toggleAccountsMenu();if(expanded)go("accounts",null,null,"transactions");return;}
+    const userToggle=target.closest('.nav-item[data-user-toggle="true"]');
+    if(userToggle){e.preventDefault();const expanded=toggleUserManagementMenu();if(expanded)go("user-management",null,null,null,"users");return;}
     const item=target.closest(".nav-item[data-view]");
     if(item){
       e.preventDefault();
@@ -82,7 +95,8 @@
       const analyticsTab=item.getAttribute("data-analytics-tab");
       const accountsTab=item.getAttribute("data-accounts-tab");
       const settingsPage=item.getAttribute("data-settings-page");
-      go(view,settingsPage,analyticsTab,accountsTab);
+      const userTab=item.getAttribute("data-user-tab");
+      go(view,settingsPage,analyticsTab,accountsTab,userTab);
       return;
     }
     const shortcut=target.closest("[data-go]");
