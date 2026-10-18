@@ -1298,3 +1298,5 @@ body.print-report-mode .lab-report-sheet:has(.urine-report-section) .lab-report-
 .lab-report-prepared-block .lab-report-electronic-signature{max-width:170px;height:42px}
 .lab-report-prepared-block .lab-report-signatory-name{font-weight:750}
 #staff-signature-pad{max-width:700px}
+
+.lab-report-prepared-block .staff-signature-blank{min-height:42px;margin:2px 0 3px}
