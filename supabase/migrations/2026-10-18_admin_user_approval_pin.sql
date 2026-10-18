@@ -2,12 +2,19 @@
 -- Existing profiles are preserved and remain approved; new profiles default to pending.
 begin;
 
-alter table public.user_profiles
-  add column if not exists approved boolean not null default false;
-
-update public.user_profiles
-set approved = true
-where approved = false;
+-- Preserve existing profiles on first install only; never auto-approve pending users on reruns.
+do $approval_migration$
+begin
+  if not exists (
+    select 1 from information_schema.columns
+    where table_schema='public' and table_name='user_profiles'
+      and column_name='approved'
+  ) then
+    alter table public.user_profiles add column approved boolean not null default false;
+    update public.user_profiles set approved = true;
+  end if;
+end;
+$approval_migration$;
 
 create table if not exists public.lab_user_verification_codes (
   user_id uuid primary key references auth.users(id) on delete cascade,
