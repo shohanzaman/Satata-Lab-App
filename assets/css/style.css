@@ -1307,3 +1307,9 @@ body.print-report-mode .lab-report-sheet:has(.urine-report-section) .lab-report-
 .lab-report-machine-note{display:block!important;text-align:center!important;font-size:7pt!important;line-height:1.15!important;margin:0 0 12px!important;color:#444!important;font-style:italic!important;font-weight:400!important}
 body.print-report-mode .lab-report-title{font-size:15pt!important;margin:10px 0 3px!important}
 body.print-report-mode .lab-report-machine-note{font-size:7pt!important;margin:0 0 10px!important}
+
+
+/* Report group heading must print in black. Place machine name 3–4 mm below it. */
+.lab-report-title,body.print-report-mode #report-preview-content .lab-report-title,body.print-report-mode #lab-report-print-root .lab-report-title{color:#000!important;-webkit-text-fill-color:#000!important;background:transparent!important;margin-bottom:13px!important}
+.lab-report-machine-note,body.print-report-mode #report-preview-content .lab-report-machine-note,body.print-report-mode #lab-report-print-root .lab-report-machine-note{color:#222!important;-webkit-text-fill-color:#222!important;margin-top:0!important;margin-bottom:10px!important;font-size:7pt!important;line-height:1.15!important}
+.lab-report-prepared-block .staff-electronic-signature,body.print-report-mode #lab-report-print-root .staff-electronic-signature{display:block!important;visibility:visible!important;opacity:1!important;max-width:170px!important;height:42px!important;object-fit:contain!important;object-position:left center!important}
