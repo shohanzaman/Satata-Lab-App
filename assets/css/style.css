@@ -1509,3 +1509,19 @@ body.dark .pill-danger{background:#4b2428;color:#ffb4b4}
 .nav-submenu{border-left-color:var(--sidebar-border)}
 .sidebar-footer{color:var(--sidebar-muted)}
 .nav-label[hidden],.nav-item[hidden],.nav-submenu[hidden],[data-user-tab][hidden]{display:none!important}
+
+
+/* Sidebar light theme contrast and consistent visual language */
+:root{--sidebar-bg:#fffdf7;--sidebar-fg:#263746;--sidebar-muted:#536678;--sidebar-hover:#edf6fc;--sidebar-active:#e2f2ff;--sidebar-accent:#116da8;--sidebar-border:#dce4e8}
+.sidebar{color:var(--sidebar-fg)}
+.nav-label{color:#536678!important}
+.nav-item{color:#536678!important}
+.nav-item:hover{background:#edf6fc!important;color:#263746!important}
+.nav-item.active{background:#e2f2ff!important;color:#116da8!important}
+.nav-subitem{color:#536678!important}
+.nav-subitem:hover{background:#edf6fc!important;color:#263746!important}
+.nav-subitem.active{background:#e2f2ff!important;color:#116da8!important}
+.nav-subgroup-label{color:#536678!important;opacity:1!important}
+.sidebar-footer{color:#536678!important}
+.sidebar .brand,.sidebar .brand b{color:#263746}
+.sidebar .brand small{color:#66798b}
