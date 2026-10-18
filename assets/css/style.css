@@ -1601,3 +1601,49 @@ body.dark input[type="radio"]:checked{border-color:var(--primary,#50b4ed)}
 body.dark input[type="radio"]:checked::after{background:var(--primary,#50b4ed)}
 body.dark input[type="checkbox"]:indeterminate{background:var(--primary,#50b4ed);border-color:var(--primary,#50b4ed)}
 @media(prefers-reduced-motion:reduce){input[type="checkbox"],input[type="radio"]{transition:none}}
+
+
+/* Clear label-first controls: place checkbox/radio directly beside its meaning */
+.permission-group-toggle,.permission-check{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:9px!important;
+  padding:5px 2px;
+  min-height:30px;
+  line-height:1.35;
+}
+.permission-group-toggle input,.permission-check input{
+  order:0;
+  width:15px;height:15px;min-width:15px;min-height:15px;flex:0 0 15px;
+  margin:0!important;
+}
+.permission-group-toggle span,.permission-check span,
+.permission-group-toggle label,.permission-check label{order:1}
+.permission-group{padding:12px 14px}
+.permission-grid{gap:5px}
+.permission-group-toggle{font-weight:750;margin-bottom:4px}
+.permission-check{font-size:12px;font-weight:500}
+.form-grid label:has(>input[type="checkbox"]),
+.form-grid label:has(>input[type="radio"]),
+label:has(>input[type="checkbox"]),
+label:has(>input[type="radio"]){
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:9px;
+}
+label:has(>input[type="checkbox"])>input[type="checkbox"],
+label:has(>input[type="radio"])>input[type="radio"],
+.form-grid label:has(>input[type="checkbox"])>input[type="checkbox"],
+.form-grid label:has(>input[type="radio"])>input[type="radio"]{
+  order:0;flex:0 0 15px;margin:0;
+}
+label:has(>input[type="checkbox"])>span,
+label:has(>input[type="radio"])>span{order:1}
+.consumables-checkbox-grid label{flex-direction:row!important;align-items:center!important}
+.invoice-setting-toggles label,.report-error-toggle,.invoice-mode-switch label{display:flex;flex-direction:row;align-items:center;gap:9px}
+@media(max-width:520px){
+ .permission-group{padding:10px 12px}
+ .permission-check,.permission-group-toggle{min-height:32px;gap:9px!important}
+}
