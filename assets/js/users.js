@@ -196,6 +196,7 @@
     try{
       const id=$("#user-editor-id").value,roleKey=$("#user-role-template").value;
       const template=templates.find(t=>t.role_key===roleKey);if(!template)throw new Error("Choose a valid role template.");
+      if(id===A.state.session.user.id&&(roleKey!=="admin"||!$("#user-active").checked))throw new Error("You cannot remove or deactivate your own administrator access.");
       const custom=$("#user-custom-permissions").checked;
       const updates={active:$("#user-active").checked,permissions_override:custom?readPermissions($("#user-permission-editor")):null,updated_at:new Date().toISOString()};
       const fixed=["admin","reception","technician","verifier","accounts"].includes(roleKey);
