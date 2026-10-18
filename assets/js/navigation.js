@@ -16,17 +16,20 @@
     $("#mobile-menu")?.setAttribute("aria-expanded","true");
   }
   function go(view,settingsPage,analyticsTab,accountsTab,userTab){
+    const configSubpages=["configuration-layout","configuration-pad","configuration-machines","configuration-signature","configuration-footer"];
+    const configSection=configSubpages.includes(settingsPage)?settingsPage.replace("configuration-",""):"layout";
+    const settingsPanel=settingsPage&&settingsPage.startsWith("configuration-")?"configuration":settingsPage;
     const permissionMap={"dashboard":"dashboard.view","new-invoice":"invoice.create","patients":"patients.view","test-catalog":"catalog.view","results":"results.view","reports":"reports.view","ultrasound-reports":"ultrasound.view","analytics":"analytics.view","doctors":"directory.manage","referrers":"directory.manage","accounts":"accounts.view","reagents":"reagents.view","hr":"hr.view","settings":"settings.manage","user-management":"users.manage"};
     if(permissionMap[view]&&typeof A.can==="function"&&!A.can(permissionMap[view])){A.showNotice?.("You do not have permission to open this section.","error");return;}
     const analyticsPermission=analyticsTab?"analytics."+analyticsTab+".view":null;
     const accountsPermission=accountsTab?({transactions:"accounts.transactions.view",payments:"accounts.payments.view",collections:"accounts.collections.view","category-income":"accounts.category-income.view","doctor-income":"accounts.doctor-income.view","referrer-income":"accounts.referrer-income.view","date-income":"accounts.date-income.view","patient-due":"accounts.patient-due.view","referrer-due":"accounts.referrer-due.view","discount-summary":"accounts.discount-summary.view","discount-audit":"accounts.discount-audit.view",expenses:"expenses.manage","daily-cash":"accounts.daily-cash.view",financial:"accounts.financial.view","profit-loss":"accounts.profit-loss.view"}[accountsTab]||"accounts.view"):null;
-    const settingsPermission=settingsPage?({templates:"settings.templates.manage",configuration:"settings.configuration.manage",ultrasound:"settings.ultrasound.manage",application:"settings.application.manage",invoice:"settings.invoice.manage"}[settingsPage]||"settings.manage"):null;
+    const settingsPermission=settingsPanel?({templates:"settings.templates.manage",configuration:"settings.configuration.manage",ultrasound:"settings.ultrasound.manage",application:"settings.application.manage",invoice:"settings.invoice.manage"}[settingsPanel]||"settings.manage"):null;
     if((analyticsPermission&&!A.can(analyticsPermission))||(accountsPermission&&!A.can(accountsPermission))||(settingsPermission&&!A.can(settingsPermission))){A.showNotice?.("You do not have permission to open this subsection.","error");return;}
     const target=$("#view-"+view);
     if(!target){A.showNotice?.("This section is not available in the current app version. Refresh the app and try again.","error");return;}
     $$(".view").forEach(v=>{v.hidden=true;});target.hidden=false;
     $$(".nav-item[data-view]").forEach(b=>{const isAnalyticsChild=b.dataset.view==="analytics"&&Boolean(b.dataset.analyticsTab);const active=b.dataset.view===view&&(view!=="settings"||b.dataset.settingsPage===(settingsPage||"templates"))&&(!isAnalyticsChild||b.dataset.analyticsTab===(analyticsTab||"tests"))&&(!analyticsTab||b.dataset.analyticsTab===analyticsTab||!isAnalyticsChild);b.classList.toggle("active",active);});
-    if(view==="settings")applySettingsPage(settingsPage||"templates");
+    if(view==="settings"){applySettingsPage(settingsPanel||"templates");if(settingsPanel==="configuration"){A.modules.reports?.setConfigSection?.(configSection);toggleReportConfigMenu(true);}}
     const heading=$("#page-title");if(heading)heading.textContent=view==="settings"?({templates:"Report Templates",configuration:"Report Configuration",ultrasound:"Ultrasound Signatory",application:"Application Settings",invoice:"Invoice Settings"}[settingsPage||"templates"]||"Settings"):(titles[view]||"Dashboard");
     if(view==="analytics")toggleAnalyticsMenu(true);
     if(view==="accounts"){toggleAccountsMenu(true);A.modules.accountsReports?.setTab?.(accountsTab||"transactions");}
@@ -58,6 +61,13 @@
     const labels={templates:"Report Templates",configuration:"Report Configuration",ultrasound:"Ultrasound Signatory",application:"Application Settings",invoice:"Invoice Settings"};
     const heading=$("#page-title");if(heading)heading.textContent=labels[selected]||"Settings";
   }
+  function toggleReportConfigMenu(expand){
+    const button=$('[data-config-toggle="true"]'),submenu=$("#report-config-submenu");
+    if(!button||!submenu)return false;
+    const next=typeof expand==="boolean"?expand:button.getAttribute("aria-expanded")!=="true";
+    button.setAttribute("aria-expanded",String(next));submenu.hidden=!next;button.classList.toggle("submenu-open",next);
+    const chevron=button.querySelector(".nav-chevron");if(chevron)chevron.textContent=next?"▾":"▸";return next;
+  }
   function toggleAnalyticsMenu(expand){
     const button=$('[data-analytics-toggle="true"]'),submenu=$("#analytics-submenu");
     if(!button||!submenu)return false;
@@ -85,6 +95,8 @@
   }
   function handleDocumentClick(e){
     const target=e.target instanceof Element?e.target:null;if(!target)return;
+    const configToggle=target.closest('.nav-item[data-config-toggle="true"]');
+    if(configToggle){e.preventDefault();toggleReportConfigMenu();return;}
     const analyticsToggle=target.closest('.nav-item[data-analytics-toggle="true"]');
     if(analyticsToggle){e.preventDefault();const expanded=toggleAnalyticsMenu();if(expanded)go("analytics",null,"tests");return;}
     const accountsToggle=target.closest('.nav-item[data-accounts-toggle="true"]');
