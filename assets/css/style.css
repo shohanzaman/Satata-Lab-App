@@ -1655,3 +1655,18 @@ label:has(>input[type="radio"])>span{order:1}
 #report-config-submenu .nav-subitem::before{content:"";display:inline-block;width:5px;height:5px;flex:0 0 5px;border-radius:50%;background:currentColor;opacity:.55;margin-right:4px}
 #report-config-submenu .nav-subitem.active::before{opacity:1;background:var(--primary,#1677b8)}
 #config-section-layout,#config-section-pad,#config-section-machines,#config-section-signature,#config-section-footer,#config-section-authorized-signature{scroll-margin-top:24px}
+
+
+/* Admin approval and one-time PIN screens */
+.verification-panel{width:min(100%,560px);margin:clamp(18px,5vh,56px) auto;padding:clamp(20px,4vw,32px)}
+.verification-account{display:flex;flex-direction:column;gap:5px;padding:13px 15px;border:1px solid var(--border,#d9e1e8);border-radius:12px;background:var(--surface,#fffdf7);margin:16px 0}
+.verification-account strong{overflow-wrap:anywhere}
+.verification-code-dialog{width:min(92vw,440px);max-width:440px;border:1px solid var(--border,#d9e1e8);border-radius:18px;padding:24px;background:var(--card,#fffdf7);color:var(--text,#263746);box-shadow:0 22px 70px #0003}
+.verification-code-dialog::backdrop{background:#10182099;backdrop-filter:blur(3px)}
+.generated-verification-code{font-size:clamp(30px,8vw,42px);font-weight:800;letter-spacing:.18em;text-align:center;padding:20px 10px;border-radius:14px;background:#e6f4ff;color:#075b91;font-variant-numeric:tabular-nums;margin:16px 0;user-select:all}
+.pill-warning{background:#fff1cf;color:#875400}
+#user-management-table [data-generate-code]{margin-top:8px;white-space:nowrap}
+#verification-code{font-size:22px;font-weight:700;letter-spacing:.16em;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.verification-code-dialog{padding:18px}.generated-verification-code{letter-spacing:.12em}}
+body.dark .verification-account{background:var(--surface,#172331)}
+body.dark .generated-verification-code{background:#153a52;color:#a9e0ff}
