@@ -114,11 +114,11 @@
     try{
       requireClient();const f=new FormData(form),testId=String(f.get("test_id")||""),reagentId=String(f.get("reagent_id")||""),quantity=Number(f.get("quantity_per_test"));
       const test=testById(testId),reagent=reagentById(reagentId);if(!test.id||!reagent.id)throw new Error("Select both a test and reagent.");
-      if(reagent.department!=="other"&&test.department!==reagent.department)throw new Error("Test and reagent departments must match.");
+      if(reagent.department!=="other"&&test.department!==reagent.department)throw new Error("Test and reagent departments must match. Set the reagent department to Other if the item is shared across departments.");
       if(!Number.isFinite(quantity)||quantity<=0)throw new Error("Usage quantity must be greater than zero.");
       setBusy(btn,true,"Saving recipe…");
       const q=await client.from("reagent_test_recipes").upsert({user_id:state.session.user.id,test_id:testId,reagent_id:reagentId,quantity_per_test:toStoredQty(quantity,reagent.unit),active:true,notes:String(f.get("notes")||"").trim()||null},{onConflict:"user_id,test_id,reagent_id"});
-      if(q.error)throw q.error;form.reset();await load();showNotice("Test-wise reagent recipe saved.");
+      if(q.error)throw q.error;form.reset();await load();showNotice("Recipe saved. Stock will be deducted when this test is invoiced; result entry will not deduct it again.");
     }catch(err){showNotice(err.message||"Could not save recipe.","error")}finally{setBusy(btn,false)}
   }
   async function disableRecipe(id){
