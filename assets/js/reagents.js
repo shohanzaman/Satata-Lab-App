@@ -94,6 +94,8 @@
       const allowedUnits=["piece","microliter","drop"];
       if(!allowedUnits.includes(unit))throw new Error("Choose Piece / Kit, Milliliter (mL), or Drop as the stock unit.");
       const name=A.capitalizeWords(String(f.get("name")||"").trim());if(!name)throw new Error("Reagent name is required.");
+      const groupUnitRules={liquid:["microliter","drop"],kits:["piece"],devices:["piece"],strips:["piece"],blood:["piece"],urine:["piece"]};if(groupUnitRules[main_group]&&!groupUnitRules[main_group].includes(unit))throw new Error("The selected Main Group and Stock Unit do not match. Check the entry preview before saving.");
+      if(name.toLowerCase()==="syringe"&&(main_group!=="blood"||unit!=="piece"))throw new Error("Syringe must be Blood Consumables and Piece / Kit.");
       setBusy(btn,true,"Saving…");
       const q=await client.from("reagents").insert({user_id:state.session.user.id,name,main_group,department,unit,low_stock_threshold:toStoredQty(Number(f.get("low_stock_threshold")||0),unit),notes:String(f.get("notes")||"").trim()||null,active:true});
       if(q.error)throw q.error;form.reset();form.elements.low_stock_threshold.value="0";await load();showNotice("Reagent added.");
@@ -179,9 +181,25 @@
       "RED Tube": ["blood","blood","piece"],"ESR Tube": ["blood","blood","piece"],
       "Urine Pot": ["urine","other","piece"]
     };
-    template?.addEventListener("change",()=>{const v=template.value;if(!v||!templates[v])return;const [group,dept,unit]=templates[v],form=$("#reagent-form");form.elements.name.value=v;form.elements.main_group.value=group;form.elements.department.value=dept;form.elements.unit.value=unit;});
+    template?.addEventListener("change",()=>{const v=template.value;if(!v||!templates[v])return;const [group,dept,unit]=templates[v],form=$("#reagent-form");form.elements.name.value=v;form.elements.main_group.value=group;form.elements.department.value=dept;form.elements.unit.value=unit;updateReagentPreview();});
+    const reagentForm=$("#reagent-form");
+    const groupNames={liquid:"Liquid Reagents",kits:"Test Kits",devices:"Rapid Test Devices",strips:"Strips",blood:"Blood Consumables",urine:"Urine Consumables",other:"Other"};
+    const departmentNames={hormone:"Hormone",biochemistry:"Biochemistry",serology:"Serology",blood:"Haematology / Blood",other:"Other / Shared"};
+    const unitNames={piece:"Piece / Kit",microliter:"Milliliter (mL)",drop:"Drop"};
+    const updateReagentPreview=()=>{
+      const f=reagentForm.elements,group=f.main_group.value,dept=f.department.value,unit=f.unit.value,name=String(f.name.value||"").trim();
+      $("#reagent-preview-group").textContent=groupNames[group]||group;
+      $("#reagent-preview-department").textContent=departmentNames[dept]||dept;
+      $("#reagent-preview-unit").textContent=unitNames[unit]||unit;
+      const note=name.toLowerCase()==="syringe"?"Syringe: one piece should be deducted once per invoice with one or more billable Blood lab tests—not once per test parameter.":unit==="microliter"?"Stock is entered and consumed in mL; batch cost is used to calculate cost per mL.":unit==="drop"?"Stock is entered and consumed in drops; batch cost is used to calculate cost per drop.":"Stock is entered in pieces/kits; batch cost is used to calculate cost per item.";
+      $("#reagent-preview-note").textContent=note;
+      const preview=$("#reagent-entry-preview");preview.classList.toggle("reagent-preview-warning",name.toLowerCase()==="syringe"&&group!=="blood");
+    };
+    [reagentForm.elements.name,reagentForm.elements.main_group,reagentForm.elements.department,reagentForm.elements.unit].forEach(el=>el.addEventListener("input",updateReagentPreview));
+    [reagentForm.elements.main_group,reagentForm.elements.department,reagentForm.elements.unit].forEach(el=>el.addEventListener("change",updateReagentPreview));
+
     const today=new Date().toISOString().slice(0,10);$("#reagent-batch-form").elements.received_date.value=today;$("#additional-usage-date").value=today;$("#reagent-history-from").value=today;$("#reagent-history-to").value=today;
-    $("#reagent-form").elements.department.addEventListener("change",()=>{});
+    updateReagentPreview();
     const batchForm=$("#reagent-batch-form");
     const updateBatchEstimate=()=>{const q=Number(batchForm.elements.quantity_received.value),cost=Number(batchForm.elements.purchase_cost.value),r=reagentById(batchForm.elements.reagent_id.value),el=$("#batch-cost-estimate"),quantityLabel=batchForm.elements.quantity_received.closest("label");if(quantityLabel){const small=quantityLabel.querySelector("small");quantityLabel.firstChild.textContent="Quantity Received ("+(r.unit?unitLabel(r.unit):"select reagent first")+") *";batchForm.elements.quantity_received.placeholder=r.unit==="microliter"?"e.g. 250 (mL)":r.unit==="drop"?"e.g. 100 (drops)":"e.g. 150 (pcs / kits)";if(small)small.textContent="Enter the quantity in "+(r.unit?unitLabel(r.unit):"the selected reagent unit")+". "}if(el)el.textContent=q>0&&cost>=0&&r.unit?"Estimated cost per "+unitLabel(r.unit)+": ৳ "+(cost/q).toFixed(4):"Select a reagent, then enter quantity in its stock unit and the total purchase cost.";};
     ["quantity_received","purchase_cost","reagent_id"].forEach(n=>batchForm.elements[n].addEventListener("input",updateBatchEstimate));
