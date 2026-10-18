@@ -8,6 +8,9 @@ alter table public.reagents
 alter table public.reagents
   drop constraint if exists reagents_main_group_check;
 
+-- Disable any legacy normalizer before reclassifying existing rows.
+drop trigger if exists trg_normalize_reagent_main_group on public.reagents;
+
 update public.reagents
 set main_group = case
   when lower(trim(name)) in ('syringe','edta tube','red tube','esr tube') then 'blood'
