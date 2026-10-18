@@ -1,4 +1,4 @@
-const CACHE_NAME = "satata-lab-shell-v221";
+const CACHE_NAME = "satata-lab-shell-v222";
 const SHELL = [
   "/", "/index.html", "/manifest.json", "/assets/css/style.css", "/assets/icons/satata-lab.svg",
   "/assets/js/config.js", "/assets/js/core.js", "/assets/js/vendor/qrcode.min.js", "/assets/js/auth.js", "/assets/js/users.js",
