@@ -1681,3 +1681,6 @@ body.approval-pending .main-area{width:100%;min-width:0;margin:0;padding:clamp(1
 body.approval-pending #app-content{display:none!important}
 body.approval-pending #verification-panel{display:block!important}
 body.approval-pending .verification-panel{margin:clamp(16px,6vh,64px) auto}
+
+/* Clean inventory submenu layout */
+.inventory-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:13px}.inventory-tab{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:9px;padding:10px 14px;font-weight:700;font-size:12px}.inventory-tab.active{background:var(--primary);color:#fff;box-shadow:0 2px 6px #0001}.inventory-panel[hidden]{display:none!important}.inventory-panel>.card{margin-bottom:18px}@media(max-width:640px){.inventory-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.inventory-tab{padding:10px 8px}}
