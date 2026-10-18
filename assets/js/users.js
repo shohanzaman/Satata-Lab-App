@@ -229,6 +229,23 @@
   }
   async function load(){if(!can("users.manage")){A.showNotice("You do not have permission to manage users.","error");return;}try{await loadData();}catch(err){A.showNotice(err.message||"Could not load user management.","error");}}
   function init(){
+    const formPermissions={
+      "invoice-form":"invoice.create","group-form":"catalog.manage","subgroup-form":"catalog.manage","catalog-form":"catalog.manage",
+      "result-form":"results.create","reagent-form":"reagents.manage","reagent-batch-form":"reagents.manage","reagent-recipe-form":"reagents.manage",
+      "reagent-additional-usage-form":"reagents.manage","lab-report-form":"results.release","ultrasound-report-form":"ultrasound.manage",
+      "expense-form":"expenses.manage","hr-employee-form":"hr.manage","hr-attendance-form":"hr.manage","hr-leave-form":"hr.manage","hr-payroll-form":"hr.manage",
+      "directory-form":"directory.manage","pay-due-form":"payment.receive","invoice-settings-form":"settings.invoice.manage",
+      "sonologist-settings-form":"settings.ultrasound.manage","report-layout-settings":"settings.configuration.manage","report-template-form":"settings.templates.manage"
+    };
+    Object.entries(formPermissions).forEach(([id,permission])=>{const form=$("#"+id);if(form)form.dataset.permission=permission;});
+    document.addEventListener("submit",event=>{
+      const form=event.target instanceof HTMLFormElement?event.target:null;
+      if(form?.dataset.permission&&!can(form.dataset.permission)){event.preventDefault();event.stopImmediatePropagation();A.showNotice("You do not have permission to perform this action.","error");}
+    },true);
+    document.addEventListener("click",event=>{
+      const button=event.target instanceof Element?event.target.closest("[data-permission]"):null;
+      if(button&&!can(button.dataset.permission)){event.preventDefault();event.stopImmediatePropagation();A.showNotice("You do not have permission to perform this action.","error");}
+    },true);
     $("#user-access-form")?.addEventListener("submit",saveUser);
     $("#role-template-form")?.addEventListener("submit",saveTemplate);
     $("#new-role-template")?.addEventListener("click",()=>showTemplateEditor(null));
