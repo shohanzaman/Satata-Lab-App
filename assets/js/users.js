@@ -248,9 +248,9 @@
       "directory-form":"directory.manage","pay-due-form":"payment.receive","invoice-settings-form":"settings.invoice.manage",
       "sonologist-settings-form":"settings.ultrasound.manage","report-layout-settings":"settings.configuration.manage","report-template-form":"settings.templates.manage"
     };
-    Object.entries(formPermissions).forEach(([id,permission])=>{const form=$$("#"+id);if(form)form.dataset.permission=permission;});
+    Object.entries(formPermissions).forEach(([id,permission])=>{const form=$("#"+id);if(form)form.dataset.permission=permission;});
     const buttonPermissions={"print-invoice":"invoice.print","print-lab-report":"reports.print","print-hr-id-card":"hr.manage"};
-    Object.entries(buttonPermissions).forEach(([id,permission])=>{const button=$$("#"+id);if(button)button.dataset.permission=permission;});
+    Object.entries(buttonPermissions).forEach(([id,permission])=>{const button=$("#"+id);if(button)button.dataset.permission=permission;});
     document.addEventListener("submit",event=>{
       const form=event.target instanceof HTMLFormElement?event.target:null;
       if(form?.dataset.permission&&!can(form.dataset.permission)){event.preventDefault();event.stopImmediatePropagation();A.showNotice("You do not have permission to perform this action.","error");}
