@@ -1684,3 +1684,29 @@ body.approval-pending .verification-panel{margin:clamp(16px,6vh,64px) auto}
 
 /* Clean inventory submenu layout */
 .inventory-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:13px}.inventory-tab{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:9px;padding:10px 14px;font-weight:700;font-size:12px}.inventory-tab.active{background:var(--primary);color:#fff;box-shadow:0 2px 6px #0001}.inventory-panel[hidden]{display:none!important}.inventory-panel>.card{margin-bottom:18px}@media(max-width:640px){.inventory-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.inventory-tab{padding:10px 8px}}
+
+
+/* Inventory entry renovation: clear steps, mobile-first fields, and pre-save accounting preview */
+.reagent-entry-form{gap:16px!important}
+.reagent-form-section{display:flex;align-items:center;gap:12px;padding:5px 0 2px;border-bottom:1px solid var(--line);margin-top:3px}
+.reagent-form-section h4{margin:0;font-size:15px;color:var(--text)}
+.reagent-form-section p{margin:4px 0 12px;color:var(--muted);font-size:12px;line-height:1.5}
+.reagent-step{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:var(--primary-soft,#e4f3fc);color:var(--primary,#1677b8);font-weight:800}
+.reagent-quick-add{padding:14px!important;border:1px solid var(--line);border-radius:13px;background:var(--surface-2)}
+.reagent-quick-add select{margin-top:8px}
+.reagent-entry-form label .helper{display:block;margin-top:6px;line-height:1.5}
+.reagent-entry-preview{border:1px solid #b9dff4;border-radius:15px;padding:16px;background:linear-gradient(135deg,#f2f9ff,#fffdf7);color:#263746}
+.reagent-preview-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.reagent-preview-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#d9f3e7;color:#16754a;font-weight:900}
+.reagent-preview-head strong,.reagent-preview-head small{display:block}
+.reagent-preview-head small,.reagent-preview-grid small{font-size:11px;color:#627487}
+.reagent-preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.reagent-preview-grid>div{min-width:0;padding:10px;border-radius:10px;background:#ffffff;border:1px solid #e1edf5}
+.reagent-preview-grid b{display:block;margin-top:5px;font-size:13px;overflow-wrap:anywhere}
+.reagent-entry-preview p{margin:12px 0 0;font-size:12px;line-height:1.5;color:#53697b}
+.reagent-form-actions{padding-top:4px}
+.reagent-form-actions .btn{min-height:46px;min-width:190px}
+body.dark .reagent-entry-preview{background:linear-gradient(135deg,#132b3b,#172331);border-color:#315c75;color:var(--text)}
+body.dark .reagent-preview-grid>div{background:#1b2c3b;border-color:#314758}
+body.dark .reagent-preview-head small,body.dark .reagent-preview-grid small,body.dark .reagent-entry-preview p{color:#afc1d0}
+@media(max-width:640px){.reagent-entry-form{grid-template-columns:minmax(0,1fr)!important}.reagent-entry-form>.span-2,.reagent-entry-form>.span-3{grid-column:1/-1}.reagent-preview-grid{grid-template-columns:1fr}.reagent-preview-grid>div{display:flex;align-items:center;justify-content:space-between;gap:12px}.reagent-form-actions .btn{width:100%}}
