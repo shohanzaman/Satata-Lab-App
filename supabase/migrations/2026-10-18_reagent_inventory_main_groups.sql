@@ -1,0 +1,57 @@
+-- Add a clear inventory main group without deleting or rewriting stock history.
+-- Existing consumables are classified by name; all other inventory stays in Reagents & Kits.
+begin;
+
+alter table public.reagents
+  add column if not exists main_group text not null default 'reagents';
+
+alter table public.reagents
+  drop constraint if exists reagents_main_group_check;
+
+alter table public.reagents
+  add constraint reagents_main_group_check
+  check (main_group in ('blood','urine','reagents','devices'));
+
+update public.reagents
+set main_group = case
+  when lower(trim(name)) in ('syringe','edta tube','red tube','esr tube') then 'blood'
+  when lower(trim(name)) = 'urine pot' then 'urine'
+  when lower(trim(name)) like '%strip%' or lower(trim(name)) like '%device%' or lower(trim(name)) like '%analyzer%' then 'devices'
+  else 'reagents'
+end
+where main_group is null or main_group='reagents'
+   or lower(trim(name)) in ('syringe','edta tube','red tube','esr tube','urine pot')
+   or lower(trim(name)) like '%strip%'
+   or lower(trim(name)) like '%device%'
+   or lower(trim(name)) like '%analyzer%';
+
+create or replace function public.normalize_reagent_main_group()
+returns trigger
+language plpgsql
+set search_path=public
+as $$
+begin
+  if lower(trim(new.name)) in ('syringe','edta tube','red tube','esr tube') then
+    new.main_group := 'blood';
+  elsif lower(trim(new.name)) = 'urine pot' then
+    new.main_group := 'urine';
+  elsif lower(trim(new.name)) like '%strip%'
+     or lower(trim(new.name)) like '%device%'
+     or lower(trim(new.name)) like '%analyzer%' then
+    new.main_group := 'devices';
+  elsif new.main_group is null or new.main_group not in ('blood','urine','reagents','devices') then
+    new.main_group := 'reagents';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_normalize_reagent_main_group on public.reagents;
+create trigger trg_normalize_reagent_main_group
+before insert or update of name, main_group on public.reagents
+for each row execute function public.normalize_reagent_main_group();
+
+comment on column public.reagents.main_group is
+  'Inventory main group: blood, urine, reagents, or devices. Existing batches and stock movements are unchanged.';
+
+commit;
