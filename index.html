@@ -144,13 +144,13 @@
           <article class="card"><div class="card-heading"><div><h3>Recent Results</h3><p>Results saved for your laboratory.</p></div></div><div id="results-table" class="table-wrap"><div class="empty-state">Sign in to load results.</div></div></article>
         </section>
         <section id="view-reagents" class="view" hidden>
-          <div class="section-intro"><div><h2>Reagent Inventory</h2><p>Track reagent stock by unit, batch and expiry; define per-test consumption for automatic deduction when results are first saved.</p></div><button class="btn btn-secondary" id="refresh-reagents">Refresh</button></div>
-          <article class="card"><div class="card-heading"><div><h3>Add Reagent</h3><p>Enter liquid reagent volumes in mL. The app converts mL to the existing internal µL stock unit for accurate deductions.</p></div></div>
+          <div class="section-intro"><div><h2>Reagent Inventory</h2><p>Track liquid reagents in mL, consumables and analyzer kits in pieces, and applicable reagents in drops. Configure each test’s usage unit for automatic stock deduction.</p></div><button class="btn btn-secondary" id="refresh-reagents">Refresh</button></div>
+          <article class="card"><div class="card-heading"><div><h3>Add Reagent</h3><p>Choose the correct unit for each item: Piece / Kit, mL for liquid stock, or Drop. Stock receipt and consumption use the selected item’s unit.</p></div></div>
             <form id="reagent-form" class="form-grid three-col">
               <label>Reagent / Kit Name *<input name="name" maxlength="150" required placeholder="e.g. TSH reagent kit"></label>
               <label>Department *<select name="department" required><option value="hormone">Hormone</option><option value="biochemistry">Biochemistry</option><option value="serology">Serology</option><option value="blood">Haematology</option><option value="other">Other</option></select></label>
               <label>Stock Unit *<select name="unit" required><option value="piece">Piece / Kit</option><option value="microliter">Milliliter (mL)</option><option value="drop">Drop</option></select></label>
-              <label>Low Stock Alert (mL for liquids)<input name="low_stock_threshold" type="number" min="0" step="0.001" value="0" required></label>
+              <label>Low Stock Alert Threshold (same unit)<input name="low_stock_threshold" type="number" min="0" step="0.001" value="0" required><small class="helper">Use pcs for devices/tubes, mL for liquids, or drops for drop-based items.</small></label>
               <label class="span-3">Notes<input name="notes" maxlength="500" placeholder="Optional reagent notes"></label>
               <div class="span-3 form-actions"><button type="submit" class="btn btn-primary" id="save-reagent">Save Reagent</button></div>
             </form>
@@ -161,8 +161,8 @@
               <label>Batch / Lot Number *<input name="batch_no" maxlength="100" required placeholder="Supplier batch number"></label>
               <label>Received Date *<input name="received_date" type="date" required></label>
               <label>Expiry Date<input name="expiry_date" type="date"></label>
-              <label>Volume Received (mL for liquids) *<input name="quantity_received" type="number" min="0.001" step="0.001" required placeholder="e.g. 500"></label>
-              <label>Total Purchase Cost (৳)<input name="purchase_cost" type="number" min="0" step="0.01" value="0"><small class="helper">Full batch cost, e.g. 150 kits for ৳22,000.</small></label>
+              <label>Quantity Received (selected unit) *<input name="quantity_received" type="number" min="0.001" step="0.001" required placeholder="e.g. 500 pcs / 250 mL / 100 drops"></label>
+              <label>Total Purchase Cost (৳)<input name="purchase_cost" type="number" min="0" step="0.01" value="0"><small class="helper">Full batch purchase cost, e.g. 150 kits for ৳22,000.</small></label>
               <label>Supplier<input name="supplier" maxlength="150" placeholder="Optional supplier"></label>
               <label class="span-3">Notes<input name="notes" maxlength="500" placeholder="Optional batch notes"></label>
               <div class="span-3 helper" id="batch-cost-estimate">Enter quantity and total purchase cost to calculate unit cost.</div>
