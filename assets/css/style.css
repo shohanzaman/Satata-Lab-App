@@ -1670,3 +1670,14 @@ label:has(>input[type="radio"])>span{order:1}
 @media(max-width:520px){.verification-code-dialog{padding:18px}.generated-verification-code{letter-spacing:.12em}}
 body.dark .verification-account{background:var(--surface,#172331)}
 body.dark .generated-verification-code{background:#153a52;color:#a9e0ff}
+
+
+/* Pending staff accounts see only the verification screen */
+body.approval-pending .sidebar,
+body.approval-pending .topbar,
+body.approval-pending #sidebar-overlay{display:none!important}
+body.approval-pending .app-shell{display:block!important;min-height:100vh}
+body.approval-pending .main-area{width:100%;min-width:0;margin:0;padding:clamp(16px,4vw,36px)}
+body.approval-pending #app-content{display:none!important}
+body.approval-pending #verification-panel{display:block!important}
+body.approval-pending .verification-panel{margin:clamp(16px,6vh,64px) auto}
