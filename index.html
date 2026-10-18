@@ -25,10 +25,10 @@
       <div class="nav-label">ANALYTICS</div>
       <button class="nav-item" data-view="analytics" data-analytics-toggle="true" aria-expanded="false" aria-controls="analytics-submenu"><span>▥</span> Analytics &amp; Reports <span class="nav-chevron" aria-hidden="true">▸</span></button>
       <div class="nav-submenu" id="analytics-submenu" aria-label="Analytics report types" hidden>
-        <button class="nav-item nav-subitem" data-view="analytics" data-analytics-tab="tests">Test-wise Count</button>
-        <button class="nav-item nav-subitem" data-view="analytics" data-analytics-tab="doctors">Doctor-wise Report</button>
-        <button class="nav-item nav-subitem" data-view="analytics" data-analytics-tab="referrers">Referrer-wise Report</button>
-        <button class="nav-item nav-subitem" data-view="analytics" data-analytics-tab="outstanding">Outstanding Report</button>
+        <button class="nav-item nav-subitem" data-view="analytics" data-analytics-tab="tests" data-permission="analytics.tests.view">Test-wise Count</button>
+        <button class="nav-item nav-subitem" data-view="analytics" data-analytics-tab="doctors" data-permission="analytics.doctors.view">Doctor-wise Report</button>
+        <button class="nav-item nav-subitem" data-view="analytics" data-analytics-tab="referrers" data-permission="analytics.referrers.view">Referrer-wise Report</button>
+        <button class="nav-item nav-subitem" data-view="analytics" data-analytics-tab="outstanding" data-permission="analytics.outstanding.view">Outstanding Report</button>
       </div>
       <div class="nav-label">DIRECTORY</div>
       <button class="nav-item" data-view="doctors"><span>✚</span> Doctors</button>
@@ -37,24 +37,24 @@
       <button class="nav-item" data-view="accounts" data-accounts-toggle="true" aria-expanded="false" aria-controls="accounts-submenu"><span>৳</span> Accounts <span class="nav-chevron" aria-hidden="true">▸</span></button>
       <div class="nav-submenu accounts-submenu" id="accounts-submenu" aria-label="Accounts report sections" hidden>
         <div class="nav-subgroup-label">Transactions &amp; Collections</div>
-        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="transactions">View Transactions</button>
-        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="payments">Payment Receive List</button>
-        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="collections">Collection History</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="transactions" data-permission="accounts.transactions.view">View Transactions</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="payments" data-permission="accounts.payments.view">Payment Receive List</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="collections" data-permission="accounts.collections.view">Collection History</button>
         <div class="nav-subgroup-label">Income Reports</div>
-        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="category-income">Daily Test Category-wise Report</button>
-        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="doctor-income">Doctor-wise Test Income</button>
-        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="referrer-income">Referrer-wise Income</button>
-        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="date-income">Date-to-date Income Report</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="category-income" data-permission="accounts.category-income.view">Daily Test Category-wise Report</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="doctor-income" data-permission="accounts.doctor-income.view">Doctor-wise Test Income</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="referrer-income" data-permission="accounts.referrer-income.view">Referrer-wise Income</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="date-income" data-permission="accounts.date-income.view">Date-to-date Income Report</button>
         <div class="nav-subgroup-label">Due &amp; Discount</div>
-        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="patient-due">Patient Due Report</button>
-        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="referrer-due">Referrer Due Report</button>
-        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="discount-summary">Discount Summary</button>
-        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="discount-audit">Extra Discount Audit</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="patient-due" data-permission="accounts.patient-due.view">Patient Due Report</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="referrer-due" data-permission="accounts.referrer-due.view">Referrer Due Report</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="discount-summary" data-permission="accounts.discount-summary.view">Discount Summary</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="discount-audit" data-permission="accounts.discount-audit.view">Extra Discount Audit</button>
         <div class="nav-subgroup-label">Expenses &amp; Financial Statements</div>
-        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="expenses">Expense Entry &amp; Summary</button>
-        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="daily-cash">Daily Cash Summary</button>
-        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="financial">Financial Statement</button>
-        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="profit-loss">Profit/Loss Summary</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="expenses" data-permission="expenses.manage">Expense Entry &amp; Summary</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="daily-cash" data-permission="accounts.daily-cash.view">Daily Cash Summary</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="financial" data-permission="accounts.financial.view">Financial Statement</button>
+        <button class="nav-item nav-subitem" data-view="accounts" data-accounts-tab="profit-loss" data-permission="accounts.profit-loss.view">Profit/Loss Summary</button>
       </div>
       <button class="nav-item" data-view="reagents"><span>⚗</span> Reagent Inventory</button>
       <button class="nav-item" data-view="hr"><span>♙</span> Human Resources</button>
@@ -66,11 +66,11 @@
         <button class="nav-item nav-subitem" data-view="user-management" data-user-tab="permissions" hidden>Permission Matrix</button>
       </div>
       <div class="nav-label">SETTINGS</div>
-      <button class="nav-item settings-subitem" data-view="settings" data-settings-page="templates"><span>▤</span> Report Templates</button>
-      <button class="nav-item settings-subitem" data-view="settings" data-settings-page="configuration"><span>⚙</span> Report Configuration</button>
-      <button class="nav-item settings-subitem" data-view="settings" data-settings-page="ultrasound"><span>✎</span> Ultrasound Signatory</button>
-      <button class="nav-item settings-subitem" data-view="settings" data-settings-page="application"><span>⌘</span> Application Settings</button>
-      <button class="nav-item settings-subitem" data-view="settings" data-settings-page="invoice"><span>▣</span> Invoice Settings</button>
+      <button class="nav-item settings-subitem" data-view="settings" data-settings-page="templates" data-permission="settings.templates.manage"><span>▤</span> Report Templates</button>
+      <button class="nav-item settings-subitem" data-view="settings" data-settings-page="configuration" data-permission="settings.configuration.manage"><span>⚙</span> Report Configuration</button>
+      <button class="nav-item settings-subitem" data-view="settings" data-settings-page="ultrasound" data-permission="settings.ultrasound.manage"><span>✎</span> Ultrasound Signatory</button>
+      <button class="nav-item settings-subitem" data-view="settings" data-settings-page="application" data-permission="settings.application.manage"><span>⌘</span> Application Settings</button>
+      <button class="nav-item settings-subitem" data-view="settings" data-settings-page="invoice" data-permission="settings.invoice.manage"><span>▣</span> Invoice Settings</button>
       <div class="sidebar-footer"><span class="status-dot"></span><span id="auth-status">Not connected</span><button id="sign-out" class="text-button" hidden>Sign out</button></div>
     </aside>
     <button type="button" id="sidebar-overlay" class="sidebar-overlay" aria-label="Close menu" tabindex="-1"></button>
