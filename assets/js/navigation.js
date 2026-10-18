@@ -99,8 +99,8 @@
     $("#sidebar-overlay")?.addEventListener("click",e=>{e.preventDefault();closeSidebar();});
     document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSidebar();});
     window.addEventListener("resize",()=>{if(window.matchMedia("(min-width: 821px)").matches)closeSidebar();});
-    $("#theme-toggle")?.addEventListener("click",()=>{document.body.classList.toggle("dark");try{localStorage.setItem("satata-theme",document.body.classList.contains("dark")?"dark":"light");}catch(_){}});
-    try{if(localStorage.getItem("satata-theme")==="dark")document.body.classList.add("dark");}catch(_){}
+    const applyTheme=theme=>{document.body.classList.toggle("dark",theme==="dark");const toggle=$("#theme-toggle");if(toggle){toggle.setAttribute("aria-pressed",String(theme==="dark"));toggle.setAttribute("aria-label",theme==="dark"?"Switch to light mode":"Switch to dark mode");}try{localStorage.setItem("satata-theme",theme);}catch(_){}};$("#theme-toggle")?.addEventListener("click",()=>applyTheme(document.body.classList.contains("dark")?"light":"dark"));
+    try{applyTheme(localStorage.getItem("satata-theme")==="dark"?"dark":"light");}catch(_){document.body.classList.remove("dark");}
   }
   A.register("navigation",{init,go});
   // Initialize independently of the main app boot sequence so a failure in another
