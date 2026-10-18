@@ -1647,3 +1647,11 @@ label:has(>input[type="radio"])>span{order:1}
  .permission-group{padding:10px 12px}
  .permission-check,.permission-group-toggle{min-height:32px;gap:9px!important}
 }
+
+
+/* Report configuration submenu hierarchy */
+#report-config-submenu{margin-top:2px;margin-bottom:7px}
+#report-config-submenu .nav-subitem{padding-left:14px!important;font-size:12px!important;line-height:1.35;white-space:normal}
+#report-config-submenu .nav-subitem::before{content:"";display:inline-block;width:5px;height:5px;flex:0 0 5px;border-radius:50%;background:currentColor;opacity:.55;margin-right:4px}
+#report-config-submenu .nav-subitem.active::before{opacity:1;background:var(--primary,#1677b8)}
+#config-section-layout,#config-section-pad,#config-section-machines,#config-section-signature,#config-section-footer,#config-section-authorized-signature{scroll-margin-top:24px}
