@@ -90,8 +90,8 @@
     e.preventDefault();const form=e.currentTarget,btn=$("#save-reagent");
     try{
       requireClient();const f=new FormData(form),department=String(f.get("department")),unit=String(f.get("unit"));
-      const allowed=department==="hormone"||department==="blood"?unit==="piece":department==="biochemistry"?unit==="microliter":department==="serology"?["drop","piece"].includes(unit):true;
-      if(!allowed)throw new Error("Unit does not match department. Hormone/Haematology: piece; Biochemistry: microliter; Serology: drop or piece.");
+      const allowedUnits=["piece","microliter","drop"];
+      if(!allowedUnits.includes(unit))throw new Error("Choose Piece / Kit, Milliliter (mL), or Drop as the stock unit.");
       const name=A.capitalizeWords(String(f.get("name")||"").trim());if(!name)throw new Error("Reagent name is required.");
       setBusy(btn,true,"Saving…");
       const q=await client.from("reagents").insert({user_id:state.session.user.id,name,department,unit,low_stock_threshold:toStoredQty(Number(f.get("low_stock_threshold")||0),unit),notes:String(f.get("notes")||"").trim()||null,active:true});
@@ -154,9 +154,9 @@
 
   function init(){
     const today=new Date().toISOString().slice(0,10);$("#reagent-batch-form").elements.received_date.value=today;$("#additional-usage-date").value=today;$("#reagent-history-from").value=today;$("#reagent-history-to").value=today;
-    $("#reagent-form").elements.department.addEventListener("change",e=>{const d=e.target.value,u=$("#reagent-form").elements.unit;u.innerHTML=d==="serology"?'<option value="drop">Drop</option><option value="piece">Piece</option>':d==="biochemistry"?'<option value="microliter">Milliliter (mL)</option>':d==="other"?'<option value="piece">Piece</option><option value="microliter">Milliliter (mL)</option><option value="drop">Drop</option>':'<option value="piece">Piece / Kit</option>'});
+    $("#reagent-form").elements.department.addEventListener("change",()=>{});
     const batchForm=$("#reagent-batch-form");
-    const updateBatchEstimate=()=>{const q=Number(batchForm.elements.quantity_received.value),cost=Number(batchForm.elements.purchase_cost.value),r=reagentById(batchForm.elements.reagent_id.value),el=$("#batch-cost-estimate");if(el)el.textContent=q>0&&cost>=0?"Estimated cost per "+unitLabel(r.unit)+": ৳ "+(cost/q).toFixed(4):"Enter volume and total purchase cost to calculate cost per mL.";};
+    const updateBatchEstimate=()=>{const q=Number(batchForm.elements.quantity_received.value),cost=Number(batchForm.elements.purchase_cost.value),r=reagentById(batchForm.elements.reagent_id.value),el=$("#batch-cost-estimate"),quantityLabel=batchForm.elements.quantity_received.closest("label");if(quantityLabel){const small=quantityLabel.querySelector("small");quantityLabel.firstChild.textContent="Quantity Received ("+(r.unit?unitLabel(r.unit):"select reagent first")+") *";batchForm.elements.quantity_received.placeholder=r.unit==="microliter"?"e.g. 250 (mL)":r.unit==="drop"?"e.g. 100 (drops)":"e.g. 150 (pcs / kits)";if(small)small.textContent="Enter the quantity in "+(r.unit?unitLabel(r.unit):"the selected reagent unit")+". "}if(el)el.textContent=q>0&&cost>=0&&r.unit?"Estimated cost per "+unitLabel(r.unit)+": ৳ "+(cost/q).toFixed(4):"Select a reagent, then enter quantity in its stock unit and the total purchase cost.";};
     ["quantity_received","purchase_cost","reagent_id"].forEach(n=>batchForm.elements[n].addEventListener("input",updateBatchEstimate));
     batchForm.elements.reagent_id.addEventListener("change",updateBatchEstimate);
     $("#reagent-stock-search")?.addEventListener("input",renderStock);$("#reagent-form").addEventListener("submit",saveReagent);$("#reagent-batch-form").addEventListener("submit",receiveBatch);$("#reagent-recipe-form").addEventListener("submit",saveRecipe);$("#refresh-reagents").addEventListener("click",load);
