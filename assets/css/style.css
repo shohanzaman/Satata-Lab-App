@@ -1433,3 +1433,28 @@ body.dark .dashboard-quick-actions .quick-icon-catalog{background:#1b403e;color:
 body.dark .dashboard-quick-actions .quick-icon-doctors{background:#342b4b;color:#c0a7ff}
 body.dark .dashboard-quick-actions .quick-icon-referrers{background:#493821;color:#ffd18a}
 @media(prefers-reduced-motion:reduce){.sidebar,.nav-item{transition:none}}
+
+/* User management, role templates and hierarchical permission checkboxes. */
+.user-admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.user-admin-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.user-admin-panel[hidden],#user-editor[hidden],#template-editor[hidden]{display:none!important}
+.role-template-layout{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.6fr);gap:16px;align-items:start}
+.role-template-list{display:grid;gap:8px}
+.role-template-option{display:grid;gap:5px;width:100%;text-align:left;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer}
+.role-template-option:hover,.role-template-option.active{border-color:var(--primary);background:var(--surface-2)}
+.role-template-option small,.role-template-option span{color:var(--muted);font-size:12px}
+.permission-editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.permission-group{min-width:0;margin:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.permission-group legend{padding:0 6px;font-size:13px;font-weight:700;color:var(--text)}
+.permission-group-toggle,.permission-check{display:flex;align-items:flex-start;gap:8px;line-height:1.4;cursor:pointer}
+.permission-group-toggle input,.permission-check input{margin-top:3px;accent-color:var(--primary);flex:0 0 auto}
+.permission-grid{display:grid;gap:9px}
+.permission-check{font-size:12px;color:var(--text)}
+.permission-matrix-help{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.table-subtext{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.pill-success{background:#e7f8ee;color:#187547}
+.pill-danger{background:#fdecec;color:#b42318}
+.btn-danger{background:#b42318;color:#fff;border-color:#b42318}
+body.dark .pill-success{background:#163d2b;color:#8ee0ae}
+body.dark .pill-danger{background:#4b2428;color:#ffb4b4}
+@media(max-width:900px){.role-template-layout{grid-template-columns:1fr}.permission-editor{grid-template-columns:1fr}}
