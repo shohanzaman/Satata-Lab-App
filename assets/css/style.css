@@ -1710,3 +1710,30 @@ body.dark .reagent-entry-preview{background:linear-gradient(135deg,#132b3b,#1723
 body.dark .reagent-preview-grid>div{background:#1b2c3b;border-color:#314758}
 body.dark .reagent-preview-head small,body.dark .reagent-preview-grid small,body.dark .reagent-entry-preview p{color:#afc1d0}
 @media(max-width:640px){.reagent-entry-form{grid-template-columns:minmax(0,1fr)!important}.reagent-entry-form>.span-2,.reagent-entry-form>.span-3{grid-column:1/-1}.reagent-preview-grid{grid-template-columns:1fr}.reagent-preview-grid>div{display:flex;align-items:center;justify-content:space-between;gap:12px}.reagent-form-actions .btn{width:100%}}
+
+
+/* Compact inventory cards: the overview is a card grid, never a wide stock table */
+.reagent-stock-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.reagent-stock-stat{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.reagent-stock-stat span{font-size:12px;line-height:1.35;color:var(--muted)}
+.reagent-stock-stat b{font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.reagent-item-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;align-items:stretch;margin-top:14px}
+.reagent-item-card{min-width:0;border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--card);box-shadow:0 2px 8px #17233108;display:flex;flex-direction:column;gap:9px}
+.reagent-item-card.is-low-stock{border-color:#e4b66d}
+.reagent-item-card.is-expiring{border-top:3px solid #e1a44b}
+.reagent-item-card-top{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.reagent-group-chip{display:inline-flex;align-items:center;max-width:65%;padding:5px 8px;border-radius:7px;background:var(--surface-2);font-size:10px;font-weight:750;line-height:1.25;color:var(--muted)}
+.reagent-group-chip.group-blood{background:#fff0f0;color:#9d3535}.reagent-group-chip.group-urine{background:#fff5dc;color:#825d13}.reagent-group-chip.group-kits{background:#eeeaff;color:#5a49a0}.reagent-group-chip.group-devices{background:#e5f4ff;color:#17658d}.reagent-group-chip.group-strips{background:#e3f5ec;color:#236c4a}.reagent-group-chip.group-liquid{background:#e9f1ff;color:#315d9d}
+.reagent-item-card h4{margin:1px 0 0;font-size:15px;line-height:1.35;overflow-wrap:anywhere;color:var(--text)}
+.reagent-item-department{margin:0;color:var(--muted);font-size:11px}
+.reagent-item-balance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.reagent-item-balance>div{min-width:0;padding:9px;border-radius:9px;background:var(--surface-2)}
+.reagent-item-balance small{display:block;color:var(--muted);font-size:10px;line-height:1.3}
+.reagent-item-balance strong{display:block;margin-top:5px;font-size:18px;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.reagent-item-balance em{font-style:normal;font-size:10px;font-weight:600;color:var(--muted)}
+.reagent-item-card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:8px;color:var(--muted);font-size:10px}
+.reagent-item-card-foot b{color:var(--text);font-size:11px;text-align:right}
+.reagent-item-notes{font-size:11px;color:var(--muted);line-height:1.4;margin:0;overflow-wrap:anywhere}
+body.dark .reagent-group-chip.group-blood{background:#42292c;color:#ffb8b8}body.dark .reagent-group-chip.group-urine{background:#403722;color:#f4d58a}body.dark .reagent-group-chip.group-kits{background:#302a4c;color:#d0c4ff}body.dark .reagent-group-chip.group-devices{background:#18384b;color:#a6ddfa}body.dark .reagent-group-chip.group-strips{background:#1c3d32;color:#a8e4c5}body.dark .reagent-group-chip.group-liquid{background:#203451;color:#b8d2ff}
+@media(max-width:640px){.reagent-stock-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.reagent-stock-stat{padding:9px 7px;display:block}.reagent-stock-stat span{display:block;font-size:10px}.reagent-stock-stat b{display:block;margin-top:5px;font-size:17px}.reagent-item-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.reagent-item-card{padding:10px;border-radius:12px;gap:7px}.reagent-item-card-top{align-items:flex-start;flex-direction:column}.reagent-group-chip{max-width:100%}.reagent-item-card-top .pill{font-size:10px}.reagent-item-card h4{font-size:13px}.reagent-item-balance{grid-template-columns:1fr;gap:6px}.reagent-item-balance>div{padding:8px}.reagent-item-balance strong{font-size:17px}.reagent-item-card-foot{align-items:flex-start;flex-direction:column;gap:3px}.reagent-item-card-foot b{text-align:left}.reagent-stock-heading{display:block}.reagent-stock-search{display:block;margin-top:12px}}
+@media(max-width:360px){.reagent-item-card-grid{grid-template-columns:1fr}.reagent-item-card-top{flex-direction:row;align-items:center}.reagent-item-balance{grid-template-columns:repeat(2,minmax(0,1fr))}.reagent-item-card-foot{flex-direction:row;align-items:center}}
