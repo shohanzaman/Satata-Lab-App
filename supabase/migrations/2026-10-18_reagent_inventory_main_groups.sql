@@ -3,7 +3,7 @@
 begin;
 
 alter table public.reagents
-  add column if not exists main_group text not null default 'reagents';
+  add column if not exists main_group text not null default 'liquid';
 
 alter table public.reagents
   drop constraint if exists reagents_main_group_check;
@@ -19,9 +19,9 @@ set main_group = case
   when lower(trim(name)) like '%strip%' or lower(trim(name)) like '%hbsag%' or lower(trim(name)) like '%pregnancy%' or lower(trim(name)) like '%vdrl%' or lower(trim(name)) like '%syphilis%' then 'strips'
   when lower(trim(name)) like '%device%' or lower(trim(name)) like '%analyzer%' or lower(trim(name)) like '%dengue%' or lower(trim(name)) like '%hiv%' or lower(trim(name)) like '%hcv%' or lower(trim(name)) like '%h. pylori%' then 'devices'
   when lower(trim(name)) like '%kit%' or lower(trim(name)) like '%hormone%' then 'kits'
-  else 'reagents'
+  else 'liquid'
 end
-where main_group is null or main_group='reagents'
+where main_group is null or main_group not in ('liquid','kits','devices','strips','blood','urine','other')
    or lower(trim(name)) in ('syringe','edta tube','red tube','esr tube','urine pot')
    or lower(trim(name)) like '%strip%'
    or lower(trim(name)) like '%device%'
@@ -42,7 +42,7 @@ begin
      or lower(trim(new.name)) like '%analyzer%' then
     new.main_group := 'devices';
   elsif new.main_group is null or new.main_group not in ('liquid','kits','devices','strips','blood','urine','other') then
-    new.main_group := 'reagents';
+    new.main_group := 'liquid';
   end if;
   return new;
 end;
@@ -54,6 +54,6 @@ before insert or update of name, main_group on public.reagents
 for each row execute function public.normalize_reagent_main_group();
 
 comment on column public.reagents.main_group is
-  'Inventory main group: blood, urine, reagents, or devices. Existing batches and stock movements are unchanged.';
+  'Lab inventory group: liquid, kits, devices, strips, blood, urine, or other. Existing batches and stock movements are unchanged.';
 
 commit;
