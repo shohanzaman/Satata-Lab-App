@@ -11,7 +11,18 @@
     if(!session)authMessage(configured&&client?"Supabase configuration loaded. Enter your email and password, then create the owner account.":"Supabase client did not initialize. Check config.js and the Supabase JS library.","info");
     if(!client){$("#auth-panel").hidden=false;$("#app-content").hidden=true}
   };
-  async function afterAuth(session){setAuthUI(session);if(session){const tasks=[window.Satata.modules.app.loadAll(),window.Satata.modules.reports?.load?.(),window.Satata.modules.reagents?.load?.(),window.Satata.modules.accounts?.load?.()].filter(Boolean);const results=await Promise.allSettled(tasks);const failed=results.find(r=>r.status==="rejected");if(failed)console.error("One or more post-login sections failed to load:",failed.reason);}}
+  async function afterAuth(session){
+    setAuthUI(session);
+    if(session){
+      try{await window.Satata.loadPermissions?.();}
+      catch(err){
+        console.warn("Role permissions could not be loaded. Apply the role-permissions migration before enabling user management.",err);
+        if(/inactive/i.test(String(err.message||""))){authMessage("This account is inactive. Contact the administrator.","error");await client.auth.signOut();setAuthUI(null);return;}
+      }
+      const tasks=[window.Satata.modules.app.loadAll(),window.Satata.modules.reports?.load?.(),window.Satata.modules.reagents?.load?.(),window.Satata.modules.accounts?.load?.()].filter(Boolean);
+      const results=await Promise.allSettled(tasks);const failed=results.find(r=>r.status==="rejected");if(failed)console.error("One or more post-login sections failed to load:",failed.reason);
+    }
+  }
   function init(){
     $("#auth-form").addEventListener("submit",async e=>{
       e.preventDefault();
