@@ -70,7 +70,7 @@
     try{
       requireClient();
       const qs=await Promise.all([
-        client.from("reagents").select("id,name,department,unit,low_stock_threshold,active,notes,created_at").order("name"),
+        client.from("reagents").select("id,name,main_group,department,unit,low_stock_threshold,active,notes,created_at").order("name"),
         client.from("reagent_batches").select("id,reagent_id,batch_no,received_date,expiry_date,quantity_received,quantity_remaining,purchase_cost,supplier,created_at").order("expiry_date",{ascending:true}),
         client.from("reagent_test_recipes").select("id,test_id,reagent_id,quantity_per_test,active,notes").order("created_at",{ascending:false}),
         client.from("test_catalog").select("id,name,code,department,service_type,active").eq("active",true).order("name"),
@@ -89,12 +89,12 @@
   async function saveReagent(e){
     e.preventDefault();const form=e.currentTarget,btn=$("#save-reagent");
     try{
-      requireClient();const f=new FormData(form),department=String(f.get("department")),unit=String(f.get("unit"));
+      requireClient();const f=new FormData(form),main_group=String(f.get("main_group")||"reagents"),department=String(f.get("department")),unit=String(f.get("unit"));
       const allowedUnits=["piece","microliter","drop"];
       if(!allowedUnits.includes(unit))throw new Error("Choose Piece / Kit, Milliliter (mL), or Drop as the stock unit.");
       const name=A.capitalizeWords(String(f.get("name")||"").trim());if(!name)throw new Error("Reagent name is required.");
       setBusy(btn,true,"Saving…");
-      const q=await client.from("reagents").insert({user_id:state.session.user.id,name,department,unit,low_stock_threshold:toStoredQty(Number(f.get("low_stock_threshold")||0),unit),notes:String(f.get("notes")||"").trim()||null,active:true});
+      const q=await client.from("reagents").insert({user_id:state.session.user.id,name,main_group,department,unit,low_stock_threshold:toStoredQty(Number(f.get("low_stock_threshold")||0),unit),notes:String(f.get("notes")||"").trim()||null,active:true});
       if(q.error)throw q.error;form.reset();form.elements.low_stock_threshold.value="0";await load();showNotice("Reagent added.");
     }catch(err){showNotice(err.message||"Could not save reagent.","error")}finally{setBusy(btn,false)}
   }
@@ -153,6 +153,7 @@
   }
 
   function init(){
+    document.querySelectorAll("[data-inventory-tab]").forEach(btn=>btn.addEventListener("click",()=>{const key=btn.dataset.inventoryTab;document.querySelectorAll("[data-inventory-tab]").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll("[data-inventory-panel]").forEach(panel=>panel.hidden=panel.dataset.inventoryPanel!==key);}));
     const today=new Date().toISOString().slice(0,10);$("#reagent-batch-form").elements.received_date.value=today;$("#additional-usage-date").value=today;$("#reagent-history-from").value=today;$("#reagent-history-to").value=today;
     $("#reagent-form").elements.department.addEventListener("change",()=>{});
     const batchForm=$("#reagent-batch-form");
