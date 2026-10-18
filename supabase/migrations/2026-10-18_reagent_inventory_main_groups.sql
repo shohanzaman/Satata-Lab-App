@@ -26,10 +26,6 @@ where main_group is null or main_group not in ('liquid','kits','devices','strips
    or lower(trim(name)) like '%device%'
    or lower(trim(name)) like '%analyzer%';
 
-alter table public.reagents
-  add constraint reagents_main_group_check
-  check (main_group in ('liquid','kits','devices','strips','blood','urine','other'));
-
 create or replace function public.normalize_reagent_main_group()
 returns trigger
 language plpgsql
