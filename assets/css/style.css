@@ -1291,3 +1291,10 @@ body.print-report-mode .lab-report-sheet:has(.urine-report-section) .lab-report-
 #view-reagents #reagent-recipes-table[hidden]{display:none!important}
 #view-reagents #reagent-recipes-table:not([hidden]){margin-top:12px}
 @media(max-width:480px){#view-reagents .recipe-list-toolbar{align-items:flex-start}#view-reagents .recipe-list-toolbar small{max-width:220px}}
+
+
+/* Laboratory staff signature block and the report signature mark control */
+#view-reports #toggle-staff-signature[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--primary,#1677b8);font-weight:750}
+.lab-report-prepared-block .lab-report-electronic-signature{max-width:170px;height:42px}
+.lab-report-prepared-block .lab-report-signatory-name{font-weight:750}
+#staff-signature-pad{max-width:700px}
