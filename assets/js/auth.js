@@ -31,13 +31,36 @@
   async function afterAuth(session){
     setAuthUI(session);
     if(!session)return;
-    try{await A.loadPermissions?.();}
-    catch(err){
-      console.warn("Role permissions could not be loaded.",err);
-      if(/inactive/i.test(String(err.message||""))){authMessage("This account is inactive. Contact the administrator.","error");await client.auth.signOut();setAuthUI(null);return;}
+    try {
+      await A.loadPermissions?.();
+    } catch (err) {
+      // A profile/permissions read failure is NOT proof that the account is pending.
+      // Do not send an already-approved user to the PIN screen on a transient RLS/network error.
+      console.error("Role permissions could not be loaded.", err);
+      document.body.classList.remove("approval-pending");
+      $("#app-content").hidden = true;
+      $("#verification-panel").hidden = true;
+      $("#auth-panel").hidden = false;
+      authMessage("Could not verify your staff profile. Your session is preserved; check the connection and reload. Details: " + String(err?.message || err), "error");
+      return;
     }
     const profile=state.profile;
-    if(!profile||!profile.active){showPending(session);verificationMessage("Your staff profile is not approved yet. Ask the administrator to review your account.","info");return;}
+    if(!profile){
+      document.body.classList.remove("approval-pending");
+      $("#app-content").hidden = true;
+      $("#verification-panel").hidden = true;
+      $("#auth-panel").hidden = false;
+      authMessage("Staff profile could not be found. Contact the administrator; no verification code was requested.", "error");
+      return;
+    }
+    if(!profile.active){
+      document.body.classList.remove("approval-pending");
+      $("#app-content").hidden = true;
+      $("#verification-panel").hidden = true;
+      $("#auth-panel").hidden = false;
+      authMessage("This account is inactive. Contact the administrator.", "error");
+      return;
+    }
     if(profile.approved!==true){showPending(session);return;}
     $("#verification-panel").hidden=true;
     document.body.classList.remove("approval-pending");
