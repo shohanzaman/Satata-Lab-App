@@ -203,18 +203,19 @@ begin
       and ii.quantity>0
   ) into v_has_blood;
 
-  -- Preserve the existing single deduction when its anchor still exists as a blood item.
-  select exists(
-    select 1
-    from public.reagent_invoice_consumptions c
-    join public.reagents r on r.id=c.reagent_id and r.user_id=c.user_id
-    join public.invoice_items ii on ii.id=c.invoice_item_id and ii.invoice_id=v_invoice_id
-    where c.user_id=v_uid
-      and c.active
-      and lower(trim(r.name))='syringe'
-      and ii.service_type='lab_test'
-      and ii.department='blood'
-  ) into v_has_active_syringe;
+  -- Preserve a correctly normalized single deduction. Legacy invoices may have
+  -- several per-test Syringe rows; reconcile those instead of leaving duplicates active.
+  select coalesce(sum(c.quantity),0)=1
+         and count(distinct c.invoice_item_id)=1
+  into v_has_active_syringe
+  from public.reagent_invoice_consumptions c
+  join public.reagents r on r.id=c.reagent_id and r.user_id=c.user_id
+  join public.invoice_items ii on ii.id=c.invoice_item_id and ii.invoice_id=v_invoice_id
+  where c.user_id=v_uid
+    and c.active
+    and lower(trim(r.name))='syringe'
+    and ii.service_type='lab_test'
+    and ii.department='blood';
 
   if v_has_blood and v_has_active_syringe then
     return case when tg_op='DELETE' then old else new end;
