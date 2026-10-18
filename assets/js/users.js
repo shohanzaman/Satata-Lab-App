@@ -82,7 +82,7 @@
   A.permissionKeys=ACTIONS.map(a=>a.key);
   A.applyAccess=()=>{
     const admin=isAdmin();
-    $$(".nav-item[data-view]").forEach(button=>{
+    $$$(".nav-item[data-view]").forEach(button=>{
       const view=button.dataset.view;
       const key=VIEW_PERMISSION[view];
       if(button.dataset.settingsPage)button.hidden=!admin&&!(can("settings.manage")||can(button.dataset.permission||""));
@@ -98,10 +98,10 @@
       }
       label.hidden=!visible;
     });
-    $('[data-view="user-management"]').forEach(el=>el.hidden=!admin&&!can("users.manage"));
+    $$('[data-view="user-management"]').forEach(el=>el.hidden=!admin&&!can("users.manage"));
     const userToggle=$('[data-user-toggle="true"]'),userSubmenu=$("#user-management-submenu");
-    if(userToggle&&userSubmenu){userToggle.hidden=!admin&&!can("users.manage");userSubmenu.hidden=true;$("[data-user-tab]").forEach(el=>el.hidden=!admin&&!can("users.manage"));}
-    $$("[data-permission]").forEach(el=>{el.hidden=!can(el.dataset.permission);});
+    if(userToggle&&userSubmenu){userToggle.hidden=!admin&&!can("users.manage");userSubmenu.hidden=true;$$("[data-user-tab]").forEach(el=>el.hidden=!admin&&!can("users.manage"));}
+    $$$("[data-permission]").forEach(el=>{el.hidden=!can(el.dataset.permission);});
   };
   A.loadPermissions=async()=>{
     if(!A.client||!A.state.session)return;
@@ -138,8 +138,8 @@
       return '<fieldset class="permission-group"><legend><label class="permission-group-toggle"><input type="checkbox" data-check-group="'+A.esc(prefix+group)+'" '+(all?'checked':'')+'> '+A.esc(group)+' — select all</label></legend><div class="permission-grid">'+items.map(a=>'<label class="permission-check"><input type="checkbox" data-permission-key="'+A.esc(a.key)+'" '+(permissions[a.key]===true?'checked':'')+'> <span>'+A.esc(a.label)+'</span></label>').join("")+'</div></fieldset>';
     }).join("");
   }
-  function readPermissions(container){const out={};$$("[data-permission-key]",container).forEach(el=>out[el.dataset.permissionKey]=el.checked);return out;}
-  function syncGroupChecks(container){$$("[data-check-group]",container).forEach(groupBox=>{const fieldset=groupBox.closest("fieldset");const children=$$("[data-permission-key]",fieldset);groupBox.checked=children.length>0&&children.every(c=>c.checked);groupBox.indeterminate=children.some(c=>c.checked)&&!groupBox.checked;});}
+  function readPermissions(container){const out={};$$$("[data-permission-key]",container).forEach(el=>out[el.dataset.permissionKey]=el.checked);return out;}
+  function syncGroupChecks(container){$$$("[data-check-group]",container).forEach(groupBox=>{const fieldset=groupBox.closest("fieldset");const children=$$("[data-permission-key]",fieldset);groupBox.checked=children.length>0&&children.every(c=>c.checked);groupBox.indeterminate=children.some(c=>c.checked)&&!groupBox.checked;});}
   function roleOptions(selected){return templates.map(t=>'<option value="'+A.esc(t.role_key)+'" '+(selected===t.role_key?'selected':'')+'>'+A.esc(t.label)+'</option>').join("");}
   async function loadData(){
     A.requireClient();
@@ -234,7 +234,7 @@
   function setTab(tab){
     const selected=["users","roles","permissions"].includes(tab)?tab:"users";
     for(const name of ["users","roles","permissions"]){const panel=$("#user-panel-"+name);if(panel)panel.hidden=name!==selected;}
-    $("[data-user-panel]").forEach(button=>button.classList.toggle("active",button.dataset.userPanel===selected));
+    $$("[data-user-panel]").forEach(button=>button.classList.toggle("active",button.dataset.userPanel===selected));
     if(selected==="users"||selected==="roles")load();
     if(selected==="permissions"){const panel=$("#user-panel-permissions");if(panel)panel.hidden=false;}
   }
@@ -270,7 +270,7 @@
     $("#user-role-template")?.addEventListener("change",e=>{if(!$("#user-custom-permissions").checked){const role=templates.find(t=>t.role_key===e.target.value);$("#user-permission-editor").innerHTML=permissionCheckboxes(role?.permissions||{},"user-");}});
     document.addEventListener("change",e=>{
       const target=e.target;if(!(target instanceof HTMLInputElement))return;
-      if(target.matches("[data-check-group]")){const fieldset=target.closest("fieldset");$$("[data-permission-key]",fieldset).forEach(c=>c.checked=target.checked);target.indeterminate=false;}
+      if(target.matches("[data-check-group]")){const fieldset=target.closest("fieldset");$$$("[data-permission-key]",fieldset).forEach(c=>c.checked=target.checked);target.indeterminate=false;}
       if(target.matches("[data-permission-key]"))syncGroupChecks(target.closest(".permission-editor")||target.closest("fieldset")?.parentElement||document);
     });
     document.addEventListener("click",e=>{
@@ -279,7 +279,7 @@
     });
     $("#user-permission-editor")?.classList.add("permission-editor");
     $("#template-permission-editor")?.classList.add("permission-editor");
-    $("[data-user-panel]").forEach(button=>button.addEventListener("click",()=>setTab(button.dataset.userPanel)));
+    $$("[data-user-panel]").forEach(button=>button.addEventListener("click",()=>setTab(button.dataset.userPanel)));
     $("#user-management-submenu")?.addEventListener("click",e=>{const item=e.target.closest("[data-user-tab]");if(item)setTab(item.dataset.userTab);});
   }
   A.register("users",{init,load,setTab,loadPermissions:()=>A.loadPermissions(),can});
