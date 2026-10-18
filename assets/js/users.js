@@ -70,7 +70,14 @@
   };
   let currentPermissions={},profiles=[],templates=[],selectedUserId="",editingTemplateKey="";
   const isAdmin=()=>A.state.profile?.active!==false&&A.state.profile?.role==="admin"&&!A.state.profile?.custom_role;
-  const can=key=>isAdmin()||currentPermissions[key]===true;
+  const can=key=>{
+    if(isAdmin())return true;
+    if(currentPermissions[key]===true)return true;
+    if(key==="accounts.view")return Object.keys(currentPermissions).some(k=>k.startsWith("accounts.")&&currentPermissions[k]===true)||currentPermissions["expenses.manage"]===true;
+    if(key==="analytics.view")return Object.keys(currentPermissions).some(k=>k.startsWith("analytics.")&&currentPermissions[k]===true);
+    if(key==="settings.manage")return Object.keys(currentPermissions).some(k=>k.startsWith("settings.")&&currentPermissions[k]===true);
+    return false;
+  };
   A.can=can;
   A.permissionKeys=ACTIONS.map(a=>a.key);
   A.applyAccess=()=>{
@@ -78,7 +85,7 @@
     $$(".nav-item[data-view]").forEach(button=>{
       const view=button.dataset.view;
       const key=VIEW_PERMISSION[view];
-      if(button.dataset.settingsPage)button.hidden=!admin&&!can("settings.manage");
+      if(button.dataset.settingsPage)button.hidden=!admin&&!(can("settings.manage")||can(button.dataset.permission||""));
       else if(key)button.hidden=!admin&&!can(key);
     });
     const groups=[...new Set($$(".nav-label").map(el=>el))];
