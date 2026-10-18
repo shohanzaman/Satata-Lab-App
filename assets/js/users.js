@@ -68,7 +68,9 @@
       }
       label.hidden=!visible;
     });
-    const manage=$('[data-view="user-management"]');if(manage)manage.hidden=!admin&&!can("users.manage");
+    $('[data-view="user-management"]').forEach(el=>el.hidden=!admin&&!can("users.manage"));
+    const userToggle=$('[data-user-toggle="true"]'),userSubmenu=$("#user-management-submenu");
+    if(userToggle&&userSubmenu){userToggle.hidden=!admin&&!can("users.manage");userSubmenu.hidden=true;$("[data-user-tab]").forEach(el=>el.hidden=!admin&&!can("users.manage"));}
     $$("[data-permission]").forEach(el=>{el.hidden=!can(el.dataset.permission);});
   };
   A.loadPermissions=async()=>{
@@ -188,6 +190,13 @@
     if(error){A.showNotice(error.message,"error");return;}
     editingTemplateKey="";$("#template-editor").hidden=true;await loadData();A.showNotice("Role template deleted.");
   }
+  function setTab(tab){
+    const selected=["users","roles","permissions"].includes(tab)?tab:"users";
+    for(const name of ["users","roles","permissions"]){const panel=$("#user-panel-"+name);if(panel)panel.hidden=name!==selected;}
+    $("[data-user-panel]").forEach(button=>button.classList.toggle("active",button.dataset.userPanel===selected));
+    if(selected==="roles")load();
+    if(selected==="permissions"){const panel=$("#user-panel-permissions");if(panel)panel.hidden=false;}
+  }
   async function load(){if(!can("users.manage")){A.showNotice("You do not have permission to manage users.","error");return;}try{await loadData();}catch(err){A.showNotice(err.message||"Could not load user management.","error");}}
   function init(){
     $("#user-access-form")?.addEventListener("submit",saveUser);
@@ -211,6 +220,8 @@
     $("#user-permission-editor")?.classList.add("permission-editor");
     $("#template-permission-editor")?.classList.add("permission-editor");
     $("#user-management-nav")?.addEventListener("click",()=>load());
+    $("[data-user-panel]").forEach(button=>button.addEventListener("click",()=>setTab(button.dataset.userPanel)));
+    $("#user-management-submenu")?.addEventListener("click",e=>{const item=e.target.closest("[data-user-tab]");if(item)setTab(item.dataset.userTab);});
   }
-  A.register("users",{init,load,loadPermissions:()=>A.loadPermissions(),can});
+  A.register("users",{init,load,setTab,loadPermissions:()=>A.loadPermissions(),can});
 })();
