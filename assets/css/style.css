@@ -1300,3 +1300,10 @@ body.print-report-mode .lab-report-sheet:has(.urine-report-section) .lab-report-
 #staff-signature-pad{max-width:700px}
 
 .lab-report-prepared-block .staff-signature-blank{min-height:42px;margin:2px 0 3px}
+
+
+/* Keep the diagnostic group heading prominent; show the analyzer name beneath it in smaller type. */
+.lab-report-title{display:block!important;font-size:17pt!important;font-weight:800!important;line-height:1.2!important;text-align:center!important;margin:16px 0 3px!important}
+.lab-report-machine-note{display:block!important;text-align:center!important;font-size:7pt!important;line-height:1.15!important;margin:0 0 12px!important;color:#444!important;font-style:italic!important;font-weight:400!important}
+body.print-report-mode .lab-report-title{font-size:15pt!important;margin:10px 0 3px!important}
+body.print-report-mode .lab-report-machine-note{font-size:7pt!important;margin:0 0 10px!important}
