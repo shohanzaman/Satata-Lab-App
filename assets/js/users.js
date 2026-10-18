@@ -68,7 +68,7 @@
     referrers:"directory.manage",accounts:"accounts.view",reagents:"reagents.view",hr:"hr.view",
     settings:"settings.manage","user-management":"users.manage"
   };
-  let currentPermissions={},profiles=[],templates=[],selectedUserId="",editingTemplateKey="";
+  let currentPermissions={},profiles=[],templates=[],selectedUserId="",editingTemplateKey="",permissionsReady=false;
   const isAdmin=()=>A.state.profile?.active!==false&&A.state.profile?.role==="admin"&&!A.state.profile?.custom_role;
   const can=key=>{
     if(isAdmin())return true;
@@ -105,20 +105,30 @@
   };
   A.loadPermissions=async()=>{
     if(!A.client||!A.state.session)return;
-    const {data,error}=await A.client.from("user_profiles").select("id,display_name,email,role,custom_role,active,permissions_override").eq("id",A.state.session.user.id).maybeSingle();
-    if(error)throw error;
+    let result=await A.client.from("user_profiles").select("id,display_name,email,role,custom_role,active,permissions_override").eq("id",A.state.session.user.id).maybeSingle();
+    if(result.error){
+      // Backward-compatible mode until the new additive migrations are applied.
+      const legacy=await A.client.from("user_profiles").select("id,display_name,role,active").eq("id",A.state.session.user.id).maybeSingle();
+      if(legacy.error)throw legacy.error;
+      A.state.profile=legacy.data||null;
+      if(!legacy.data||!legacy.data.active){currentPermissions={};A.applyAccess();throw new Error("This account is inactive or its user profile is unavailable. Contact the administrator.");}
+      permissionsReady=false;
+      const role=legacy.data.role;
+      currentPermissions=role==="admin"?{}:role==="technician"?{"dashboard.view":true,"patients.view":true,"invoice.view":true,"catalog.view":true,"results.view":true,"results.create":true,"results.edit":true,"reports.view":true,"reports.print":true,"reagents.view":true}:role==="accounts"?{"dashboard.view":true,"invoice.view":true,"payment.receive":true,"accounts.view":true,"expenses.manage":true,"analytics.view":true}:{"dashboard.view":true,"patients.view":true,"patients.create":true,"invoice.view":true,"invoice.create":true,"payment.receive":true,"invoice.print":true,"reports.view":true,"reports.print":true};
+      A.applyAccess();return;
+    }
+    const data=result.data;
     A.state.profile=data||null;
     if(!data||!data.active){currentPermissions={};A.applyAccess();throw new Error("This account is inactive or its user profile is unavailable. Contact the administrator.");}
-    if(data.role==="admin"&&!data.custom_role){currentPermissions={};A.applyAccess();return;}
+    if(data.role==="admin"&&!data.custom_role){currentPermissions={};permissionsReady=true;A.applyAccess();return;}
     let permissionSource=data.permissions_override;
     if(!permissionSource){
       const roleKey=data.custom_role||data.role;
-      const result=await A.client.from("lab_role_templates").select("permissions").eq("role_key",roleKey).maybeSingle();
-      if(result.error)throw result.error;
-      permissionSource=result.data?.permissions||{};
+      const template=await A.client.from("lab_role_templates").select("permissions").eq("role_key",roleKey).maybeSingle();
+      if(template.error)throw template.error;
+      permissionSource=template.data?.permissions||{};
     }
-    currentPermissions=permissionSource||{};
-    A.applyAccess();
+    currentPermissions=permissionSource||{};permissionsReady=true;A.applyAccess();
   };
   function permissionCheckboxes(permissions,prefix){
     const groups=[...new Set(ACTIONS.map(a=>a.group))];
