@@ -1,3 +1,17 @@
+-- Permit approved invoice creators to read shared catalog rows used by invoice RPC.
+drop policy if exists catalog_select_own on public.test_catalog;
+create policy catalog_select_own
+on public.test_catalog
+for select
+to authenticated
+using (
+  public.lab_is_approved()
+  and (
+    public.lab_has_permission('catalog.view')
+    or public.lab_has_permission('invoice.create')
+  )
+);
+
 -- Shared-clinic fix: create a NEW invoice for an approved shared-clinic patient.
 -- New invoice/items remain owned by auth.uid(); prior records are untouched.
 -- This function never updates/deletes the patient, prior invoices, invoice items, or reports.
