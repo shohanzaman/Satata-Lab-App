@@ -105,12 +105,12 @@
   };
   A.loadPermissions=async()=>{
     if(!A.client||!A.state.session)return;
-    let result=await A.client.from("user_profiles").select("id,display_name,email,role,custom_role,active,permissions_override").eq("id",A.state.session.user.id).maybeSingle();
+    let result=await A.client.from("user_profiles").select("id,display_name,email,role,custom_role,active,approved,permissions_override").eq("id",A.state.session.user.id).maybeSingle();
     if(result.error){
       // Backward-compatible mode until the new additive migrations are applied.
       const legacy=await A.client.from("user_profiles").select("id,display_name,role,active").eq("id",A.state.session.user.id).maybeSingle();
       if(legacy.error)throw legacy.error;
-      A.state.profile=legacy.data||null;
+      A.state.profile=legacy.data?{...legacy.data,approved:legacy.data.role==="admin"}:null;
       if(!legacy.data||!legacy.data.active){currentPermissions={};A.applyAccess();throw new Error("This account is inactive or its user profile is unavailable. Contact the administrator.");}
       permissionsReady=false;
       const role=legacy.data.role;
@@ -144,7 +144,7 @@
   async function loadData(){
     A.requireClient();
     const [p,t]=await Promise.all([
-      A.client.from("user_profiles").select("id,display_name,email,role,custom_role,active,permissions_override,created_at").order("created_at",{ascending:false}),
+      A.client.from("user_profiles").select("id,display_name,email,role,custom_role,active,approved,permissions_override,created_at").order("created_at",{ascending:false}),
       A.client.from("lab_role_templates").select("role_key,label,description,permissions,is_system,updated_at").order("label")
     ]);
     if(p.error)throw p.error;if(t.error)throw t.error;
@@ -157,7 +157,9 @@
     target.innerHTML='<div class="table-wrap"><table class="data-table"><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Permissions</th><th>Action</th></tr></thead><tbody>'+profiles.map(p=>{
       const role=p.custom_role||p.role,template=templates.find(t=>t.role_key===role);
       const status=p.active?'<span class="pill pill-success">Active</span>':'<span class="pill pill-danger">Inactive</span>';
-      return '<tr><td><strong>'+A.esc(p.display_name||p.email||"Staff")+'</strong><small class="table-subtext">'+A.esc(p.email||"Email unavailable")+'</small></td><td>'+A.esc(template?.label||role)+'</td><td>'+status+'</td><td>'+(p.permissions_override?'<span class="pill">Custom</span>':'<span class="pill">Role template</span>')+'</td><td><button class="btn btn-secondary btn-small" type="button" data-edit-user="'+A.esc(p.id)+'">Edit access</button></td></tr>';
+      const approval=p.approved?'<span class="pill pill-success">Approved</span>':'<span class="pill pill-warning">Pending approval</span>';
+      const codeButton=!p.approved&&p.active?'<button class="btn btn-primary btn-small" type="button" data-generate-code="'+A.esc(p.id)+'">Generate Code</button>':'';
+      return '<tr><td><strong>'+A.esc(p.display_name||p.email||"Staff")+'</strong><small class="table-subtext">'+A.esc(p.email||"Email unavailable")+'</small>'+codeButton+'</td><td>'+A.esc(template?.label||role)+'</td><td>'+status+'<br>'+approval+'</td><td>'+(p.permissions_override?'<span class="pill">Custom</span>':'<span class="pill">Role template</span>')+'</td><td><button class="btn btn-secondary btn-small" type="button" data-edit-user="'+A.esc(p.id)+'">Edit access</button></td></tr>';
     }).join("")+'</tbody></table></div>';
   }
   function renderTemplates(){
@@ -189,6 +191,28 @@
     $("#template-permission-editor").innerHTML=permissionCheckboxes(template?.permissions||{},"template-");
     $("#template-delete").hidden=!template||template.is_system;
     renderTemplates();
+  }
+  async function generateVerificationCode(userId){
+    const user=profiles.find(p=>p.id===userId);
+    if(!user||user.approved||!user.active){A.showNotice("Choose an active, pending staff account.","error");return}
+    if(!window.crypto?.getRandomValues||!window.crypto?.subtle){A.showNotice("Secure code generation requires an updated HTTPS browser.","error");return}
+    const button=$('[data-generate-code="'+CSS.escape(userId)+'"]');A.setBusy(button,true,"Generating...");
+    try{
+      const random=new Uint32Array(1);crypto.getRandomValues(random);
+      const code=String(random[0]%100000000).padStart(8,"0");
+      const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(code));
+      const codeHash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+      const {data,error}=await A.client.rpc("admin_generate_lab_user_code",{p_user_id:userId,p_code_hash:codeHash});
+      if(error)throw error;
+      $("#verification-code-recipient").textContent=user.email||"Staff account";
+      $("#generated-verification-code").textContent=code;
+      const expiry=data?new Date(data).toLocaleTimeString():"in 10 minutes";
+      $("#verification-code-expiry").textContent="Expires at "+expiry+" (about 10 minutes). It can be used once.";
+      const dialog=$("#verification-code-dialog");
+      if(dialog?.showModal)dialog.showModal();else window.alert("One-time verification code for "+(user.email||"staff")+": "+code+" (expires in 10 minutes)");
+      A.showNotice("One-time code generated. Share it privately with this staff member.");
+    }catch(err){A.showNotice(err.message||"Could not generate verification code. Apply the admin approval migration first.","error")}
+    finally{A.setBusy(button,false)}
   }
   async function saveUser(e){
     e.preventDefault();
@@ -259,6 +283,8 @@
       const button=event.target instanceof Element?event.target.closest("[data-permission]"):null;
       if(button&&!can(button.dataset.permission)){event.preventDefault();event.stopImmediatePropagation();A.showNotice("You do not have permission to perform this action.","error");}
     },true);
+    $("#close-verification-code")?.addEventListener("click",()=>$("#verification-code-dialog")?.close());
+    $("#copy-verification-code")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#generated-verification-code").textContent);A.showNotice("Verification code copied.");}catch(_){A.showNotice("Copy is unavailable. Select the code and copy it manually.","error");}});
     $("#user-access-form")?.addEventListener("submit",saveUser);
     $("#role-template-form")?.addEventListener("submit",saveTemplate);
     $("#new-role-template")?.addEventListener("click",()=>showTemplateEditor(null));
@@ -274,6 +300,7 @@
       if(target.matches("[data-permission-key]"))syncGroupChecks(target.closest(".permission-editor")||target.closest("fieldset")?.parentElement||document);
     });
     document.addEventListener("click",e=>{
+      const codeButton=e.target.closest("[data-generate-code]");if(codeButton){generateVerificationCode(codeButton.dataset.generateCode);return;}
       const userButton=e.target.closest("[data-edit-user]");if(userButton){const user=profiles.find(p=>p.id===userButton.dataset.editUser);if(user)showUserEditor(user);return;}
       const roleButton=e.target.closest("[data-edit-template]");if(roleButton){const template=templates.find(t=>t.role_key===roleButton.dataset.editTemplate);if(template)showTemplateEditor(template);}
     });
