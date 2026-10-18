@@ -118,7 +118,8 @@
           <article class="card dashboard-recent-card"><div class="card-heading"><div><h3>Recent Invoices</h3><p>Latest invoices saved to the cloud.</p></div><button class="btn btn-secondary btn-small" data-go="patients">View all invoices <span aria-hidden="true">→</span></button></div><div id="recent-invoices" class="table-wrap"><div class="empty-state">Sign in to load invoices.</div></div></article>
         </section>
         <section id="view-new-invoice" class="view" hidden>
-          <div class="section-intro"><div><h2>Patient Registration & Invoice</h2><p>Register the patient, add tests and services, and record payment in one form.</p></div><span class="pill">Single-step workflow</span></div>
+          <div class="section-intro"><div><h2>Patient Registration & Invoice</h2><p>Register the patient, add tests and services, and record payment in one form.</p></div>
+          <div class="inventory-panel" data-inventory-panel="stock">          <article class="card reagent-stock-card"><div class="card-heading reagent-stock-heading"><div><h3>Current Stock</h3><p>Search by reagent name or department. Usable stock excludes expired batches.</p></div><label class="reagent-stock-search">Search stock<input id="reagent-stock-search" type="search" placeholder="Reagent or department…"></label></div><div id="reagent-stock-summary" class="reagent-stock-summary" aria-live="polite"></div><div id="reagent-stock-table" class="table-wrap"><div class="empty-state">Sign in to load reagent stock.</div></div></article></div><span class="pill">Single-step workflow</span></div>
           <div class="invoice-patient-mode card form-card"><div class="card-heading"><div><h3>Patient Type</h3><p>Choose a new registration or add tests to a previously registered patient.</p></div></div><div class="invoice-mode-switch"><label><input type="radio" name="invoice-patient-mode" value="new" checked> New Patient</label><label><input type="radio" name="invoice-patient-mode" value="existing"> Old Patient · Add Test</label></div><div id="existing-patient-picker" hidden><label>Find Existing Patient<input id="existing-patient-search" type="search" placeholder="Search by patient name, Patient ID or mobile number" autocomplete="off"></label><div id="existing-patient-results" class="existing-patient-results" aria-live="polite"></div><div id="existing-patient-selected" class="selected-existing-patient" hidden></div><button id="clear-existing-patient" class="btn btn-secondary btn-small" type="button" hidden>Change Patient</button></div></div><form id="invoice-form">
             <article class="card form-card"><div class="card-heading"><div><h3>Patient Information</h3><p>Fields marked * are required.</p></div><span class="step-badge">01</span></div>
               <div class="form-grid three-col">
@@ -169,11 +170,13 @@
           <article class="card"><div class="card-heading"><div><h3>Recent Results</h3><p>Results saved for your laboratory.</p></div></div><div id="results-table" class="table-wrap"><div class="empty-state">Sign in to load results.</div></div></article>
         </section>
         <section id="view-reagents" class="view" hidden>
+          <nav class="inventory-tabs" aria-label="Inventory sections"><button type="button" class="inventory-tab active" data-inventory-tab="stock">Stock Overview</button><button type="button" class="inventory-tab" data-inventory-tab="batches">Reagents &amp; Batches</button><button type="button" class="inventory-tab" data-inventory-tab="recipes">Consumption Recipes</button><button type="button" class="inventory-tab" data-inventory-tab="usage">Usage History</button></nav>
           <div class="section-intro"><div><h2>Reagent Inventory</h2><p>Track liquid reagents in mL, consumables and analyzer kits in pieces, and applicable reagents in drops. Configure each test’s usage unit for automatic stock deduction.</p></div><button class="btn btn-secondary" id="refresh-reagents">Refresh</button></div>
+          <div class="inventory-panel" data-inventory-panel="batches">
           <article class="card"><div class="card-heading"><div><h3>Add Reagent</h3><p>Choose the correct unit for each item: Piece / Kit, mL for liquid stock, or Drop. Stock receipt and consumption use the selected item’s unit.</p></div></div>
             <form id="reagent-form" class="form-grid three-col">
               <label>Reagent / Kit Name *<input name="name" maxlength="150" required placeholder="e.g. TSH reagent kit"></label>
-              <label>Department *<select name="department" required><option value="hormone">Hormone</option><option value="biochemistry">Biochemistry</option><option value="serology">Serology</option><option value="blood">Haematology</option><option value="other">Other</option></select></label>
+              <label>Main Group *<select name="main_group" required><option value="blood">Blood Consumables</option><option value="urine">Urine Consumables</option><option value="reagents">Reagents &amp; Kits</option><option value="devices">Devices &amp; Strips</option></select></label><label>Department *<select name="department" required><option value="hormone">Hormone</option><option value="biochemistry">Biochemistry</option><option value="serology">Serology</option><option value="blood">Haematology</option><option value="other">Other</option></select></label>
               <label>Stock Unit *<select name="unit" required><option value="piece">Piece / Kit</option><option value="microliter">Milliliter (mL)</option><option value="drop">Drop</option></select></label>
               <label>Low Stock Alert Threshold (same unit)<input name="low_stock_threshold" type="number" min="0" step="0.001" value="0" required><small class="helper">Use pcs for devices/tubes, mL for liquids, or drops for drop-based items.</small></label>
               <label class="span-3">Notes<input name="notes" maxlength="500" placeholder="Optional reagent notes"></label>
@@ -195,7 +198,8 @@
             </form>
           </article>
           <article class="card"><div class="card-heading"><div><h3>Batch Cost & Expiry Register</h3><p>Unit cost is calculated from total purchase cost ÷ received quantity. Expiry alerts appear within 30 days.</p></div></div><div id="reagent-batch-cost-table" class="table-wrap"><div class="empty-state">Sign in to load batches.</div></div></article>
-          <article class="card"><div class="card-heading"><div><h3>Test-wise Consumption Recipe</h3><p>Configure each test’s stock usage. Active recipes deduct quantity × invoice quantity when the invoice item is saved (earliest-expiry batch first); result entry does not deduct stock again.</p></div></div>
+</div>
+          <div class="inventory-panel" data-inventory-panel="recipes">          <article class="card"><div class="card-heading"><div><h3>Test-wise Consumption Recipe</h3><p>Configure each test’s stock usage. Active recipes deduct quantity × invoice quantity when the invoice item is saved (earliest-expiry batch first); result entry does not deduct stock again.</p></div></div>
             <form id="reagent-recipe-form" class="form-grid three-col">
               <label>Diagnostic Test *<select name="test_id" id="recipe-test" required><option value="">Loading tests…</option></select></label>
               <label>Reagent *<select name="reagent_id" id="recipe-reagent" required><option value="">Select reagent</option></select></label>
@@ -205,8 +209,9 @@
             </form>
             <div class="recipe-list-toolbar"><div><strong id="reagent-recipe-count">Consumption recipes</strong><small>Detailed test-wise stock calculations are hidden until requested.</small></div><button type="button" id="toggle-reagent-recipes" class="btn btn-secondary btn-small" aria-expanded="false">Show recipes</button></div>
             <div id="reagent-recipes-table" class="reagent-recipe-grid" hidden><div class="empty-state">Sign in to load recipes.</div></div>
-          </article>
-          <article class="card reagent-stock-card"><div class="card-heading reagent-stock-heading"><div><h3>Current Stock</h3><p>Search by reagent name or department. Usable stock excludes expired batches.</p></div><label class="reagent-stock-search">Search stock<input id="reagent-stock-search" type="search" placeholder="Reagent or department…"></label></div><div id="reagent-stock-summary" class="reagent-stock-summary" aria-live="polite"></div><div id="reagent-stock-table" class="table-wrap"><div class="empty-state">Sign in to load reagent stock.</div></div></article>
+          </article></div>
+
+          <div class="inventory-panel" data-inventory-panel="usage">
           <article class="card"><div class="card-heading"><div><h3>Additional / Outside Test Usage</h3><p>Record reagent consumption for an additional test that is not linked to a regular invoice. Shortages require explicit confirmation.</p></div></div>
             <form id="reagent-additional-usage-form" class="form-grid three-col">
               <label>Usage Date *<input name="usage_date" id="additional-usage-date" type="date" required></label>
@@ -224,6 +229,7 @@
             <div id="reagent-history-table" class="table-wrap"><div class="empty-state">Select a date range or refresh to load history.</div></div>
           </article>
           <article class="card"><div class="card-heading"><div><h3>Stock Movement Ledger</h3><p>Receipts and automatic test consumption are recorded for traceability.</p></div></div><div id="reagent-movements-table" class="table-wrap"><div class="empty-state">Sign in to load stock movements.</div></div></article>
+</div>
         </section>
         <section id="view-reports" class="view" hidden>
           <div class="section-intro"><div><h2>Laboratory Reports</h2><p>Select one invoice to enter all billed laboratory tests together. Save reports, then print all or by subgroup.</p></div><button class="btn btn-secondary" id="refresh-lab-reports" type="button">Refresh</button></div>
