@@ -35,12 +35,52 @@
     $("#reagent-stock-table").innerHTML=alertHtml+(cards?'<div class="reagent-item-card-grid">'+cards+'</div>':'<div class="empty-state">'+(q?'No inventory items match your search.':'No inventory items yet. Add your first item under Reagents & Batches.')+'</div>');
     renderBatchCosts();
   }
+  function isInventoryAdmin(){return state.profile?.role==="admin"&&!state.profile?.custom_role;}
+  async function editBatch(id){
+    if(!isInventoryAdmin()){showNotice("Only an administrator can edit inventory batches.","error");return;}
+    const b=batches.find(x=>x.id===id);if(!b)return;
+    const reagent=reagentById(b.reagent_id);
+    const batchNo=window.prompt("Batch / Lot Number",b.batch_no||"");if(batchNo===null)return;
+    const receivedDate=window.prompt("Received Date (YYYY-MM-DD)",b.received_date||"");if(receivedDate===null)return;
+    const expiryDate=window.prompt("Expiry Date (YYYY-MM-DD; leave blank if none)",b.expiry_date||"");if(expiryDate===null)return;
+    const costText=window.prompt("Total Purchase Cost (৳)",String(b.purchase_cost??0));if(costText===null)return;
+    const supplier=window.prompt("Supplier",b.supplier||"");if(supplier===null)return;
+    const notes=window.prompt("Batch Notes",b.notes||"");if(notes===null)return;
+    const cost=Number(costText),expiry=expiryDate.trim()||null;
+    if(!batchNo.trim())throw new Error("Batch number cannot be empty.");
+    if(!Number.isFinite(cost)||cost<0)throw new Error("Purchase cost must be zero or greater.");
+    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(receivedDate)||Number.isNaN(Date.parse(receivedDate)))throw new Error("Enter received date as YYYY-MM-DD.");
+    if(expiry&&(!/^\\d{4}-\\d{2}-\\d{2}$/.test(expiry)||Number.isNaN(Date.parse(expiry))))throw new Error("Enter expiry date as YYYY-MM-DD or leave it blank.");
+    if(expiry&&expiry<receivedDate)throw new Error("Expiry date cannot be before received date.");
+    try{
+      requireClient();
+      const q=await client.from("reagent_batches").update({batch_no:batchNo.trim(),received_date:receivedDate,expiry_date:expiry,purchase_cost:cost,supplier:supplier.trim()||null,notes:notes.trim()||null}).eq("id",id);
+      if(q.error)throw q.error;
+      await load();showNotice("Batch details updated. Quantity and stock ledger were not changed.");
+    }catch(err){showNotice(err.message||"Could not edit batch.","error");}
+  }
+  async function deleteBatch(id){
+    if(!isInventoryAdmin()){showNotice("Only an administrator can delete inventory batches.","error");return;}
+    const b=batches.find(x=>x.id===id);if(!b)return;
+    if(!window.confirm("Delete batch "+(b.batch_no||"")+"? This is allowed only if no stock movement references this batch. This cannot be undone."))return;
+    try{
+      requireClient();
+      const q=await client.from("reagent_stock_movements").select("id").eq("batch_id",id).limit(1);
+      if(q.error)throw q.error;
+      if((q.data||[]).length)throw new Error("This batch has stock movements. It cannot be deleted because that would break the audit trail. Correct the batch details instead.");
+      if(Math.abs(Number(b.quantity_received||0)-Number(b.quantity_remaining||0))>0.000001)throw new Error("Received and remaining quantities do not match. This batch cannot be deleted safely.");
+      const d=await client.from("reagent_batches").delete().eq("id",id);
+      if(d.error)throw d.error;
+      await load();showNotice("Unused batch deleted.");
+    }catch(err){showNotice(err.message||"Could not delete batch.","error");}
+  }
   function renderBatchCosts(){
     const rows=batches.filter(b=>Number(b.quantity_received)>0).slice(0,100).map(b=>{
       const r=reagentById(b.reagent_id),d=daysUntil(b.expiry_date),status=!b.expiry_date?'No expiry date':d<0?'Expired':d<=30?'Expiry alert':'OK';
-      return '<tr><td>'+esc(r.name||"Reagent")+'</td><td>'+esc(b.batch_no)+'</td><td>'+esc(fmtQty(fromStoredQty(b.quantity_received,r.unit)))+' '+esc(unitLabel(r.unit))+'</td><td>৳ '+esc(Number(b.purchase_cost||0).toFixed(2))+'</td><td>৳ '+esc((batchCostPerUnit(b)*(r.unit==="microliter"?1000:1)).toFixed(4))+' / '+esc(unitLabel(r.unit))+'</td><td>'+esc(b.expiry_date||"—")+'</td><td>'+esc(status)+'</td></tr>';
+      const admin=isInventoryAdmin();
+      return '<tr><td>'+esc(r.name||"Reagent")+'</td><td>'+esc(b.batch_no)+'</td><td>'+esc(fmtQty(fromStoredQty(b.quantity_received,r.unit)))+' '+esc(unitLabel(r.unit))+'</td><td>৳ '+esc(Number(b.purchase_cost||0).toFixed(2))+'</td><td>৳ '+esc((batchCostPerUnit(b)*(r.unit==="microliter"?1000:1)).toFixed(4))+' / '+esc(unitLabel(r.unit))+'</td><td>'+esc(b.expiry_date||"—")+'</td><td>'+esc(status)+'</td><td>'+(admin?'<div class="inventory-row-actions"><button type="button" class="btn btn-secondary btn-small" data-edit-batch="'+esc(b.id)+'">Edit</button><button type="button" class="btn btn-danger btn-small" data-delete-batch="'+esc(b.id)+'">Delete</button></div>':'<span class="helper">Admin only</span>')+'</td></tr>';
     }).join("");
-    const el=$("#reagent-batch-cost-table");if(el)el.innerHTML=rows?'<table class="data-table"><thead><tr><th>Reagent</th><th>Batch</th><th>Received</th><th>Purchase Total</th><th>Cost per unit (calculated)</th><th>Expiry</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div class="empty-state">No received batches yet.</div>';
+    const el=$("#reagent-batch-cost-table");if(el)el.innerHTML=rows?'<table class="data-table"><thead><tr><th>Reagent</th><th>Batch</th><th>Received</th><th>Purchase Total</th><th>Cost per unit (calculated)</th><th>Expiry</th><th>Status</th><th>Admin Actions</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div class="empty-state">No received batches yet.</div>';
   }
   function reagentCostPerUnit(reagentId){
     const bs=batches.filter(b=>b.reagent_id===reagentId&&Number(b.quantity_received)>0);
@@ -207,6 +247,7 @@
     $("#reagent-stock-search")?.addEventListener("input",renderStock);$("#reagent-form").addEventListener("submit",saveReagent);$("#reagent-batch-form").addEventListener("submit",receiveBatch);$("#reagent-recipe-form").addEventListener("submit",saveRecipe);$("#refresh-reagents").addEventListener("click",load);
     $("#toggle-reagent-recipes")?.addEventListener("click",()=>{const list=$("#reagent-recipes-table"),btn=$("#toggle-reagent-recipes"),expanded=btn.getAttribute("aria-expanded")==="true";btn.setAttribute("aria-expanded",String(!expanded));btn.textContent=expanded?"Show recipes":"Hide recipes";list.hidden=expanded;});
     $("#reagent-recipes-table").addEventListener("click",e=>{const b=e.target.closest("[data-disable-recipe]");if(b)disableRecipe(b.dataset.disableRecipe)});
+    $("#reagent-batch-cost-table").addEventListener("click",e=>{const edit=e.target.closest("[data-edit-batch]"),del=e.target.closest("[data-delete-batch]");if(edit)editBatch(edit.dataset.editBatch).catch(err=>showNotice(err.message||"Could not edit batch.","error"));if(del)deleteBatch(del.dataset.deleteBatch);});
     $("#reagent-additional-usage-form").addEventListener("submit",saveAdditionalUsage);$("#refresh-reagent-history").addEventListener("click",loadHistory);$("#reagent-history-from").addEventListener("change",loadHistory);$("#reagent-history-to").addEventListener("change",loadHistory);$("#reagent-history-search").addEventListener("input",()=>{clearTimeout(window.__satataReagentHistoryTimer);window.__satataReagentHistoryTimer=setTimeout(loadHistory,250)});$("#additional-usage-date").value=today;
 
   }
