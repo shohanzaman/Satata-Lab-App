@@ -8,10 +8,6 @@ alter table public.reagents
 alter table public.reagents
   drop constraint if exists reagents_main_group_check;
 
-alter table public.reagents
-  add constraint reagents_main_group_check
-  check (main_group in ('liquid','kits','devices','strips','blood','urine','other'));
-
 update public.reagents
 set main_group = case
   when lower(trim(name)) in ('syringe','edta tube','red tube','esr tube') then 'blood'
@@ -26,6 +22,10 @@ where main_group is null or main_group not in ('liquid','kits','devices','strips
    or lower(trim(name)) like '%strip%'
    or lower(trim(name)) like '%device%'
    or lower(trim(name)) like '%analyzer%';
+
+alter table public.reagents
+  add constraint reagents_main_group_check
+  check (main_group in ('liquid','kits','devices','strips','blood','urine','other'));
 
 create or replace function public.normalize_reagent_main_group()
 returns trigger
