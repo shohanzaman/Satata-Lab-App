@@ -1313,3 +1313,9 @@ body.print-report-mode .lab-report-machine-note{font-size:7pt!important;margin:0
 .lab-report-title,body.print-report-mode #report-preview-content .lab-report-title,body.print-report-mode #lab-report-print-root .lab-report-title{color:#000!important;-webkit-text-fill-color:#000!important;background:transparent!important;margin-bottom:13px!important}
 .lab-report-machine-note,body.print-report-mode #report-preview-content .lab-report-machine-note,body.print-report-mode #lab-report-print-root .lab-report-machine-note{color:#222!important;-webkit-text-fill-color:#222!important;margin-top:0!important;margin-bottom:10px!important;font-size:7pt!important;line-height:1.15!important}
 .lab-report-prepared-block .staff-electronic-signature,body.print-report-mode #lab-report-print-root .staff-electronic-signature{display:block!important;visibility:visible!important;opacity:1!important;max-width:170px!important;height:42px!important;object-fit:contain!important;object-position:left center!important}
+
+
+/* Tighten the space between the result column header and the subgroup heading. */
+.lab-report-column-header{margin-bottom:0!important}
+.lab-report-column-header + .report-subgroup-heading{margin-top:0!important;padding-top:2px!important;padding-bottom:1px!important;line-height:1.1!important}
+body.print-report-mode #lab-report-print-root .lab-report-column-header + .report-subgroup-heading{margin-top:0!important;padding-top:2px!important;padding-bottom:1px!important}
