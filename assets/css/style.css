@@ -2345,3 +2345,25 @@ body.print-report-mode #lab-report-print-root .lab-report-patient-box {
 .print-invoice.print-theme-money-receipt .print-footer{border:0!important;color:#111!important;font-family:"Courier New",Courier,monospace!important;font-size:9pt!important}
 .print-invoice.print-theme-money-receipt .print-authorized-signature{font-family:"Courier New",Courier,monospace!important;color:#111!important}
 @media print{.print-invoice.print-theme-money-receipt .print-patient-box,.print-invoice.print-theme-money-receipt .print-items th{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}
+
+
+/* Money Receipt layout refinements: scoped to invoice print only. */
+.print-invoice.print-theme-money-receipt .print-head-main{display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;min-height:34px!important}
+.print-invoice.print-theme-money-receipt .print-head-copy{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;column-gap:9px!important;align-items:center!important;text-align:center!important;width:100%!important}
+.print-invoice.print-theme-money-receipt .print-invoice-logo{display:block!important;grid-column:1!important;grid-row:1/4!important;width:48px!important;height:48px!important;object-fit:contain!important}
+.print-invoice.print-theme-money-receipt .print-invoice-logo[hidden]{display:none!important}
+.print-invoice.print-theme-money-receipt .print-brand{grid-column:2!important;grid-row:1!important;text-align:center!important;font-family:"Courier New",Courier,monospace!important;font-size:15pt!important;letter-spacing:.15px!important;line-height:1.15!important;overflow-wrap:anywhere!important}
+.print-invoice.print-theme-money-receipt .print-subtitle{grid-column:2!important;grid-row:2!important;text-align:center!important}
+.print-invoice.print-theme-money-receipt .print-mobile{grid-column:2!important;grid-row:3!important;text-align:center!important}
+.print-invoice.print-theme-money-receipt .print-invoice-qr{position:absolute!important;right:0!important;top:0!important;width:0!important;height:0!important;overflow:hidden!important}
+.print-invoice.print-theme-money-receipt .print-patient-box{padding:4px 7px!important}
+.print-invoice.print-theme-money-receipt .print-patient-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:3px 12px!important}
+.print-invoice.print-theme-money-receipt .print-patient-grid>div{display:grid!important;grid-template-columns:minmax(75px,34%) minmax(0,1fr)!important;align-items:start!important;column-gap:6px!important;min-width:0!important}
+.print-invoice.print-theme-money-receipt .print-patient-grid span{overflow-wrap:normal!important;word-break:normal!important}
+.print-invoice.print-theme-money-receipt .print-patient-grid b{overflow-wrap:anywhere!important}
+.print-invoice.print-theme-money-receipt .print-invoice-title{display:table!important;margin:7px auto 10px!important;text-align:center!important}
+.print-invoice.print-theme-money-receipt .print-items{border:1.5px solid #222!important;border-collapse:collapse!important}
+.print-invoice.print-theme-money-receipt .print-items th,.print-invoice.print-theme-money-receipt .print-items td{border-left:0!important;border-right:0!important;border-top:1px solid #444!important;border-bottom:1px solid #444!important}
+.print-invoice.print-theme-money-receipt .print-items th:first-child,.print-invoice.print-theme-money-receipt .print-items td:first-child{border-left:0!important}
+.print-invoice.print-theme-money-receipt .print-items th:last-child,.print-invoice.print-theme-money-receipt .print-items td:last-child{border-right:0!important}
+@media print{.print-invoice.print-theme-money-receipt .print-invoice-logo{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}
