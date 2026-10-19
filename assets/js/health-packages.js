@@ -7,7 +7,7 @@
     requireClient();
     const [catRes,pkgRes]=await Promise.all([
       client.from("test_catalog").select("id,name,code,price,department,service_type,active").eq("active",true).order("name"),
-      client.from("health_packages").select("id,name,code,package_price,active,notes,updated_at").order("name")
+      client.from("health_packages").select("id,user_id,name,code,package_price,active,notes,updated_at").order("name")
     ]);
     if(catRes.error)throw catRes.error;if(pkgRes.error)throw pkgRes.error;
     catalog=catRes.data||[];packages=pkgRes.data||[];
