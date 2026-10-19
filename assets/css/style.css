@@ -2323,3 +2323,25 @@ body.print-report-mode #lab-report-print-root .lab-report-patient-box {
 @media print{
  .print-invoice.print-theme-modern .print-patient-box,.print-invoice.print-theme-modern .print-items th{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
+
+
+/* Money Receipt theme: typography is scoped to invoice only. */
+.print-invoice.print-theme-money-receipt{font-family:"Courier New",Courier,monospace!important;color:#171717!important;font-size:10.5pt!important;line-height:1.32!important}
+.print-invoice.print-theme-money-receipt .print-head{border:0!important;padding:0 0 5px!important}
+.print-invoice.print-theme-money-receipt .print-brand{font-family:"Courier New",Courier,monospace!important;font-size:17pt!important;font-weight:700!important;color:#111!important;letter-spacing:0!important;text-transform:uppercase!important}
+.print-invoice.print-theme-money-receipt .print-subtitle,.print-invoice.print-theme-money-receipt .print-mobile{font-family:"Courier New",Courier,monospace!important;color:#111!important;font-size:9.5pt!important}
+.print-invoice.print-theme-money-receipt .print-invoice-title{display:table!important;margin:5px auto 12px!important;padding:4px 18px!important;border:2px solid #222!important;border-radius:4px!important;color:#111!important;font-family:"Courier New",Courier,monospace!important;font-size:14pt!important;font-weight:800!important;letter-spacing:.4px!important}
+.print-invoice.print-theme-money-receipt .print-patient-box{border:2px solid #333!important;border-radius:0!important;background:#fff!important;padding:6px 9px!important}
+.print-invoice.print-theme-money-receipt .print-patient-grid{gap:5px 10px!important}
+.print-invoice.print-theme-money-receipt .print-patient-grid span{font-family:"Courier New",Courier,monospace!important;color:#111!important;font-size:9pt!important}
+.print-invoice.print-theme-money-receipt .print-patient-grid b{font-family:"Courier New",Courier,monospace!important;color:#111!important;font-size:9.5pt!important;font-weight:700!important}
+.print-invoice.print-theme-money-receipt .print-items{border-collapse:collapse!important;font-family:"Courier New",Courier,monospace!important;font-size:9pt!important}
+.print-invoice.print-theme-money-receipt .print-items th,.print-invoice.print-theme-money-receipt .print-items td{border:1.5px solid #333!important;padding:5px 6px!important;color:#111!important;background:#fff!important}
+.print-invoice.print-theme-money-receipt .print-items th{font-weight:800!important}
+.print-invoice.print-theme-money-receipt .print-totals{font-family:"Courier New",Courier,monospace!important;color:#111!important;font-size:9.5pt!important}
+.print-invoice.print-theme-money-receipt .print-totals div{border:0!important;padding:2px 0!important}
+.print-invoice.print-theme-money-receipt .print-totals .print-grand{border:0!important;color:#111!important;font-weight:800!important}
+.print-invoice.print-theme-money-receipt .print-payment-status{border:2px solid #333!important;border-radius:4px!important;background:#fff!important;color:#111!important;font-family:"Courier New",Courier,monospace!important;font-weight:800!important}
+.print-invoice.print-theme-money-receipt .print-footer{border:0!important;color:#111!important;font-family:"Courier New",Courier,monospace!important;font-size:9pt!important}
+.print-invoice.print-theme-money-receipt .print-authorized-signature{font-family:"Courier New",Courier,monospace!important;color:#111!important}
+@media print{.print-invoice.print-theme-money-receipt .print-patient-box,.print-invoice.print-theme-money-receipt .print-items th{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}
