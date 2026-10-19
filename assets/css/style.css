@@ -1956,3 +1956,50 @@ body.dark .btn-danger{background:#a93232;color:#fff}
     padding:9px 12px;
   }
 }
+
+
+/* Final letterhead transparency for group/subgroup bands and QR code background. */
+.lab-report-sheet.has-letterhead .report-subgroup-heading,
+.lab-report-sheet.has-letterhead .urine-report-section,
+.lab-report-sheet.has-letterhead .lab-report-values,
+.lab-report-sheet.has-letterhead .lab-report-values *,
+.lab-report-sheet.has-letterhead .lab-report-column-header,
+.lab-report-sheet.has-letterhead .lab-report-column-header *,
+.lab-report-sheet.has-letterhead .lab-report-code,
+.lab-report-sheet.has-letterhead .lab-report-code-qr,
+.lab-report-sheet.has-letterhead .lab-report-patient-box,
+.lab-report-sheet.has-letterhead .lab-report-info-grid,
+.lab-report-sheet.has-letterhead .lab-report-referrer,
+.lab-report-sheet.has-letterhead .lab-report-title,
+.lab-report-sheet.has-letterhead .lab-report-end-report,
+.lab-report-sheet.has-letterhead .lab-report-signatures,
+.lab-report-sheet.has-letterhead .lab-report-signatures *{
+  background:transparent!important;
+  background-color:transparent!important;
+  box-shadow:none!important;
+}
+.lab-report-sheet.has-letterhead .report-subgroup-heading{
+  border:0!important;
+}
+.lab-report-sheet.has-letterhead .lab-report-code-qr canvas{
+  background:transparent!important;
+  background-color:transparent!important;
+  mix-blend-mode:multiply!important;
+}
+.lab-report-sheet.has-letterhead .lab-report-code-qr img{
+  background:transparent!important;
+  background-color:transparent!important;
+  mix-blend-mode:multiply!important;
+}
+@media print{
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead .report-subgroup-heading,
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead .urine-report-section,
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead .lab-report-values *,
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead .lab-report-code-qr,
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead .lab-report-code-qr canvas,
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead .lab-report-code-qr img,
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead .lab-report-signatures *{
+   background:transparent!important;
+   background-color:transparent!important;
+ }
+}
