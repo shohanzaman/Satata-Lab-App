@@ -2692,6 +2692,35 @@ body.print-report-mode #lab-report-print-root .lab-report-values tbody td {
 
 
 
+
+/* Print-preview border fix: hide both edges bordering the Result column, including adjacent cells,
+   because collapsed-table border conflict resolution can otherwise keep the neighboring grey rule. */
+#report-preview-content .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) > td.report-result-cell,
+body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) > td.report-result-cell {
+  border-left: 0.25px solid #fff !important;
+  border-right: 0.25px solid #fff !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+#report-preview-content .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) > td.report-result-cell + td,
+body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) > td.report-result-cell + td {
+  border-left-color: #fff !important;
+}
+#report-preview-content .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) > td:has(+ td.report-result-cell),
+body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) > td:has(+ td.report-result-cell) {
+  border-right-color: #fff !important;
+}
+@media print {
+  body.print-report-mode #lab-report-print-root .lab-report-values {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) > td.report-result-cell {
+    border-left: 0.25px solid #fff !important;
+    border-right: 0.25px solid #fff !important;
+  }
+}
+
 /* Final report-print fix: thin visible QR frame with 0.25px inner padding. */
 .lab-report-patient-box > .lab-report-code,
 body.print-report-mode #lab-report-print-root .lab-report-patient-box > .lab-report-code {
