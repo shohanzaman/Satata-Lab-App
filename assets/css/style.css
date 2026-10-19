@@ -2199,3 +2199,19 @@ body.print-report-mode .lab-report-code-qr{
     box-shadow:none!important;
   }
 }
+
+
+/* Restore the original subtle dotted report-sheet border (user-confirmed style). */
+.lab-report-sheet,
+body.print-report-mode #report-preview-content .lab-report-sheet,
+body.print-report-mode #lab-report-print-root .lab-report-sheet {
+  border: 1px dotted #c7c7c7!important;
+  outline: none!important;
+  box-shadow: none!important;
+}
+@media print {
+  body.print-report-mode #report-preview-content .lab-report-sheet,
+  body.print-report-mode #lab-report-print-root .lab-report-sheet {
+    border: 1px dotted #c7c7c7!important;
+  }
+}
