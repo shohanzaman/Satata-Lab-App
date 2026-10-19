@@ -108,9 +108,10 @@
     let result=await A.client.from("user_profiles").select("id,display_name,email,role,custom_role,active,approved,permissions_override").eq("id",A.state.session.user.id).maybeSingle();
     if(result.error){
       // Backward-compatible mode until the new additive migrations are applied.
-      const legacy=await A.client.from("user_profiles").select("id,display_name,role,active").eq("id",A.state.session.user.id).maybeSingle();
+      // Retry with approval status included. Do not infer pending status from a failed extended query.
+      const legacy=await A.client.from("user_profiles").select("id,display_name,email,role,active,approved").eq("id",A.state.session.user.id).maybeSingle();
       if(legacy.error)throw legacy.error;
-      A.state.profile=legacy.data?{...legacy.data,approved:legacy.data.role==="admin"}:null;
+      A.state.profile=legacy.data||null;
       if(!legacy.data||!legacy.data.active){currentPermissions={};A.applyAccess();throw new Error("This account is inactive or its user profile is unavailable. Contact the administrator.");}
       permissionsReady=false;
       const role=legacy.data.role;
