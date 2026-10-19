@@ -1771,3 +1771,61 @@ body.dark .btn-danger{background:#a93232;color:#fff}
 .remaining-tests-badge small{display:block;color:var(--muted);font-size:9px;line-height:1.2}
 .remaining-tests-badge strong{display:block;margin-top:2px;color:var(--text);font-size:12px;line-height:1.25;overflow-wrap:anywhere}
 @media(max-width:420px){.reagent-card-title-row{gap:5px}.remaining-tests-badge{max-width:48%;padding:4px 5px}.remaining-tests-badge strong{font-size:11px}.remaining-tests-badge small{font-size:8px}}
+
+
+/* Expert PDF / diagnostic letterhead: let the printed pad watermark show through.
+   Applies only when Export PDF with Letterhead is selected; ordinary reports stay unchanged. */
+.lab-report-sheet.has-letterhead .lab-report-patient-box,
+.lab-report-sheet.has-letterhead .lab-report-info-grid,
+.lab-report-sheet.has-letterhead .lab-report-column-header,
+.lab-report-sheet.has-letterhead .lab-report-column-header thead,
+.lab-report-sheet.has-letterhead .lab-report-column-header tr,
+.lab-report-sheet.has-letterhead .lab-report-column-header th,
+.lab-report-sheet.has-letterhead .lab-report-section,
+.lab-report-sheet.has-letterhead .lab-report-section-table,
+.lab-report-sheet.has-letterhead .lab-report-section-table thead,
+.lab-report-sheet.has-letterhead .lab-report-section-table tbody,
+.lab-report-sheet.has-letterhead .lab-report-section-table tr,
+.lab-report-sheet.has-letterhead .lab-report-section-table th,
+.lab-report-sheet.has-letterhead .lab-report-section-table td,
+.lab-report-sheet.has-letterhead .urine-report-section,
+.lab-report-sheet.has-letterhead .urine-compact-table,
+.lab-report-sheet.has-letterhead .urine-compact-table tr,
+.lab-report-sheet.has-letterhead .urine-compact-table td,
+.lab-report-sheet.has-letterhead .report-subgroup-heading,
+.lab-report-sheet.has-letterhead .lab-report-title,
+.lab-report-sheet.has-letterhead .lab-report-end-report,
+.lab-report-sheet.has-letterhead .lab-report-signatures,
+.lab-report-sheet.has-letterhead .lab-report-footer{
+  background:transparent!important;
+  background-color:transparent!important;
+  box-shadow:none!important;
+}
+.lab-report-sheet.has-letterhead .lab-report-column-header th{
+  border:0!important;
+  border-bottom:1px solid rgba(40,40,40,.4)!important;
+}
+.lab-report-sheet.has-letterhead .lab-report-patient-box{
+  border:1px solid rgba(40,40,40,.55)!important;
+}
+.lab-report-sheet.has-letterhead .lab-report-section-table td,
+.lab-report-sheet.has-letterhead .urine-compact-table td{
+  border:0!important;
+  border-bottom:1px dashed rgba(40,40,40,.45)!important;
+}
+.lab-report-sheet.has-letterhead .lab-report-section-table th{
+  border:0!important;
+}
+@media print{
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead,
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead *{
+   -webkit-print-color-adjust:exact!important;
+   print-color-adjust:exact!important;
+ }
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead .lab-report-patient-box,
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead .lab-report-section-table,
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead .urine-compact-table{
+   background:transparent!important;
+   background-color:transparent!important;
+ }
+}
