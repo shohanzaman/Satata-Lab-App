@@ -2938,3 +2938,25 @@ body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.r
     padding-left:2px!important;padding-right:2px!important;
   }
 }
+
+
+/* Print-only override: keep invoice serial-number column compact in the cloned print root too. */
+@media print {
+  body.print-invoice-mode #lab-invoice-print-root .print-items th:first-child,
+  body.print-invoice-mode #lab-invoice-print-root .print-items td:first-child,
+  body.print-invoice-mode #lab-invoice-print-root .web-investigation th:first-child,
+  body.print-invoice-mode #lab-invoice-print-root .web-investigation td:first-child {
+    width: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-items,
+  body.print-invoice-mode #lab-invoice-print-root .web-investigation {
+    table-layout: fixed !important;
+  }
+}
