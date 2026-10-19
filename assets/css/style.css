@@ -2052,3 +2052,52 @@ body.dark .btn-danger{background:#a93232;color:#fff}
     break-after:auto!important;page-break-after:auto!important;
   }
 }
+
+
+/* Print pagination and signature placement correction — preview branch.
+   Do not force every report sheet to consume an extra page after its content. */
+@media print{
+  body.print-report-mode #lab-report-print-root{
+    display:block!important;
+    position:static!important;
+    width:100%!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-sheet{
+    position:relative!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+    break-after:auto!important;
+    page-break-after:auto!important;
+    break-inside:auto!important;
+    page-break-inside:auto!important;
+    margin:0!important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-sheet + .lab-report-sheet{
+    break-before:page!important;
+    page-break-before:always!important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-sheet:last-child{
+    break-after:auto!important;
+    page-break-after:auto!important;
+  }
+  /* Reserve space for signature/footer and anchor the signature block half an inch
+     above the physical bottom of the A4 page. */
+  body.print-report-mode #lab-report-print-root .lab-report-sheet{
+    padding-bottom:0.85in!important;
+    box-sizing:border-box!important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-sheet .lab-report-signatures{
+    position:absolute!important;
+    left:var(--report-left-space,0.25in)!important;
+    right:var(--report-right-space,0.25in)!important;
+    bottom:0.5in!important;
+    margin:0!important;
+    padding:0!important;
+    break-inside:avoid!important;
+    page-break-inside:avoid!important;
+  }
+}
