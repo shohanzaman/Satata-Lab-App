@@ -2969,3 +2969,17 @@ body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.r
 .hp-test-choice{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);border-radius:9px;min-width:0}.hp-test-choice span{flex:1;min-width:0}.hp-test-choice small{display:block;color:var(--muted);font-size:11px}.hp-test-choice b{white-space:nowrap;font-size:12px}
 .hp-price-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px;background:var(--surface-2);border-radius:12px}.hp-price-summary div{display:grid;gap:4px}.hp-price-summary span{color:var(--muted);font-size:12px}.hp-price-summary strong{font-size:18px;color:var(--primary)}
 @media(max-width:640px){.health-package-invoice-picker{grid-template-columns:1fr}.hp-test-choices{grid-template-columns:1fr}.hp-price-summary{grid-template-columns:1fr}}
+
+
+/* Match Health Package selector with the app's standard styled selects */
+.health-package-invoice-picker label{min-width:0;gap:7px;color:var(--text);font-size:12px;font-weight:650}
+.health-package-invoice-picker select#invoice-health-package{
+  display:block;width:100%;min-width:0;min-height:44px;padding:10px 38px 10px 13px;
+  border:1px solid var(--line);border-radius:12px;background-color:var(--surface);
+  color:var(--text);font:inherit;font-size:13px;font-weight:400;
+  box-shadow:0 1px 2px rgba(20,35,50,.04);transition:border-color .15s ease,box-shadow .15s ease;
+}
+.health-package-invoice-picker select#invoice-health-package:focus{
+  border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 13%,transparent);outline:0;
+}
+body.dark .health-package-invoice-picker select#invoice-health-package{border-color:var(--line);background-color:var(--surface);color:var(--text)}
