@@ -20,6 +20,7 @@
       <button class="nav-item" data-view="patients"><span>♙</span> Patients & Invoices</button>
       <div class="nav-label">LABORATORY</div>
       <button class="nav-item" data-view="test-catalog"><span>⌕</span> Test Catalog</button>
+      <button class="nav-item" data-view="health-packages"><span>▣</span> Health Packages</button>
       <button class="nav-item" data-view="reports"><span>▤</span> Lab Reports</button>
       <button class="nav-item" data-view="ultrasound-reports"><span>⌁</span> Ultrasound Reports</button>
       <div class="nav-label">ANALYTICS</div>
@@ -135,7 +136,7 @@
               </div>
             </article>
             <article class="card form-card"><div class="card-heading"><div><h3>Tests & Services</h3><p>Search by test name, code or category. Select multiple items.</p></div><span class="step-badge">02</span></div>
-              <div class="test-picker"><div class="test-search-row"><div class="search-box"><span>⌕</span><input id="test-search" type="search" placeholder="Search test name or code..." autocomplete="off"><button type="button" id="clear-search" aria-label="Clear search">×</button></div><select id="test-category" aria-label="Filter by category"><option value="">All categories</option><option>Haematology</option><option>Biochemistry</option><option>Serology</option><option>Immunology</option><option>Urine</option><option>Other Blood Tests</option><option>Invoice-only</option></select></div>
+              <div class="health-package-invoice-picker"><label for="invoice-health-package">Select Health Package (optional)<select id="invoice-health-package"><option value="">Choose a saved package…</option></select></label><button type="button" class="btn btn-secondary btn-small" id="add-health-package">Add Package Tests</button><span id="invoice-package-summary" class="helper">Package tests are added as individual invoice items.</span></div><div class="test-picker"><div class="test-search-row"><div class="search-box"><span>⌕</span><input id="test-search" type="search" placeholder="Search test name or code..." autocomplete="off"><button type="button" id="clear-search" aria-label="Clear search">×</button></div><select id="test-category" aria-label="Filter by category"><option value="">All categories</option><option>Haematology</option><option>Biochemistry</option><option>Serology</option><option>Immunology</option><option>Urine</option><option>Other Blood Tests</option><option>Invoice-only</option></select></div>
               <div id="test-options" class="test-options" hidden><div class="empty-state">Type to search the database.</div></div>
               <div class="selected-test-action"><span id="selected-test-label" hidden></span><button type="button" id="add-selected-test" class="btn btn-primary" hidden>Add Test</button></div></div>
               <div class="selected-heading"><h4>Invoice Items</h4><span id="selected-count" class="pill">0 items</span></div>
@@ -148,6 +149,24 @@
               <div class="form-actions"><button type="button" class="btn btn-secondary" id="reset-invoice">Clear Form</button><button type="submit" class="btn btn-primary" id="save-invoice">Save Patient & Invoice</button></div>
             </article>
           </form>
+        </section>
+        <section id="view-health-packages" class="view" hidden>
+          <div class="section-intro"><div><h2>Health Package Management</h2><p>Create packages using existing catalog tests. The catalog total and discount are calculated automatically from your selected tests.</p></div><button class="btn btn-secondary" id="refresh-health-packages">Refresh</button></div>
+          <article class="card"><div class="card-heading"><div><h3>Saved Packages</h3><p>Activate or deactivate packages without deleting their setup.</p></div></div><div id="health-package-list" class="table-wrap"><div class="empty-state">Sign in to load packages.</div></div></article>
+          <article class="card form-card"><div class="card-heading"><div><h3>Create / Edit Package</h3><p>Enter a name, add tests, review the catalog total, then set the final package price.</p></div></div>
+            <form id="health-package-form" class="form-grid three-col">
+              <input id="hp-id" type="hidden">
+              <label>Package Name *<input id="hp-name" maxlength="150" required placeholder="Enter your package name"></label>
+              <label>Package Code (optional)<input id="hp-code" maxlength="40" placeholder="e.g. HP-001"></label>
+              <label>Final Package Price (৳) *<input id="hp-price" type="number" min="0" step="1" required value="0"></label>
+              <label class="span-3">Search Tests<input id="hp-test-search" type="search" placeholder="Search test name, code or department"></label>
+              <div id="hp-test-choices" class="hp-test-choices span-3"><div class="empty-state">Loading test catalog…</div></div>
+              <div class="hp-price-summary span-3"><div><span>Selected Catalog Total</span><b id="hp-catalog-total">৳0</b></div><div><span>Package Discount</span><b id="hp-discount">৳0</b></div><div><span>Final Package Price</span><strong id="hp-final-total">৳0</strong></div></div>
+              <label class="span-3">Notes (optional)<textarea id="hp-notes" rows="2" maxlength="500" placeholder="Optional package notes"></textarea></label>
+              <label class="checkbox-label span-3"><input id="hp-active" type="checkbox" checked> Active — available for invoice selection</label>
+              <div class="form-actions span-3"><button type="button" id="hp-cancel" class="btn btn-secondary" hidden>Cancel Edit</button><button type="submit" id="hp-save" class="btn btn-primary">Save Package</button></div>
+            </form>
+          </article>
         </section>
         <section id="view-patients" class="view" hidden><div class="section-intro"><div><h2>Patients & Invoices</h2><p>Search by date, patient name, patient ID, mobile or invoice number. Reopen and print any saved invoice.</p></div><button class="btn btn-primary" data-go="new-invoice">＋ New Invoice</button></div><article class="card"><div class="list-toolbar"><input id="patient-search" type="search" placeholder="Patient name, patient ID, mobile or invoice no..."><select id="due-type-filter" class="styled-filter-select" aria-label="Filter invoices"><option value="all">All invoices</option><option value="patient">Patient Due</option><option value="referrer">Referrer Due</option><option value="due">All outstanding due</option></select><label class="date-filter-label">From date<input id="invoice-date-from" type="date"></label><label class="date-filter-label">To date<input id="invoice-date-to" type="date"></label><button class="btn btn-secondary" id="refresh-patients">Refresh</button></div><div id="patients-table" class="table-wrap"><div class="empty-state">Sign in to load patients.</div></div></article></section>
         <section id="view-test-catalog" class="view" hidden><div class="section-intro"><div><h2>Test Catalog</h2><p>Manage diagnostic tests, groups and subgroups. Existing test codes, rates and invoice history are retained.</p></div><button class="btn btn-primary" id="add-catalog-item">＋ Add Test / Service</button></div><article class="card"><div class="card-heading"><div><h3>Organize Tests</h3><p>Use just two levels: Group → Subgroup. Codes are optional and managed behind the scenes.</p></div></div><div id="taxonomy-migration-note" class="notice info" hidden>Group management requires the latest test group/subgroup database migration. Existing catalog and invoice functions remain available.</div><div class="form-grid two-col"><form id="group-form" class="form-grid"><h4 class="span-2">1. Add a Group</h4><label class="span-2">Group Name *<input name="name" maxlength="100" required placeholder="e.g. Haematology"></label><button class="btn btn-primary" type="submit" id="save-group">＋ Add Group</button></form><form id="subgroup-form" class="form-grid"><h4 class="span-2">2. Add a Subgroup</h4><label class="span-2">Belongs to Group *<select name="group_id" id="subgroup-parent" required><option value="">Choose a group</option></select></label><label class="span-2">Subgroup Name *<input name="name" maxlength="100" required placeholder="e.g. CBC"></label><button class="btn btn-secondary" type="submit" id="save-subgroup">＋ Add Subgroup</button></form></div><div class="helper">Example: Haematology → CBC. Then open Add/Edit Test and select the Group and Subgroup. You can leave either unselected if you do not need grouping.</div><div id="taxonomy-table" class="table-wrap"><div class="empty-state compact">Sign in to load test groups.</div></div></article><article class="card catalog-list-card"><div class="card-heading catalog-list-heading"><div><h3>All Tests & Services</h3><p>Search by name or code, then narrow the list by category or department.</p></div><button class="btn btn-secondary" id="refresh-catalog" type="button">↻ Refresh</button></div><div class="catalog-summary" id="catalog-summary"></div><div class="catalog-filter-bar"><label class="catalog-search-field">Search catalog<input id="catalog-search" type="search" placeholder="Test name, code or group…"></label><label>Category<select id="catalog-category-filter"><option value="">All categories</option></select></label><label>Department<select id="catalog-department-filter"><option value="">All departments</option></select></label></div><div id="catalog-table" class="table-wrap"></div></article></section>
@@ -450,6 +469,7 @@
   <script src="/assets/js/navigation.js?v=navfix-20261018-2"></script>
   <script src="/assets/js/users.js"></script>
   <script src="/assets/js/test-catalog.js"></script>
+  <script src="/assets/js/health-packages.js"></script>
   <script src="/assets/js/invoice.js"></script>
   <script src="/assets/js/patients.js"></script>
   <script src="/assets/js/results.js"></script>
