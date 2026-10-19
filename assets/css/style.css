@@ -2347,6 +2347,30 @@ body.print-report-mode #lab-report-print-root .lab-report-patient-box {
 @media print{.print-invoice.print-theme-money-receipt .print-patient-box,.print-invoice.print-theme-money-receipt .print-items th{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}
 
 
+/* Money Receipt sample-style dotted investigation box; invoice-only scope. */
+.print-invoice.print-theme-money-receipt .print-items{
+  border:1px dotted #222!important;
+  border-collapse:collapse!important;
+  outline:1px dotted #222!important;
+  outline-offset:-1px!important;
+}
+.print-invoice.print-theme-money-receipt .print-items thead tr{
+  border-bottom:1px dotted #222!important;
+}
+.print-invoice.print-theme-money-receipt .print-items tbody tr{
+  border-bottom:1px dotted #555!important;
+}
+.print-invoice.print-theme-money-receipt .print-items th,
+.print-invoice.print-theme-money-receipt .print-items td{
+  border-top:0!important;
+  border-bottom:1px dotted #555!important;
+  border-left:0!important;
+  border-right:0!important;
+}
+.print-invoice.print-theme-money-receipt .print-items tbody tr:last-child td{
+  border-bottom:0!important;
+}
+
 /* Money Receipt layout refinements: scoped to invoice print only. */
 .print-invoice.print-theme-money-receipt .print-head-main{display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;min-height:34px!important}
 .print-invoice.print-theme-money-receipt .print-head-copy{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;column-gap:9px!important;align-items:center!important;text-align:center!important;width:100%!important}
