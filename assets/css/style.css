@@ -2647,3 +2647,46 @@ body.print-report-mode #lab-report-print-root .lab-report-values tbody td {
   border-left-color: #fff !important;
   border-right-color: #fff !important;
 }
+
+/* User-requested report print refinements: quarter-inch QR frame padding and white vertical borders for the Result column. */
+.lab-report-patient-box>.lab-report-code{
+  box-sizing:border-box!important;
+  padding:0.25in!important;
+}
+.lab-report-patient-box>.lab-report-code>.lab-report-code-qr{
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  flex:1 1 auto!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+.lab-report-patient-box>.lab-report-code>.lab-report-code-qr img,
+.lab-report-patient-box>.lab-report-code>.lab-report-code-qr canvas{
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+}
+.lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row)>td.report-result-cell{
+  border-left-color:#fff!important;
+  border-right-color:#fff!important;
+}
+@media print{
+  body.print-report-mode #lab-report-print-root .lab-report-patient-box>.lab-report-code{
+    padding:0.25in!important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-patient-box>.lab-report-code>.lab-report-code-qr{
+    width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;flex:1 1 auto!important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-patient-box>.lab-report-code>.lab-report-code-qr img,
+  body.print-report-mode #lab-report-print-root .lab-report-patient-box>.lab-report-code>.lab-report-code-qr canvas{
+    width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row)>td.report-result-cell{
+    border-left-color:#fff!important;border-right-color:#fff!important;
+  }
+}
+
