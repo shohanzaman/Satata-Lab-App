@@ -11,6 +11,8 @@
     ]);
     if(catRes.error)throw catRes.error;if(pkgRes.error)throw pkgRes.error;
     catalog=catRes.data||[];packages=pkgRes.data||[];
+    const {data:links,error:linkError}=await client.from("health_package_tests").select("package_id,test_id,quantity,catalog_price_snapshot");if(linkError)throw linkError;
+    packages=packages.map(p=>{const rows=(links||[]).filter(x=>x.package_id===p.id);return {...p,test_count:rows.length,catalog_total:rows.reduce((sum,x)=>{const t=catalog.find(y=>y.id===x.test_id);return sum+Number(t?.price??x.catalog_price_snapshot??0)*Number(x.quantity||1)},0)}});
     render();
     populateInvoicePicker();
   }
@@ -30,7 +32,7 @@
       const rows=catalog.filter(t=>ids.includes(t.id));if(rows.length!==ids.length)throw new Error("Some package tests are no longer active in the catalog. Edit this package first.");
       rows.forEach(t=>state.selected.set(t.id,{id:t.id,name:t.name,code:t.code,department:t.department,service_type:t.service_type,price:Number(t.price||0),quantity:Number(data.find(x=>x.test_id===t.id)?.quantity||1),category:t.department}));
       const catalogTotal=rows.reduce((sum,t)=>sum+Number(t.price||0)*Number(data.find(x=>x.test_id===t.id)?.quantity||1),0);
-      A.modules.invoice?.setPackageDiscount?.(Math.max(0,Math.round(catalogTotal-Number(pkg.package_price||0))),{name:pkg.name,price:Number(pkg.package_price||0),catalogTotal});
+      A.modules.invoice?.setPackageDiscount?.(Math.max(0,Math.round(catalogTotal-Number(pkg.package_price||0))),{name:pkg.name,price:Number(pkg.package_price||0),catalogTotal,testIds:rows.map(t=>t.id)});
       A.modules.invoice?.renderSelected?.();
       const summary=$("#invoice-package-summary");if(summary)summary.textContent=pkg.name+": catalog "+money(catalogTotal)+", package price "+money(pkg.package_price)+". Package discount applied to invoice.";
       showNotice("Package tests added to invoice: "+pkg.name+".");
