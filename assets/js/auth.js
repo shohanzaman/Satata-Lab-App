@@ -28,11 +28,24 @@
     const digest=await crypto.subtle.digest("SHA-256",bytes);
     return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
   }
+  let authRun=0;
+  let activeUserId="";
   async function afterAuth(session){
+    const run=++authRun;
+    const userId=session?.user?.id||"";
+    if(userId&&activeUserId===userId&&state.profile?.id===userId&&state.profile?.approved===true){
+      setAuthUI(session);
+      $("#verification-panel").hidden=true;
+      document.body.classList.remove("approval-pending");
+      $("#app-content").hidden=false;
+      return;
+    }
+    activeUserId=userId;
     setAuthUI(session);
     if(!session)return;
     try {
       await A.loadPermissions?.();
+      if(run!==authRun)return;
     } catch (err) {
       // A profile/permissions read failure is NOT proof that the account is pending.
       // Do not send an already-approved user to the PIN screen on a transient RLS/network error.
@@ -44,6 +57,7 @@
       authMessage("Could not verify your staff profile. Your session is preserved; check the connection and reload. Details: " + String(err?.message || err), "error");
       return;
     }
+    if(run!==authRun)return;
     const profile=state.profile;
     if(!profile){
       document.body.classList.remove("approval-pending");
@@ -108,12 +122,19 @@
       finally{setBusy(btn,false)}
     });
     $("#verification-form")?.addEventListener("submit",submitVerification);
-    const signOut=async()=>{if(client)await client.auth.signOut();state.profile=null;setAuthUI(null)};
+    const signOut=async()=>{authRun++;activeUserId="";if(client)await client.auth.signOut();state.profile=null;setAuthUI(null)};
     $("#sign-out").addEventListener("click",signOut);
     $("#verification-sign-out")?.addEventListener("click",signOut);
     if(client){
       client.auth.getSession().then(({data,error})=>{if(error)authMessage(error.message,"error");return afterAuth(data.session)}).catch(err=>authMessage(err.message||"Could not read session.","error"));
-      client.auth.onAuthStateChange((_event,session)=>{setAuthUI(session);if(session)window.setTimeout(()=>afterAuth(session),0);});
+      client.auth.onAuthStateChange((event,session)=>{
+        if(event==="SIGNED_OUT"){authRun++;activeUserId="";state.profile=null;setAuthUI(null);return;}
+        // Ignore token refresh / user-update events: they must not re-open staff approval.
+        if(event==="INITIAL_SESSION"||event==="SIGNED_IN"){
+          setAuthUI(session);
+          if(session)window.setTimeout(()=>afterAuth(session),0);
+        }
+      });
     }else setAuthUI(null);
   }
   A.register("auth",{init,setAuthUI,afterAuth});
