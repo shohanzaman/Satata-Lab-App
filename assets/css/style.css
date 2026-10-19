@@ -1829,3 +1829,64 @@ body.dark .btn-danger{background:#a93232;color:#fff}
    background-color:transparent!important;
  }
 }
+
+
+/* Letterhead PDF final transparency pass: override older global white report rules. */
+.lab-report-sheet.has-letterhead,
+.lab-report-sheet.has-letterhead .lab-report-header,
+.lab-report-sheet.has-letterhead .lab-report-body,
+.lab-report-sheet.has-letterhead .lab-report-values,
+.lab-report-sheet.has-letterhead .lab-report-values thead,
+.lab-report-sheet.has-letterhead .lab-report-values tbody,
+.lab-report-sheet.has-letterhead .lab-report-values tr,
+.lab-report-sheet.has-letterhead .lab-report-values th,
+.lab-report-sheet.has-letterhead .lab-report-values td,
+.lab-report-sheet.has-letterhead .lab-report-values tbody td.report-result-cell,
+.lab-report-sheet.has-letterhead .lab-report-values tbody tr.report-subgroup-row td,
+.lab-report-sheet.has-letterhead .lab-report-values tbody tr.report-comment-row td,
+.lab-report-sheet.has-letterhead .lab-report-title,
+.lab-report-sheet.has-letterhead .lab-report-end-report,
+.lab-report-sheet.has-letterhead .lab-report-signatures,
+.lab-report-sheet.has-letterhead .lab-report-signatures > *,
+.lab-report-sheet.has-letterhead .lab-report-authorized-block,
+.lab-report-sheet.has-letterhead .lab-report-prepared-block,
+.lab-report-sheet.has-letterhead .lab-report-custom-footer,
+.lab-report-sheet.has-letterhead .lab-report-electronic-signature,
+.lab-report-sheet.has-letterhead .lab-report-signature-placeholder{
+  background:transparent!important;
+  background-color:transparent!important;
+  box-shadow:none!important;
+}
+.lab-report-sheet.has-letterhead .lab-report-values,
+.lab-report-sheet.has-letterhead .lab-report-values th,
+.lab-report-sheet.has-letterhead .lab-report-values td,
+.lab-report-sheet.has-letterhead .lab-report-values tbody tr.report-subgroup-row td{
+  border-color:rgba(35,35,35,.4)!important;
+}
+.lab-report-sheet.has-letterhead .lab-report-values tbody tr.report-subgroup-row td{
+  border:0!important;
+}
+.lab-report-sheet.has-letterhead .lab-report-signatures{
+  background:transparent!important;
+  border:0!important;
+}
+.lab-report-sheet.has-letterhead .lab-report-electronic-signature{
+  object-fit:contain!important;
+  mix-blend-mode:multiply;
+}
+@media print{
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead,
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead *,
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead *::before,
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead *::after{
+   -webkit-print-color-adjust:exact!important;
+   print-color-adjust:exact!important;
+ }
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead .lab-report-values,
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead .lab-report-values *,
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead .lab-report-signatures,
+ body.print-report-mode #lab-report-print-root .lab-report-sheet.has-letterhead .lab-report-signatures > *{
+   background:transparent!important;
+   background-color:transparent!important;
+ }
+}
