@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const A=window.Satata,{ $,esc,money,state,client,showNotice,requireClient }=A;
-  let catalog=[],packages=[],editingId=null,chosen=new Set();
+  let catalog=[],packages=[],editingId=null,chosen=new Set(),invoicePackageTests=[];
   const priceOf=p=>Number(p.package_price||0);
   async function load(){
     requireClient();
@@ -12,6 +12,29 @@
     if(catRes.error)throw catRes.error;if(pkgRes.error)throw pkgRes.error;
     catalog=catRes.data||[];packages=pkgRes.data||[];
     render();
+    populateInvoicePicker();
+  }
+
+  function populateInvoicePicker(){
+    const select=$("#invoice-health-package");if(!select)return;const current=select.value;
+    select.innerHTML='<option value="">Choose a saved package…</option>'+packages.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' — '+money(p.package_price)+'</option>').join("");
+    if(packages.some(p=>p.id===current&&p.active))select.value=current;
+  }
+  async function addPackageToInvoice(){
+    try{
+      requireClient();const id=$("#invoice-health-package")?.value;if(!id)throw new Error("Select a health package first.");
+      const pkg=packages.find(p=>p.id===id&&p.active);if(!pkg)throw new Error("This package is not active. Refresh the package list.");
+      const {data,error}=await client.from("health_package_tests").select("test_id,quantity,catalog_price_snapshot").eq("package_id",id).order("sort_order");if(error)throw error;
+      if(!data?.length)throw new Error("This package has no tests. Edit the package and add tests first.");
+      const ids=data.map(x=>x.test_id);if(ids.some(testId=>state.selected.has(testId)))throw new Error("One or more package tests are already in the invoice. Remove duplicates before adding this package.");
+      const rows=catalog.filter(t=>ids.includes(t.id));if(rows.length!==ids.length)throw new Error("Some package tests are no longer active in the catalog. Edit this package first.");
+      rows.forEach(t=>state.selected.set(t.id,{id:t.id,name:t.name,code:t.code,department:t.department,service_type:t.service_type,price:Number(t.price||0),quantity:Number(data.find(x=>x.test_id===t.id)?.quantity||1),category:t.department}));
+      const catalogTotal=rows.reduce((sum,t)=>sum+Number(t.price||0)*Number(data.find(x=>x.test_id===t.id)?.quantity||1),0);
+      A.modules.invoice?.setPackageDiscount?.(Math.max(0,Math.round(catalogTotal-Number(pkg.package_price||0))),{name:pkg.name,price:Number(pkg.package_price||0),catalogTotal});
+      A.modules.invoice?.renderSelected?.();
+      const summary=$("#invoice-package-summary");if(summary)summary.textContent=pkg.name+": catalog "+money(catalogTotal)+", package price "+money(pkg.package_price)+". Package discount applied to invoice.";
+      showNotice("Package tests added to invoice: "+pkg.name+".");
+    }catch(err){showNotice(err.message||"Could not add package.","error")}
   }
   function render(){
     const root=$("#health-package-list");if(!root)return;
@@ -68,9 +91,10 @@
     $("#hp-test-choices")?.addEventListener("change",e=>{const cb=e.target.closest("[data-hp-test]");if(!cb)return;cb.checked?chosen.add(cb.dataset.hpTest):chosen.delete(cb.dataset.hpTest);updateCalculation()});
     $("#health-package-list")?.addEventListener("click",e=>{const editBtn=e.target.closest("[data-package-edit]"),toggleBtn=e.target.closest("[data-package-toggle]");if(editBtn)edit(editBtn.dataset.packageEdit).catch(err=>showNotice(err.message,"error"));if(toggleBtn)toggle(toggleBtn.dataset.packageToggle)});
     $("#hp-cancel")?.addEventListener("click",resetForm);
+    $("#add-health-package")?.addEventListener("click",addPackageToInvoice);
     $("#refresh-health-packages")?.addEventListener("click",()=>load().catch(err=>showNotice(err.message||"Could not load packages.","error")));
     $("#hp-test-choices")&&(renderChooser());
-    A.register("healthPackages",{init,load,render});
+    A.register("healthPackages",{init,load,render,refreshInvoicePackages:load,addPackageToInvoice});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
