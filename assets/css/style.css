@@ -1890,3 +1890,69 @@ body.dark .btn-danger{background:#a93232;color:#fff}
    background-color:transparent!important;
  }
 }
+
+
+/* Report action toolbar: compact, consistent buttons instead of a full-width export bar. */
+#report-print-actions,
+#ultrasound-report-actions,
+.report-print-actions{
+  display:flex;
+  flex-flow:row wrap;
+  align-items:center;
+  gap:8px;
+}
+#report-print-actions .btn,
+#ultrasound-report-actions .btn,
+.report-print-actions .btn{
+  flex:0 1 auto;
+  width:auto;
+  min-height:38px;
+  padding:9px 14px;
+  border-radius:10px;
+  font-size:12px;
+  line-height:1.25;
+  white-space:normal;
+  text-align:center;
+}
+#report-print-actions .report-export-pdf,
+#ultrasound-report-actions .report-export-pdf,
+.report-print-actions .report-export-pdf{
+  flex:0 1 auto;
+  width:auto;
+  min-height:38px;
+  padding:9px 16px;
+  margin:0;
+  white-space:normal;
+}
+#report-print-actions .btn:focus-visible,
+#ultrasound-report-actions .btn:focus-visible,
+.report-print-actions .btn:focus-visible{
+  outline:3px solid rgba(29,126,190,.25);
+  outline-offset:2px;
+}
+@media(max-width:520px){
+  #report-print-actions,
+  #ultrasound-report-actions,
+  .report-print-actions{
+    flex-direction:row;
+    align-items:stretch;
+    gap:7px;
+  }
+  #report-print-actions .btn,
+  #ultrasound-report-actions .btn,
+  .report-print-actions .btn{
+    flex:1 1 auto;
+    width:auto;
+    min-height:38px;
+    padding:9px 10px;
+    font-size:11px;
+  }
+  #report-print-actions .report-export-pdf,
+  #ultrasound-report-actions .report-export-pdf,
+  .report-print-actions .report-export-pdf{
+    flex:0 1 auto;
+    width:auto;
+    min-height:38px;
+    padding:9px 12px;
+  }
+}
