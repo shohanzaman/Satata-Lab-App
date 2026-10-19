@@ -5,7 +5,7 @@
  const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
  const monthStart=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),"01"].join("-")};
  const dateLabel=v=>v?new Date(v).toLocaleDateString("en-GB"):"—",val=v=>Number(v)||0;
- const invoiceDate=i=>String(i.created_at||"").slice(0,10),inRange=(date,from,to)=>date>=from&&date<=to;
+ const invoiceDate=i=>{const v=i?.created_at;if(!v)return "";const d=new Date(v);if(Number.isNaN(d.getTime()))return "";return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")},inRange=(date,from,to)=>date>=from&&date<=to;
  const responsible=i=>i.payer_responsibility==="referrer";
  const itemIsTest=i=>i.service_type!=="invoice_only"&&i.category!=="Consumables"&&!/^(consumable|supplies)$/i.test(i.category||"");
  const patientFor=i=>patientMap.get(i.patient_id)||{};
