@@ -2215,3 +2215,55 @@ body.print-report-mode #lab-report-print-root .lab-report-sheet {
     border: 1px dotted #c7c7c7!important;
   }
 }
+
+
+/* Make report internal boxes/tables use the same subtle light-gray dotted border
+   as the report sheet in both preview and actual print output. */
+body.print-report-mode #report-preview-content .lab-report-patient-box,
+body.print-report-mode #lab-report-print-root .lab-report-patient-box,
+body.print-report-mode #report-preview-content .lab-report-values,
+body.print-report-mode #lab-report-print-root .lab-report-values,
+body.print-report-mode #report-preview-content .lab-report-values th,
+body.print-report-mode #lab-report-print-root .lab-report-values th,
+body.print-report-mode #report-preview-content .lab-report-values td,
+body.print-report-mode #lab-report-print-root .lab-report-values td,
+body.print-report-mode #report-preview-content .lab-report-column-header th,
+body.print-report-mode #lab-report-print-root .lab-report-column-header th,
+body.print-report-mode #report-preview-content .lab-report-section-table,
+body.print-report-mode #lab-report-print-root .lab-report-section-table,
+body.print-report-mode #report-preview-content .lab-report-section-table th,
+body.print-report-mode #lab-report-print-root .lab-report-section-table th,
+body.print-report-mode #report-preview-content .lab-report-section-table td,
+body.print-report-mode #lab-report-print-root .lab-report-section-table td,
+body.print-report-mode #report-preview-content .urine-compact-table,
+body.print-report-mode #lab-report-print-root .urine-compact-table,
+body.print-report-mode #report-preview-content .urine-compact-table td,
+body.print-report-mode #lab-report-print-root .urine-compact-table td,
+body.print-report-mode #report-preview-content .urine-compact-table th,
+body.print-report-mode #lab-report-print-root .urine-compact-table th {
+  border: 1px dotted #c7c7c7!important;
+}
+@media print {
+  body.print-report-mode #report-preview-content .lab-report-patient-box,
+  body.print-report-mode #lab-report-print-root .lab-report-patient-box,
+  body.print-report-mode #report-preview-content .lab-report-values,
+  body.print-report-mode #lab-report-print-root .lab-report-values,
+  body.print-report-mode #report-preview-content .lab-report-values th,
+  body.print-report-mode #lab-report-print-root .lab-report-values th,
+  body.print-report-mode #report-preview-content .lab-report-values td,
+  body.print-report-mode #lab-report-print-root .lab-report-values td,
+  body.print-report-mode #report-preview-content .lab-report-section-table,
+  body.print-report-mode #lab-report-print-root .lab-report-section-table,
+  body.print-report-mode #report-preview-content .lab-report-section-table th,
+  body.print-report-mode #lab-report-print-root .lab-report-section-table th,
+  body.print-report-mode #report-preview-content .lab-report-section-table td,
+  body.print-report-mode #lab-report-print-root .lab-report-section-table td,
+  body.print-report-mode #report-preview-content .urine-compact-table,
+  body.print-report-mode #lab-report-print-root .urine-compact-table,
+  body.print-report-mode #report-preview-content .urine-compact-table th,
+  body.print-report-mode #lab-report-print-root .urine-compact-table th,
+  body.print-report-mode #report-preview-content .urine-compact-table td,
+  body.print-report-mode #lab-report-print-root .urine-compact-table td {
+    border: 1px dotted #c7c7c7!important;
+  }
+}
