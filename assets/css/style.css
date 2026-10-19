@@ -2003,3 +2003,52 @@ body.dark .btn-danger{background:#a93232;color:#fff}
    background-color:transparent!important;
  }
 }
+
+
+/* Final patient header spacing + scannable QR + print pagination guard (preview). */
+.lab-report-patient-box{
+  padding:5px 7px 12px!important;
+  gap:7px 12px!important;
+  align-items:start!important;
+  min-height:0!important;
+}
+.lab-report-info-grid{row-gap:7px!important;column-gap:14px!important}
+.lab-report-info-grid>div{line-height:1.35!important;align-items:start!important}
+.lab-report-info-grid span{line-height:1.35!important}
+.lab-report-info-grid b{line-height:1.35!important}
+.lab-report-patient-box>.lab-report-code{
+  width:104px!important;height:104px!important;min-width:104px!important;min-height:104px!important;
+  padding:2px!important;box-sizing:border-box!important;
+}
+.lab-report-patient-box>.lab-report-code>.lab-report-code-qr{
+  width:100px!important;height:100px!important;min-width:100px!important;min-height:100px!important;
+  flex:0 0 100px!important;background:#fff!important;
+}
+.lab-report-patient-box .lab-report-code-qr img,
+.lab-report-patient-box .lab-report-code-qr canvas{
+  width:100px!important;height:100px!important;max-width:100px!important;max-height:100px!important;
+  object-fit:contain!important;image-rendering:pixelated!important;
+}
+@media print{
+  body.print-report-mode #lab-report-print-root .lab-report-patient-box{
+    padding:5px 7px 12px!important;gap:7px 12px!important;
+    grid-template-columns:minmax(0,1fr) 108px!important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-patient-box>.lab-report-code{
+    width:104px!important;height:104px!important;min-width:104px!important;min-height:104px!important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-patient-box .lab-report-code-qr,
+  body.print-report-mode #lab-report-print-root .lab-report-patient-box .lab-report-code-qr img,
+  body.print-report-mode #lab-report-print-root .lab-report-patient-box .lab-report-code-qr canvas{
+    width:100px!important;height:100px!important;min-width:100px!important;min-height:100px!important;
+    max-width:100px!important;max-height:100px!important;
+  }
+  /* Avoid a forced minimum page height; it can push overflow onto an otherwise blank page. */
+  body.print-report-mode #lab-report-print-root .lab-report-sheet{
+    min-height:0!important;height:auto!important;max-height:none!important;
+    box-sizing:border-box!important;overflow:visible!important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-sheet:last-child{
+    break-after:auto!important;page-break-after:auto!important;
+  }
+}
