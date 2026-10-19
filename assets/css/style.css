@@ -2101,3 +2101,56 @@ body.dark .btn-danger{background:#a93232;color:#fff}
     page-break-inside:avoid!important;
   }
 }
+
+
+/* Preview print correction: stable A4 pages, no trailing blank page, signature above bottom margin. */
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body {
+    display:block!important; position:static!important;
+    width:210mm!important; height:auto!important; min-height:0!important;
+    max-height:none!important; overflow:visible!important;
+    margin:0!important; padding:0!important;
+  }
+  body.print-report-mode #app,
+  body.print-report-mode .app-shell,
+  body.print-report-mode .main-content,
+  body.print-report-mode .page-content,
+  body.print-report-mode #report-preview-dialog,
+  body.print-report-mode #report-preview-content {
+    display:block!important; position:static!important;
+    width:210mm!important; height:auto!important; min-height:0!important;
+    max-height:none!important; overflow:visible!important;
+    margin:0!important; padding:0!important; border:0!important;
+    transform:none!important; box-shadow:none!important;
+  }
+  body.print-report-mode #report-preview-dialog > .card-heading,
+  body.print-report-mode #report-preview-dialog > .preview-actions { display:none!important; }
+  body.print-report-mode #report-preview-content .lab-report-sheet {
+    display:block!important; position:relative!important;
+    width:210mm!important; min-width:210mm!important; max-width:210mm!important;
+    height:297mm!important; min-height:297mm!important; max-height:297mm!important;
+    box-sizing:border-box!important; overflow:hidden!important;
+    margin:0!important;
+    padding:var(--report-top-space,1.5in) var(--report-right-space,.5in) 25.4mm var(--report-left-space,.5in)!important;
+    break-inside:avoid!important; page-break-inside:avoid!important;
+    break-after:page!important; page-break-after:always!important;
+  }
+  body.print-report-mode #report-preview-content .lab-report-sheet:last-child {
+    break-after:auto!important; page-break-after:auto!important;
+  }
+  body.print-report-mode .lab-report-top-spacer { height:0!important; min-height:0!important; }
+  body.print-report-mode .lab-report-signatures {
+    position:absolute!important; left:var(--report-left-space,.5in)!important;
+    right:var(--report-right-space,.5in)!important;
+    bottom:12.7mm!important;
+    display:flex!important; margin:0!important; padding-top:2mm!important;
+    min-height:0!important; background:transparent!important;
+    break-inside:avoid!important; page-break-inside:avoid!important;
+  }
+  body.print-report-mode .lab-report-values,
+  body.print-report-mode .lab-report-values tbody { overflow:visible!important; }
+  body.print-report-mode .lab-report-values tr {
+    break-inside:avoid!important; page-break-inside:avoid!important;
+  }
+}
