@@ -2520,3 +2520,87 @@ body.print-report-mode #lab-report-print-root .lab-report-patient-box {
 .print-invoice.print-theme-web .web-invoice-number .web-payment-stamp.is-due{
  color:#b3262d;border-color:#b3262d;outline:1px solid #b3262d;outline-offset:2px;
 }
+
+
+/* Invoice print fit: all invoice themes use A5 portrait with narrow margins. */
+@media print {
+  @page { size: A5 portrait; margin: 3mm; }
+  body.print-invoice-mode #lab-invoice-print-root {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-invoice {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    break-inside: auto;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-invoice table {
+    max-width: 100% !important;
+    table-layout: fixed;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-invoice th,
+  body.print-invoice-mode #lab-invoice-print-root .print-invoice td {
+    overflow-wrap: anywhere;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-theme-web {
+    padding: 2mm !important;
+    font-size: 7.4pt !important;
+    line-height: 1.2 !important;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-theme-web .web-bill-brand-row {
+    grid-template-columns: auto minmax(0, 1fr) 76px !important;
+    gap: 5px !important;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-theme-web .print-invoice-logo {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-theme-web .web-center-copy h1 {
+    font-size: 10pt !important;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-theme-web .web-center-copy > div {
+    font-size: 6.5pt !important;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-theme-web .web-cash-title {
+    font-size: 10pt !important;
+    margin: 5px 0 6px !important;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-theme-web .web-patient-info {
+    gap: 2px 4px !important;
+    margin-bottom: 6px !important;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-theme-web .web-patient-info > div {
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr) !important;
+    gap: 2px !important;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-theme-web .web-amount-summary {
+    margin-bottom: 7px !important;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-theme-web .web-section-title {
+    margin: 6px 0 3px !important;
+    font-size: 7.5pt !important;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-theme-web .print-items {
+    font-size: 6.5pt !important;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-theme-web .print-items th,
+  body.print-invoice-mode #lab-invoice-print-root .print-theme-web .print-items td {
+    padding: 2px 1px !important;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-theme-web .web-payment-breakdown {
+    font-size: 5.8pt !important;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-theme-web .web-signatures {
+    margin-top: 15px !important;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-theme-web .web-generated-note {
+    margin-top: 7px !important;
+    font-size: 6pt !important;
+  }
+}
