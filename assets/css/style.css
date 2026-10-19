@@ -2304,3 +2304,22 @@ body.print-report-mode #report-preview-content .lab-report-patient-box,
 body.print-report-mode #lab-report-print-root .lab-report-patient-box {
   border: 0.5px solid #555!important;
 }
+
+
+/* Alternate invoice template: Modern Compact. Classic remains the default. */
+.print-invoice.print-theme-modern{font-family:Arial,Helvetica,sans-serif!important;color:#172b3a!important;line-height:1.35!important}
+.print-invoice.print-theme-modern .print-head{border-bottom:2px solid #527b8f!important;padding:0 0 8px!important}
+.print-invoice.print-theme-modern .print-brand{color:#204e63!important;font-size:20px!important;letter-spacing:.5px!important}
+.print-invoice.print-theme-modern .print-subtitle,.print-invoice.print-theme-modern .print-mobile{color:#526875!important}
+.print-invoice.print-theme-modern .print-patient-box{border:1px solid #b9cbd3!important;border-radius:6px!important;background:#f7fafb!important;padding:8px!important}
+.print-invoice.print-theme-modern .print-patient-grid{gap:6px 10px!important}
+.print-invoice.print-theme-modern .print-patient-grid span{color:#526875!important}
+.print-invoice.print-theme-modern .print-invoice-title{color:#204e63!important;letter-spacing:1.5px!important}
+.print-invoice.print-theme-modern .print-items th{background:#e8f0f3!important;color:#204e63!important;border-color:#aebfc7!important}
+.print-invoice.print-theme-modern .print-items td{border-color:#c8d3d9!important}
+.print-invoice.print-theme-modern .print-totals div{border-bottom:1px solid #d7e0e4!important}
+.print-invoice.print-theme-modern .print-totals .print-grand{border-top:2px solid #527b8f!important;border-bottom:2px solid #527b8f!important;color:#204e63!important}
+.print-invoice.print-theme-modern .print-footer{border-top:1px solid #c8d3d9!important;color:#526875!important}
+@media print{
+ .print-invoice.print-theme-modern .print-patient-box,.print-invoice.print-theme-modern .print-items th{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
