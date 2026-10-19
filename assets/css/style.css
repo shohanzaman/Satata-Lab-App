@@ -2615,7 +2615,7 @@ body.print-report-mode #lab-report-print-root .lab-report-patient-box {
 body.print-report-mode .lab-report-patient-box .lab-report-code-qr {
   box-sizing: border-box !important;
   border: 0.25px solid #777 !important;
-  padding: 2px !important;
+  padding: 0.25px !important;
   background: #fff !important;
 }
 .lab-report-patient-box .lab-report-code-qr img,
