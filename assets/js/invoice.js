@@ -35,7 +35,9 @@
   function sortBiochemistrySlots(items){const out=items.slice(),slots=[];out.forEach((item,i)=>{if(String(item.department||"").toLowerCase()==="biochemistry")slots.push(i)});const sorted=slots.map(i=>out[i]).sort((a,b)=>bioRank(a)-bioRank(b)||String(a.item_name||a.name||"").localeCompare(String(b.item_name||b.name||"")));slots.forEach((slot,i)=>{out[slot]=sorted[i]});return out;}
   let invoicePatientMode="new",selectedExistingPatient=null,patientSearchTimer=null;
   const CONSUMABLES=[{code:"CON-EDTA",name:"EDTA Tube",price:10,department:"blood"},{code:"CON-RED",name:"RED Tube",price:5,department:"blood"},{code:"CON-ESR",name:"ESR Tube",price:10,department:"blood"},{code:"CON-SYRINGE",name:"Syringe",price:5,department:"blood"},{code:"CON-URINE-POT",name:"Urine Pot",price:10,department:"urine"}];
-  const selectedConsumables=new Set();\n  let packageDiscount=0,activeInvoicePackage=null;\n  function setPackageDiscount(amount,details){packageDiscount=Math.max(0,Math.round(Number(amount)||0));activeInvoicePackage=details||null;updateTotals();}
+  const selectedConsumables=new Set();
+  let packageDiscount=0,activeInvoicePackage=null;
+  function setPackageDiscount(amount,details){packageDiscount=Math.max(0,Math.round(Number(amount)||0));activeInvoicePackage=details||null;updateTotals();}
   const consumableTotal=()=>CONSUMABLES.filter(c=>selectedConsumables.has(c.code)).reduce((sum,c)=>sum+c.price,0);
   const testSubtotal=()=>[...state.selected.values()].reduce((s,t)=>s+Number(t.price)*t.quantity,0);
   const subtotal=()=>testSubtotal()+consumableTotal();
