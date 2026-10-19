@@ -2522,9 +2522,14 @@ body.print-report-mode #lab-report-print-root .lab-report-patient-box {
 }
 
 
-/* Invoice print fit: all invoice themes use A5 portrait with narrow margins. */
+/* Invoice-only print sizing: A5 with narrow margins. Lab reports retain A4 sizing. */
 @media print {
-  @page { size: A5 portrait; margin: 3mm; }
+  @page { size: A4 portrait; margin: 8mm; }
+  body.print-invoice-mode { page: invoice-a5; }
+  body.print-invoice-mode #lab-invoice-print-root { page: invoice-a5; }
+}
+@media print {
+  @page invoice-a5 { size: A5 portrait; margin: 3mm; }
   body.print-invoice-mode #lab-invoice-print-root {
     width: 100% !important;
     max-width: 100% !important;
