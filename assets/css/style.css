@@ -2154,3 +2154,48 @@ body.dark .btn-danger{background:#a93232;color:#fff}
     break-inside:avoid!important; page-break-inside:avoid!important;
   }
 }
+
+
+/* Requested final report styling: signature 1 inch above page bottom, restore sheet border,
+   and remove the opaque background around the QR container (keep QR modules scannable). */
+body.print-report-mode #lab-report-print-root .lab-report-sheet{
+  border:1px solid #ddd!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+body.print-report-mode #lab-report-print-root .lab-report-signatures{
+  bottom:1in!important;
+}
+body.print-report-mode #report-preview-content .lab-report-sheet{
+  border:1px solid #ddd!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+body.print-report-mode #report-preview-content .lab-report-signatures{
+  bottom:1in!important;
+}
+.lab-report-patient-box>.lab-report-code{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+.lab-report-patient-box>.lab-report-code>.lab-report-code-qr,
+body.print-report-mode .lab-report-code-qr{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+@media print{
+  body.print-report-mode #lab-report-print-root .lab-report-sheet{
+    border:1px solid #ddd!important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-signatures{
+    bottom:1in!important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-code,
+  body.print-report-mode #lab-report-print-root .lab-report-code-qr{
+    background:transparent!important;
+    border-color:transparent!important;
+    box-shadow:none!important;
+  }
+}
