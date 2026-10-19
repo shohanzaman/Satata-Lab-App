@@ -39,7 +39,9 @@
     try{
       const m=A.modules||{};
       if(view==="patients")m.patients?.load?.();
-      else if(view==="test-catalog")m.catalog?.render?.();\n      else if(view==="health-packages")m.healthPackages?.load?.();\n      else if(view==="new-invoice")m.healthPackages?.refreshInvoicePackages?.();
+      else if(view==="test-catalog")m.catalog?.render?.();
+      else if(view==="health-packages")m.healthPackages?.load?.();
+      else if(view==="new-invoice")m.healthPackages?.refreshInvoicePackages?.();
       else if(view==="doctors")m.doctors?.render?.();
       else if(view==="referrers")m.referrers?.render?.();
       else if(view==="results")m.results?.load?.();
