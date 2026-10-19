@@ -12,7 +12,7 @@
 -- IMPORTANT:
 -- 1) Take a Supabase database backup first.
 -- 2) Confirm the selected Supabase project is the intended PREVIEW project.
--- 3) Review the preview counts at the bottom before running.
+-- 3) Read the statements carefully; the final counts are post-cleanup verification.
 -- 4) Run as a database owner/admin from Supabase SQL Editor.
 -- 5) Entire operation is transactional; any error should be followed by ROLLBACK.
 --
@@ -72,7 +72,7 @@ begin
   loop
     execute format('select count(*) from public.%I', v_table) into v_count;
     if v_count <> 0 then
-      raise exception 'Cleanup verification failed: public.% has % row(s) remaining', v_table, v_count;
+      raise exception 'Cleanup verification failed: public.%I has %s row(s) remaining', v_table, v_count;
     end if;
   end loop;
 end
