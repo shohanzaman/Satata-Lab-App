@@ -2609,3 +2609,22 @@ body.print-report-mode #lab-report-print-root .lab-report-patient-box {
     font-size: 6pt !important;
   }
 }
+
+/* Report QR: subtle 0.25px border, matching the requested printed patient-box style. */
+.lab-report-patient-box .lab-report-code-qr,
+body.print-report-mode .lab-report-patient-box .lab-report-code-qr {
+  box-sizing: border-box !important;
+  border: 0.25px solid #777 !important;
+  padding: 2px !important;
+  background: #fff !important;
+}
+.lab-report-patient-box .lab-report-code-qr img,
+.lab-report-patient-box .lab-report-code-qr canvas,
+body.print-report-mode .lab-report-patient-box .lab-report-code-qr img,
+body.print-report-mode .lab-report-patient-box .lab-report-code-qr canvas {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
