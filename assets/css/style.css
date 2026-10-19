@@ -2440,6 +2440,14 @@ body.print-report-mode #lab-report-print-root .lab-report-patient-box {
 }
 
 
+
+/* Keep requested dotted test-box border in the Web invoice clone, without vertical column rules. */
+.print-invoice.print-theme-web .print-items{border:1px dotted #333!important;outline:0!important}
+.print-invoice.print-theme-web .print-items thead tr{border-bottom:1px dotted #333!important}
+.print-invoice.print-theme-web .print-items tbody tr{border-bottom:1px dotted #777!important}
+.print-invoice.print-theme-web .print-items th,.print-invoice.print-theme-web .print-items td{border-top:0!important;border-left:0!important;border-right:0!important;border-bottom:1px dotted #777!important}
+.print-invoice.print-theme-web .print-items tfoot td{border-top:1px dotted #333!important;border-bottom:0!important}
+
 /* Web theme: close visual match to the supplied one-page CASH MEMO / BILL sample. */
 .print-invoice.print-theme-web{font-family:Arial,Helvetica,sans-serif;font-size:8.5pt;line-height:1.28;padding:7mm 8mm 6mm!important;color:#111;background:#fff}
 .print-invoice.print-theme-web .web-bill-head{border:0;border-bottom:0;padding:0 0 5px;margin:0}
