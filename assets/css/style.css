@@ -1743,3 +1743,23 @@ body.dark .reagent-group-chip.group-blood{background:#42292c;color:#ffb8b8}body.
 .btn-danger:hover{background:#982c2c}
 body.dark .btn-danger{background:#a93232;color:#fff}
 @media(max-width:640px){.inventory-row-actions{min-width:112px;flex-direction:column}.inventory-row-actions .btn{width:100%}}
+
+
+/* Compact grouped inventory: summary cards expand only on demand */
+.reagent-group-section{margin:16px 0 22px;min-width:0}
+.reagent-group-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px;padding:0 2px 9px;border-bottom:1px solid var(--line)}
+.reagent-group-heading h4{margin:0;font-size:15px;color:var(--text)}
+.reagent-group-heading p{margin:4px 0 0;font-size:11px;color:var(--muted);line-height:1.35}
+.reagent-group-count{flex:0 0 auto;padding:5px 9px;border-radius:20px;background:var(--surface-2);font-size:11px;font-weight:750;color:var(--muted)}
+.reagent-item-card-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px}
+.reagent-item-card{padding:10px;gap:6px}
+.reagent-item-card-top{flex-direction:row;align-items:center;flex-wrap:wrap}
+.reagent-item-card h4{font-size:14px;margin:2px 0 0}
+.reagent-item-department{font-size:10px}
+.reagent-details-toggle{align-self:flex-start;margin-top:3px;min-height:30px;padding:5px 10px;font-size:11px}
+.reagent-item-details{padding-top:8px;border-top:1px solid var(--line);margin-top:4px}
+.reagent-item-details[hidden]{display:none!important}
+.reagent-item-details .reagent-item-balance{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reagent-item-details .reagent-item-balance strong{font-size:15px}
+.reagent-item-details .reagent-item-card-foot{margin-top:8px}
+@media(max-width:640px){.reagent-item-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.reagent-item-card{padding:9px;gap:6px}.reagent-item-card-top{flex-direction:column;align-items:flex-start}.reagent-item-card h4{font-size:13px}.reagent-group-heading h4{font-size:14px}.reagent-group-heading p{max-width:230px}.reagent-group-count{font-size:10px;padding:4px 7px}.reagent-item-details .reagent-item-balance{grid-template-columns:1fr}.reagent-item-details .reagent-item-balance strong{font-size:14px}}
