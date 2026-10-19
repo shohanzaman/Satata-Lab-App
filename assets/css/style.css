@@ -2960,3 +2960,12 @@ body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.r
     table-layout: fixed !important;
   }
 }
+
+
+/* Health package manager */
+.health-package-invoice-picker{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:10px;align-items:end;margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.health-package-invoice-picker label{display:grid;gap:6px;font-weight:600}.health-package-invoice-picker .helper{grid-column:1/-1}
+.hp-test-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:10px}
+.hp-test-choice{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);border-radius:9px;min-width:0}.hp-test-choice span{flex:1;min-width:0}.hp-test-choice small{display:block;color:var(--muted);font-size:11px}.hp-test-choice b{white-space:nowrap;font-size:12px}
+.hp-price-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px;background:var(--surface-2);border-radius:12px}.hp-price-summary div{display:grid;gap:4px}.hp-price-summary span{color:var(--muted);font-size:12px}.hp-price-summary strong{font-size:18px;color:var(--primary)}
+@media(max-width:640px){.health-package-invoice-picker{grid-template-columns:1fr}.hp-test-choices{grid-template-columns:1fr}.hp-price-summary{grid-template-columns:1fr}}
