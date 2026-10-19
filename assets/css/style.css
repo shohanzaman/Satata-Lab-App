@@ -2502,3 +2502,21 @@ body.print-report-mode #lab-report-print-root .lab-report-patient-box {
  .print-invoice.print-theme-web .web-patient-info,.print-invoice.print-theme-web .web-total-label,.print-invoice.print-theme-web .print-items{break-inside:avoid}
  .print-invoice.print-theme-web .web-signatures{break-inside:avoid}
 }
+
+
+/* Ink-stamp treatment for PAID / DUE on Web Cash Memo only. */
+.print-invoice.print-theme-web .web-invoice-number .web-payment-stamp{
+ display:inline-flex;align-items:center;justify-content:center;align-self:flex-end;
+ min-width:62px;min-height:27px;padding:2px 9px;margin-top:5px;
+ border:2px solid currentColor;border-radius:2px;
+ font-family:Arial,Helvetica,sans-serif;font-size:11pt;font-weight:900;
+ letter-spacing:1.4px;line-height:1;text-transform:uppercase;
+ transform:rotate(-8deg);transform-origin:center;
+ box-sizing:border-box;background:transparent;
+}
+.print-invoice.print-theme-web .web-invoice-number .web-payment-stamp.is-paid{
+ color:#187447;border-color:#187447;outline:1px solid #187447;outline-offset:2px;
+}
+.print-invoice.print-theme-web .web-invoice-number .web-payment-stamp.is-due{
+ color:#b3262d;border-color:#b3262d;outline:1px solid #b3262d;outline-offset:2px;
+}
