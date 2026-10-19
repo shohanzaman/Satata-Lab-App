@@ -2690,3 +2690,26 @@ body.print-report-mode #lab-report-print-root .lab-report-values tbody td {
   }
 }
 
+
+
+/* Final report-print fix: thin visible QR frame with 0.25px inner padding. */
+.lab-report-patient-box > .lab-report-code,
+body.print-report-mode #lab-report-print-root .lab-report-patient-box > .lab-report-code {
+  box-sizing: border-box !important;
+  border: 0.25px solid #777 !important;
+  padding: 0.25px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+.lab-report-patient-box > .lab-report-code > .lab-report-code-qr,
+body.print-report-mode #lab-report-print-root .lab-report-patient-box > .lab-report-code > .lab-report-code-qr {
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: #fff !important;
+}
+.lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) > td.report-result-cell,
+body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.report-subgroup-row):not(.report-comment-row) > td.report-result-cell {
+  border-left: 0.25px solid #fff !important;
+  border-right: 0.25px solid #fff !important;
+}
