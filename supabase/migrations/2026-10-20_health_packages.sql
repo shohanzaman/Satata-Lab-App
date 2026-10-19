@@ -26,7 +26,7 @@ create index if not exists health_package_tests_package_idx on public.health_pac
 alter table public.health_packages enable row level security;
 alter table public.health_package_tests enable row level security;
 drop policy if exists health_packages_select_own on public.health_packages;
-create policy health_packages_select_own on public.health_packages for select to authenticated using (user_id = auth.uid());
+create policy health_packages_select_own on public.health_packages for select to authenticated using (user_id = auth.uid() or active = true);
 drop policy if exists health_packages_insert_own on public.health_packages;
 create policy health_packages_insert_own on public.health_packages for insert to authenticated with check (user_id = auth.uid());
 drop policy if exists health_packages_update_own on public.health_packages;
@@ -34,7 +34,7 @@ create policy health_packages_update_own on public.health_packages for update to
 drop policy if exists health_packages_delete_own on public.health_packages;
 create policy health_packages_delete_own on public.health_packages for delete to authenticated using (user_id = auth.uid());
 drop policy if exists health_package_tests_select_own on public.health_package_tests;
-create policy health_package_tests_select_own on public.health_package_tests for select to authenticated using (exists (select 1 from public.health_packages p where p.id = package_id and p.user_id = auth.uid()));
+create policy health_package_tests_select_own on public.health_package_tests for select to authenticated using (exists (select 1 from public.health_packages p where p.id = package_id and (p.user_id = auth.uid() or p.active = true)));
 drop policy if exists health_package_tests_insert_own on public.health_package_tests;
 create policy health_package_tests_insert_own on public.health_package_tests for insert to authenticated with check (exists (select 1 from public.health_packages p where p.id = package_id and p.user_id = auth.uid()));
 drop policy if exists health_package_tests_update_own on public.health_package_tests;
