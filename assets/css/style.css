@@ -2628,3 +2628,22 @@ body.print-report-mode .lab-report-patient-box .lab-report-code-qr canvas {
   max-width: 100% !important;
   max-height: 100% !important;
 }
+
+/* Report layout refinement: 0.25px QR padding and white vertical column borders. */
+.lab-report-patient-box .lab-report-code-qr,
+body.print-report-mode .lab-report-patient-box .lab-report-code-qr {
+  padding: 0.25px !important;
+}
+.lab-report-column-header th,
+.lab-report-section-table th,
+.lab-report-section-table td,
+.lab-report-values thead th,
+.lab-report-values tbody td,
+body.print-report-mode #lab-report-print-root .lab-report-column-header th,
+body.print-report-mode #lab-report-print-root .lab-report-section-table th,
+body.print-report-mode #lab-report-print-root .lab-report-section-table td,
+body.print-report-mode #lab-report-print-root .lab-report-values thead th,
+body.print-report-mode #lab-report-print-root .lab-report-values tbody td {
+  border-left-color: #fff !important;
+  border-right-color: #fff !important;
+}
