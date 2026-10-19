@@ -2907,3 +2907,34 @@ body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.r
   .print-invoice .print-items tbody tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .print-invoice .print-totals .print-grand{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+
+/* Invoice serial-number column: compact width without changing table data or behavior. */
+.print-invoice .print-items th:first-child,
+.print-invoice .print-items td:first-child{
+  width:24px!important;
+  min-width:24px!important;
+  max-width:24px!important;
+  padding-left:3px!important;
+  padding-right:3px!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+}
+.print-invoice.print-theme-web .web-investigation th:first-child,
+.print-invoice.print-theme-web .web-investigation td:first-child{
+  width:24px!important;
+  min-width:24px!important;
+  max-width:24px!important;
+  padding-left:3px!important;
+  padding-right:3px!important;
+  text-align:center!important;
+}
+@media(max-width:560px){
+  .print-invoice .print-items th:first-child,
+  .print-invoice .print-items td:first-child,
+  .print-invoice.print-theme-web .web-investigation th:first-child,
+  .print-invoice.print-theme-web .web-investigation td:first-child{
+    width:20px!important;min-width:20px!important;max-width:20px!important;
+    padding-left:2px!important;padding-right:2px!important;
+  }
+}
