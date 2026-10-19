@@ -2391,3 +2391,50 @@ body.print-report-mode #lab-report-print-root .lab-report-patient-box {
 .print-invoice.print-theme-money-receipt .print-items th:first-child,.print-invoice.print-theme-money-receipt .print-items td:first-child{border-left:0!important}
 .print-invoice.print-theme-money-receipt .print-items th:last-child,.print-invoice.print-theme-money-receipt .print-items td:last-child{border-right:0!important}
 @media print{.print-invoice.print-theme-money-receipt .print-invoice-logo{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}
+
+
+/* Web invoice theme: sample CASH MEMO / BILL layout, isolated from other themes. */
+.print-invoice.print-theme-web{font:9pt/1.35 Arial,Helvetica,sans-serif;color:#111;background:#fff;padding:7mm;box-sizing:border-box;position:relative}
+.print-invoice.print-theme-web .web-bill-head{border-bottom:1px solid #222;padding-bottom:7px;margin-bottom:9px}
+.print-invoice.print-theme-web .web-bill-brand-row{display:grid;grid-template-columns:auto minmax(0,1fr) 92px;gap:9px;align-items:center}
+.print-invoice.print-theme-web .print-invoice-logo{width:48px;height:48px;object-fit:contain}
+.print-invoice.print-theme-web .print-invoice-logo[hidden]{display:none!important}
+.print-invoice.print-theme-web .web-bill-brand-row h1{font-size:15pt;line-height:1.15;margin:0 0 3px;font-weight:800;letter-spacing:.25px}
+.print-invoice.print-theme-web .web-bill-brand-row>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.print-invoice.print-theme-web .web-invoice-number{text-align:right;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
+.print-invoice.print-theme-web .web-invoice-number span{font-size:7pt;font-weight:700}
+.print-invoice.print-theme-web .web-invoice-number strong{font-size:12pt}
+.print-invoice.print-theme-web .web-invoice-number b{font-size:8pt;letter-spacing:.6px}
+.print-invoice.print-theme-web .web-cash-title{text-align:center;font-size:13pt;letter-spacing:.5px;margin:10px 0;font-weight:800}
+.print-invoice.print-theme-web .web-patient-info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px 12px;border:1px dotted #333;padding:8px;margin-bottom:9px}
+.print-invoice.print-theme-web .web-patient-info>div{display:grid;grid-template-columns:minmax(58px,auto) minmax(0,1fr);gap:4px;align-items:start;min-width:0}
+.print-invoice.print-theme-web .web-patient-info span{font-weight:700}
+.print-invoice.print-theme-web .web-patient-info b{font-weight:500;overflow-wrap:anywhere}
+.print-invoice.print-theme-web .web-patient-info .web-ref-doctor{grid-column:1/-1;grid-template-columns:78px minmax(0,1fr)}
+.print-invoice.print-theme-web .web-amount-summary{margin:9px 0 12px}
+.print-invoice.print-theme-web .web-total-label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 9px;border:1px solid #333;font-weight:800}
+.print-invoice.print-theme-web .web-total-label span{font-size:13pt}
+.print-invoice.print-theme-web .web-total-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center;margin-top:8px}
+.print-invoice.print-theme-web .web-total-row>div{display:flex;flex-direction:column;gap:4px}
+.print-invoice.print-theme-web .web-total-row span{font-weight:700;font-size:8pt}
+.print-invoice.print-theme-web .web-total-row b{font-size:10pt}
+.print-invoice.print-theme-web .web-discount{text-align:right;margin-top:6px;font-weight:700}
+.print-invoice.print-theme-web .web-section-title{font-size:9pt;letter-spacing:.4px;border-bottom:1px solid #333;padding-bottom:4px;margin:13px 0 5px;font-weight:800}
+.print-invoice.print-theme-web .print-items{width:100%;border:1px dotted #222!important;border-collapse:collapse!important;font-size:8pt}
+.print-invoice.print-theme-web .print-items th,.print-invoice.print-theme-web .print-items td{border:0!important;border-bottom:1px dotted #555!important;padding:5px 4px!important;vertical-align:top}
+.print-invoice.print-theme-web .print-items thead tr{border-bottom:1px dotted #222}
+.print-invoice.print-theme-web .print-items th{text-align:left;font-weight:800}
+.print-invoice.print-theme-web .print-items .num{text-align:right;white-space:nowrap}
+.print-invoice.print-theme-web .print-items tfoot td{font-weight:800;border-top:1px dotted #333!important;border-bottom:0!important}
+.print-invoice.print-theme-web .web-payment-breakdown{font-size:7pt}
+.print-invoice.print-theme-web .web-payment-breakdown th,.print-invoice.print-theme-web .web-payment-breakdown td{padding:4px 3px!important;overflow-wrap:anywhere}
+.print-invoice.print-theme-web .web-payment-breakdown td:first-child,.print-invoice.print-theme-web .web-payment-breakdown th:first-child{width:18px}
+.print-invoice.print-theme-web .web-delivery{text-align:right;font-weight:700;margin-top:14px}
+.print-invoice.print-theme-web .web-signatures{display:flex;justify-content:space-between;gap:20px;margin-top:30px;padding-top:8px}
+.print-invoice.print-theme-web .web-signatures>div{width:42%;border-top:1px solid #555;padding-top:5px;text-align:center;font-weight:700}
+.print-invoice.print-theme-web .web-generated-note{text-align:center;font-size:7pt;margin-top:14px;color:#333}
+@media print{
+ .print-invoice.print-theme-web{padding:4mm!important;font-size:8.5pt!important}
+ .print-invoice.print-theme-web .web-patient-info,.print-invoice.print-theme-web .web-total-label,.print-invoice.print-theme-web .print-items{break-inside:avoid}
+ .print-invoice.print-theme-web .web-signatures{break-inside:avoid}
+}
