@@ -2286,3 +2286,21 @@ body.print-report-mode .lab-report-end-report {
     padding-top: 0!important;
   }
 }
+
+
+/* Final requested report border rules:
+   - no decorative border around the whole report page
+   - patient information box: thin solid border
+   - report tables: light-gray dotted borders
+   - END REPORT: no solid rule above it
+*/
+.lab-report-sheet,
+body.print-report-mode #report-preview-content .lab-report-sheet,
+body.print-report-mode #lab-report-print-root .lab-report-sheet {
+  border: 0!important;
+}
+.lab-report-patient-box,
+body.print-report-mode #report-preview-content .lab-report-patient-box,
+body.print-report-mode #lab-report-print-root .lab-report-patient-box {
+  border: 0.5px solid #555!important;
+}
