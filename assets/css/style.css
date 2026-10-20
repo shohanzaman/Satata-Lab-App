@@ -2983,3 +2983,71 @@ body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.r
   border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 13%,transparent);outline:0;
 }
 body.dark .health-package-invoice-picker select#invoice-health-package{border-color:var(--line);background-color:var(--surface);color:var(--text)}
+
+
+/* Final fix: print reports from the dedicated clone only.
+   Showing both the modal preview and print clone caused duplicate pages;
+   fixed-height sheets plus forced page breaks could also create blank pages. */
+@media print {
+  body.print-report-mode #report-preview-dialog,
+  body.print-report-mode #report-preview-content,
+  body.print-report-mode #report-preview-content * {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  body.print-report-mode > :not(#lab-report-print-root) {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  body.print-report-mode #lab-report-print-root {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    float: none !important;
+    width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    transform: none !important;
+  }
+  body.print-report-mode #lab-report-print-root,
+  body.print-report-mode #lab-report-print-root * {
+    visibility: visible !important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-sheet {
+    display: block !important;
+    position: relative !important;
+    float: none !important;
+    width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-sheet + .lab-report-sheet {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-sheet:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-signatures {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
