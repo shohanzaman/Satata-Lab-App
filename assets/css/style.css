@@ -3051,3 +3051,21 @@ body.dark .health-package-invoice-picker select#invoice-health-package{border-co
     page-break-inside: avoid !important;
   }
 }
+
+
+/* Targeted fix only: keep the report signature/footer block 1 inch above
+   the printable footer margin on A4 report pages. */
+@media print {
+  body.print-report-mode #lab-report-print-root .lab-report-sheet {
+    position: relative !important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-sheet .lab-report-signatures {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: calc(var(--report-bottom-space, 0.5in) + 1in) !important;
+    margin: 0 !important;
+    padding-top: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
