@@ -103,6 +103,41 @@
    fields.push(...parsed);
   }
  }
+ async function seedDefaultLipidProfileTemplate(){
+  const norm=s=>String(s||"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+  const test=catalog.find(t=>String(t.department||"").toLowerCase()==="biochemistry"&&["lipid profile","lipid profile test","lipid profile (fasting)"].includes(norm(t.name)));
+  if(!test)return;
+  const existing=templates.find(t=>t.test_id===test.id&&t.active);
+  const desired=[
+   ["total_cholesterol","Total Cholesterol (TC)","mg/dL",null],
+   ["triglycerides","Triglycerides (TG)","mg/dL",null],
+   ["hdl_cholesterol","HDL Cholesterol","mg/dL",null],
+   ["vldl_cholesterol","VLDL Cholesterol","mg/dL","TG ÷ 5"],
+   ["ldl_cholesterol","LDL Cholesterol","mg/dL","TC − HDL − (TG ÷ 5)"],
+   ["non_hdl_cholesterol","Non-HDL Cholesterol","mg/dL","TC − HDL"],
+   ["tc_hdl_ratio","TC/HDL Ratio","","TC ÷ HDL"],
+   ["ldl_hdl_ratio","LDL/HDL Ratio","","LDL ÷ HDL"]
+  ];
+  if(existing){
+   const current=fields.filter(f=>f.template_id===existing.id);
+   const hasAll=desired.every(d=>current.some(f=>f.field_key===d[0]));
+   if(hasAll)return;
+   // Extend the existing template without deleting or replacing any current parameters.
+   const missing=desired.filter(d=>!current.some(f=>f.field_key===d[0]));
+   if(missing.length){
+    const ins=await client.from("lab_report_template_fields").insert(missing.map((d,i)=>({template_id:existing.id,field_key:d[0],label:d[1],unit:d[2]||null,reference_range:d[3],display_order:Math.max(0,...current.map(f=>Number(f.display_order)||0))+i+1})));
+    if(ins.error)throw ins.error;
+    fields.push(...missing.map((d,i)=>({template_id:existing.id,field_key:d[0],label:d[1],unit:d[2]||null,reference_range:d[3],display_order:Math.max(0,...current.map(f=>Number(f.display_order)||0))+i+1})));
+   }
+   return;
+  }
+  const q=await client.from("lab_report_templates").insert({user_id:state.session.user.id,test_id:test.id,title:"Lipid Profile",department:"biochemistry",active:true}).select("id").single();
+  if(q.error)throw q.error;
+  const parsed=desired.map((d,i)=>({template_id:q.data.id,field_key:d[0],label:d[1],unit:d[2]||null,reference_range:d[3],display_order:i+1}));
+  const ins=await client.from("lab_report_template_fields").insert(parsed);
+  if(ins.error)throw ins.error;
+  templates.push({id:q.data.id,test_id:test.id,title:"Lipid Profile",department:"biochemistry",active:true});fields.push(...parsed);
+ }
  async function seedDefaultSerologyTemplates(){
   const norm=s=>String(s||"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
   const specs=[
@@ -212,7 +247,36 @@
  function renderTemplateList(){const query=String($("#template-test-search")?.value||"").trim().toLowerCase();const visible=templates.filter(t=>{const test=catalog.find(c=>c.id===t.test_id)||{};return !isMachineReportedTest(test)&&(!query||[t.title,test.name,test.code,test.category,t.department].some(v=>String(v||"").toLowerCase().includes(query)))});const templateHtml=visible.length?'<table class="data-table"><thead><tr><th>Template</th><th>Test</th><th>Department</th><th>Parameters</th><th>Action</th></tr></thead><tbody>'+visible.map(t=>'<tr><td><b>'+esc(t.title)+'</b></td><td>'+esc((catalog.find(c=>c.id===t.test_id)||{}).name||"Catalog test")+'</td><td>'+esc(t.department)+'</td><td>'+getFields(t).length+'</td><td><button type="button" class="btn btn-secondary btn-small" data-edit-template="'+esc(t.id)+'">Edit</button></td></tr>').join("")+'</tbody></table>':('<div class="empty-state">'+(query?'No saved templates match "'+esc(query)+'".':'No saved report templates found.')+'</div>');const catalogMatches=catalog.filter(t=>!isMachineReportedTest(t)&&(!query||[t.name,t.code,t.category,t.department].some(v=>String(v||"").toLowerCase().includes(query))));const catalogHtml=catalogMatches.length?'<div class="template-search-catalog"><h4>Test Catalog ('+catalogMatches.length+')</h4><table class="data-table"><thead><tr><th>Test / Code</th><th>Department</th><th>Template</th></tr></thead><tbody>'+catalogMatches.slice(0,100).map(t=>{const saved=templates.find(v=>v.test_id===t.id);return '<tr><td><b>'+esc(t.name)+'</b><div class="muted">'+esc(t.code||"")+'</div></td><td>'+esc(t.department||"")+'</td><td>'+(saved?'<button type="button" class="btn btn-secondary btn-small" data-edit-template="'+esc(saved.id)+'">Edit Template</button>':'<button type="button" class="btn btn-primary btn-small" data-select-catalog-test="'+esc(t.id)+'">Create Template</button>')+'</td></tr>'}).join("")+'</tbody></table></div>':'<div class="empty-state">No catalog tests match "'+esc(query)+'".</div>';$("#report-templates-list").innerHTML=templateHtml+catalogHtml;$("#report-templates-list").querySelectorAll("[data-edit-template]").forEach(btn=>btn.addEventListener("click",()=>{const t=templates.find(v=>v.id===btn.dataset.editTemplate);if(!t)return;$("#template-test-select").value=t.test_id;templateChanged();$("#template-title").value=t.title;$("#template-department").value=t.department;$("#template-fields-input").value=getFields(t).map(f=>[f.field_key,f.label,f.unit||"",fieldReferenceRange(f),fieldDropdownOptions(f).length?"options: "+fieldDropdownOptions(f).join("; "):""].join(" | ")).join("\n");$("#report-template-form").scrollIntoView({behavior:"smooth",block:"start"});$("#template-fields-input").focus()}));$("#report-templates-list").querySelectorAll("[data-select-catalog-test]").forEach(btn=>btn.addEventListener("click",()=>{const test=catalog.find(t=>t.id===btn.dataset.selectCatalogTest);if(!test)return;$("#template-test-search").value=test.name;renderTemplateTestOptions(test.name,test.id);$("#template-test-select").value=test.id;templateChanged();$("#report-template-form").scrollIntoView({behavior:"smooth",block:"start"});$("#template-fields-input").focus()}))}
 
  function isAbnormal(value,range){const v=String(value??"").trim().replace(/,/g,""),r=String(range||"").trim();if(!v||!r)return false;const titre=v.match(/^1\s*:\s*(\d+)$/i);if(titre&&( />\s*1\s*:\s*80/i.test(r)||/above\s+1\s*:\s*80/i.test(r)))return Number(titre[1])>80;const n=Number(v);if(!Number.isFinite(n))return false;let m=r.match(/^\s*([<>≤≥])\s*(-?\d+(?:\.\d+)?)\s*$/);if(m){const b=Number(m[2]);return m[1]==="<"?n>=b:m[1]==="≤"?n>b:m[1]===">"?n<=b:n<b}m=r.match(/(-?\d+(?:\.\d+)?)\s*(?:-|–|to)\s*(-?\d+(?:\.\d+)?)/i);if(m){const lo=Number(m[1]),hi=Number(m[2]);return n<lo||n>hi}return false}
- function autoCalculateLipid(card){if(!card)return;const item=billItems.find(i=>i.id===card.dataset.reportItem);if(!item||String(item.department).toLowerCase()!=="biochemistry")return;const t=getTemplate(item);if(!t)return;const fs=getFields(t),norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");const find=aliases=>fs.find(f=>aliases.some(a=>norm(f.field_key)===a||norm(f.label).includes(a)));const totalF=find(["total_cholesterol","cholesterol","tc"]),tgF=find(["triglycerides","triglyceride","tg"]),hdlF=find(["hdl_cholesterol","hdl_c","hdl"]);if(!totalF||!tgF||!hdlF)return;const input=f=>card.querySelector('[data-report-field="'+CSS.escape(f.field_key)+'"]'),num=f=>{const raw=String(input(f)?.value||"").replace(/,/g,"").trim(),n=Number(raw);return raw!==""&&Number.isFinite(n)?n:null};const tc=num(totalF),tg=num(tgF),hdl=num(hdlF);if(tc===null||tg===null||hdl===null)return;const unit=String(totalF.unit||tgF.unit||hdlF.unit||"mg/dL").toLowerCase(),mmol=/mmol/.test(unit),divisor=mmol?2.2:5,limit=mmol?4.5:400;const ldlF=find(["ldl_cholesterol","ldl_c","ldl"]),vldlF=find(["vldl_cholesterol","vldl"]),nonF=find(["non_hdl_cholesterol","non_hdl_ch","non_hdl","nonhdl"]);const set=(f,v)=>{if(!f)return;const el=input(f);if(el){el.value=Number(v).toFixed(2).replace(/\\.00$/,"");el.dataset.autoCalculated="true"}};if(nonF)set(nonF,tc-hdl);if(tg<limit){if(vldlF)set(vldlF,tg/divisor);if(ldlF)set(ldlF,tc-hdl-tg/divisor)}else{[ldlF,vldlF].filter(Boolean).forEach(f=>{const el=input(f);if(el?.dataset.autoCalculated==="true")el.value=""})}}
+ function autoCalculateLipid(card){
+  if(!card)return;
+  const item=billItems.find(i=>i.id===card.dataset.reportItem);
+  if(!item||String(item.department).toLowerCase()!=="biochemistry")return;
+  const t=getTemplate(item);if(!t)return;
+  const fs=getFields(t),norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");
+  const find=aliases=>fs.find(f=>aliases.some(a=>norm(f.field_key)===a||norm(f.label).replace(/_/g," ").includes(a.replace(/_/g," "))));
+  const totalF=find(["total_cholesterol","cholesterol","tc"]),tgF=find(["triglycerides","triglyceride","tg"]),hdlF=find(["hdl_cholesterol","hdl_c","hdl"]);
+  if(!totalF||!tgF||!hdlF)return;
+  const input=f=>card.querySelector('[data-report-field="'+CSS.escape(f.field_key)+'"]');
+  const num=f=>{const raw=String(input(f)?.value||"").replace(/,/g,"").trim(),n=Number(raw);return raw!==""&&Number.isFinite(n)?n:null};
+  const tc=num(totalF),tg=num(tgF),hdl=num(hdlF);
+  const ldlF=find(["ldl_cholesterol","ldl_c","ldl"]),vldlF=find(["vldl_cholesterol","vldl"]);
+  const nonF=find(["non_hdl_cholesterol","non_hdl_ch","non_hdl","nonhdl"]);
+  const tcHdlRatioF=find(["tc_hdl_ratio","total_cholesterol_hdl_ratio","tc_to_hdl_ratio","tc_hdl"]);
+  const ldlHdlRatioF=find(["ldl_hdl_ratio","ldl_to_hdl_ratio","ldl_hdl"]);
+  const set=(f,v)=>{if(!f)return;const el=input(f);if(el){el.value=Number.isFinite(v)?(Math.round(v*100)/100).toString():"";el.dataset.autoCalculated="true"}};
+  const clearAuto=f=>{if(!f)return;const el=input(f);if(el?.dataset.autoCalculated==="true")el.value=""};
+  if(tc===null||tg===null||hdl===null){
+   [vldlF,ldlF,nonF,tcHdlRatioF,ldlHdlRatioF].forEach(clearAuto);return;
+  }
+  const unit=String(totalF.unit||tgF.unit||hdlF.unit||"mg/dL").toLowerCase();
+  const mmol=/mmol/.test(unit),divisor=mmol?2.2:5,limit=mmol?4.5:400;
+  set(nonF,tc-hdl);
+  if(tg<limit){set(vldlF,tg/divisor);set(ldlF,tc-hdl-tg/divisor)}
+  else {[ldlF,vldlF].forEach(clearAuto)}
+  set(tcHdlRatioF,hdl!==0?tc/hdl:NaN);
+  const ldlValue=(tg<limit)?tc-hdl-tg/divisor:null;
+  if(ldlValue!==null&&hdl!==0)set(ldlHdlRatioF,ldlValue/hdl);else clearAuto(ldlHdlRatioF);
+ }
  function valuesFor(item){const card=$('[data-report-item="'+CSS.escape(item.id)+'"]'),t=getTemplate(item);if(!card||!t)return null;autoCalculateLipid(card);const vals={};getFields(t).forEach(f=>vals[f.field_key]=String(card.querySelector('[data-report-field="'+CSS.escape(f.field_key)+'"]')?.value||"").trim());return {template:t,values:vals,notes:String(card.querySelector("[data-report-notes]")?.value||"").trim()||null}}
  async function saveTemplate(e){e.preventDefault();const btn=$("#save-report-template");try{requireClient();const testId=$("#template-test-select").value,test=catalog.find(t=>t.id===testId),title=$("#template-title").value.trim(),parsed=parseFields($("#template-fields-input").value);if(!test)throw new Error("Choose a valid laboratory catalog test.");if(!LAB_DEPTS.includes(test.department)&&test.department!==USG_DEPT)throw new Error("Choose a laboratory or ultrasound test.");if(!title)throw new Error("Template title is required.");if(!parsed.length)throw new Error("Add at least one report parameter.");if(new Set(parsed.map(f=>f.field_key)).size!==parsed.length)throw new Error("Each parameter key must be unique.");setBusy(btn,true,"Saving template…");const q=await client.from("lab_report_templates").upsert({user_id:state.session.user.id,test_id:testId,title,department:test.department,active:true},{onConflict:"user_id,test_id"}).select("id").single();if(q.error)throw q.error;const del=await client.from("lab_report_template_fields").delete().eq("template_id",q.data.id);if(del.error)throw del.error;const ins=await client.from("lab_report_template_fields").insert(parsed.map(f=>({...f,template_id:q.data.id})));if(ins.error)throw ins.error;showNotice("Report template saved with "+parsed.length+" parameters.");await load()}catch(err){showNotice(err.message||"Could not save template.","error")}finally{setBusy(btn,false)}}
  function fixedUltrasoundTemplate(item){
@@ -415,7 +479,7 @@
    billItems=(itemResult.data||[]).map(item=>({...item,department:item.department||catalog.find(t=>t.id===item.test_id)?.department||""}));
 
    if(state.profile?.role==="admin"&&!state.profile?.custom_role){
-    await Promise.all([seedDefaultUltrasoundTemplates(),seedDefaultSerologyTemplates(),seedDefaultSpecialLabTemplates()]);
+    await Promise.all([seedDefaultUltrasoundTemplates(),seedDefaultSerologyTemplates(),seedDefaultSpecialLabTemplates(),seedDefaultLipidProfileTemplate()]);
    }
    const itemIds=billItems.map(item=>item.id);
    if(itemIds.length){
