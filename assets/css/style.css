@@ -2989,9 +2989,9 @@ body.dark .health-package-invoice-picker select#invoice-health-package{border-co
    Showing both the modal preview and print clone caused duplicate pages;
    fixed-height sheets plus forced page breaks could also create blank pages. */
 @media print {
-  body.print-report-mode #report-preview-dialog,
-  body.print-report-mode #report-preview-content,
-  body.print-report-mode #report-preview-content * {
+  /* Hide only the original modal. The print clone contains the same
+     #report-preview-content ID, so targeting that ID hides the clone too. */
+  body.print-report-mode #report-preview-dialog {
     display: none !important;
     visibility: hidden !important;
   }
