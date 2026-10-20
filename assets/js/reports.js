@@ -64,7 +64,28 @@
  const selectedInvoiceId=()=>invoiceSelect()?.value||"";
  const currentItems=()=>sortBiochemistrySlots(billItems.filter(i=>i.invoice_id===selectedInvoiceId()&&i.service_type!=="invoice_only"&&i.category!=="Consumables"&&(reportMode==="ultrasound"?i.department===USG_DEPT:LAB_DEPTS.includes(i.department))));
  const getTemplate=item=>templates.find(t=>t.test_id===item.test_id&&t.active);
- const getFields=t=>fields.filter(f=>f.template_id===t?.id).sort((a,b)=>a.display_order-b.display_order);
+ const getFields=t=>{
+  const list=fields.filter(f=>f.template_id===t?.id).sort((a,b)=>a.display_order-b.display_order);
+  const test=catalog.find(x=>x.id===t?.test_id);
+  const lipid=/lipid\s*profile/i.test(String(t?.title||""))||(/lipid\s*profile/i.test(String(test?.name||""))&&String(t?.department||test?.department||"").toLowerCase()==="biochemistry");
+  if(!lipid)return list;
+  const canonical=f=>{
+   const key=String(f.field_key||"").toLowerCase().replace(/[^a-z0-9]+/g,"");
+   const label=String(f.label||"").toLowerCase().replace(/[^a-z0-9]+/g,"");
+   const text=key+" "+label;
+   if(/nonhdl/.test(text))return "non_hdl_cholesterol";
+   if(/ldlhdlratio|ldlt hdl|ldltohdlratio/.test(text)||(/ldl/.test(text)&&/ratio/.test(text)&&/hdl/.test(text)))return "ldl_hdl_ratio";
+   if(/tchdlratio|totalcholesterolhdlratio/.test(text)||(/tc/.test(text)&&/ratio/.test(text)&&/hdl/.test(text)))return "tc_hdl_ratio";
+   if(/vldl/.test(text))return "vldl_cholesterol";
+   if(/ldl/.test(text))return "ldl_cholesterol";
+   if(/hdl/.test(text))return "hdl_cholesterol";
+   if(/triglyceride|\btg\b/.test(String(f.field_key||"").toLowerCase()+" "+String(f.label||"").toLowerCase()))return "triglycerides";
+   if(/totalcholesterol|\btc\b/.test(String(f.field_key||"").toLowerCase()+" "+String(f.label||"").toLowerCase()))return "total_cholesterol";
+   return "field:"+f.field_key;
+  };
+  const seen=new Set();
+  return list.filter(f=>{const k=canonical(f);if(seen.has(k))return false;seen.add(k);return true});
+ };
  const getInvoice=id=>invoices.find(v=>v.id===id)||{};
  const getPatient=inv=>patients.find(p=>p.id===inv.patient_id)||{};
  function compactAge(value){const s=String(value||"").trim();const m=s.match(/^(\d+)\s*years?\s*(\d+)\s*months?\s*(\d+)\s*days?$/i);return m?`${m[1]}Y ${String(Number(m[2])).padStart(2,"0")}M ${String(Number(m[3])).padStart(2,"0")} D`:s;}
