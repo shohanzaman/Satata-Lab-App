@@ -2610,11 +2610,11 @@ body.print-report-mode #lab-report-print-root .lab-report-patient-box {
   }
 }
 
-/* Report QR: subtle 0.25px border, matching the requested printed patient-box style. */
+/* QR frame visibility and inset: use a reliably visible 1px border and 0.25px inner gap. */
 .lab-report-patient-box .lab-report-code-qr,
 body.print-report-mode .lab-report-patient-box .lab-report-code-qr {
   box-sizing: border-box !important;
-  border: 0.25px solid #777 !important;
+  border: 1px solid #777 !important;
   padding: 0.25px !important;
   background: #fff !important;
 }
