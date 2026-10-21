@@ -3472,3 +3472,499 @@ body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigat
 #invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) td:first-child,
 body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) th:first-child,
 body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) td:first-child { text-align: center !important; }
+
+
+/* Web/Cash Memo: reproduce the supplied Invoice_Bill003.pdf layout.
+   All selectors are invoice-only; laboratory and ultrasound report layouts are untouched. */
+#invoice-preview-dialog #invoice-preview-content:has(.print-theme-web) {
+  padding: 18px !important;
+  background: #edf1f7 !important;
+  overflow-x: auto;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 7.2in;
+  height: 8.4in;
+  min-height: 8.4in;
+  max-width: 100%;
+  margin: .25in auto 0;
+  padding: .15in .23in .12in !important;
+  overflow: hidden;
+  border: 1.5px solid #203f9b;
+  border-radius: 0;
+  box-shadow: none;
+  background: #fff;
+  color: #182a5a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 8pt;
+  line-height: 1.22;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: 5;
+  border: 1px dashed #adc1e5;
+  pointer-events: none;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web > :not(.web-watermark) {
+  position: relative;
+  z-index: 1;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-watermark {
+  position: absolute;
+  z-index: 0;
+  left: -.2in;
+  top: 4.05in;
+  width: max-content;
+  color: #24438f;
+  opacity: .055;
+  font: 800 54pt/1 Arial, Helvetica, sans-serif;
+  white-space: nowrap;
+  transform: rotate(-25deg);
+  pointer-events: none;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-bill-head {
+  flex: 0 0 auto;
+  margin: 0 0 .08in;
+  padding: 0 0 .06in;
+  border: 0;
+  border-bottom: 2px solid #263f94;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-bill-brand-row {
+  display: grid;
+  grid-template-columns: .42in minmax(0,1fr) .85in;
+  gap: .08in;
+  align-items: center;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .print-invoice-logo {
+  width: .34in;
+  height: .34in;
+  object-fit: contain;
+  margin: 0;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-center-copy {
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-center-copy h1 {
+  margin: 0 0 2px;
+  color: #182a5a;
+  font-size: 11.5pt;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: .2px;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-center-copy > div {
+  color: #59647c;
+  font-size: 6.5pt;
+  line-height: 1.25;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-invoice-number {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-invoice-number span {
+  color: #b55d20;
+  font-size: 7pt;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-invoice-number strong {
+  color: #182a5a;
+  font-size: 13pt;
+  font-weight: 900;
+  line-height: 1.05;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-invoice-number .web-payment-stamp {
+  align-self: flex-end;
+  min-width: 0;
+  min-height: 0;
+  margin-top: 3px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: #087b60;
+  font-size: 8pt;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1;
+  transform: none;
+  background: transparent;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-invoice-number .web-payment-stamp.is-due {
+  color: #c62828;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-cash-title {
+  align-self: center;
+  width: max-content;
+  max-width: 90%;
+  margin: .06in auto .09in;
+  padding: 4px 22px;
+  border: 0;
+  border-radius: 20px;
+  background: #1b2c63;
+  color: #fff;
+  font-size: 10pt;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 1.2px;
+  text-align: center;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-patient-info {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1.18fr 1fr .98fr;
+  gap: 3px 8px;
+  margin: 0 0 .1in;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-patient-info > div {
+  display: grid;
+  grid-template-columns: max-content minmax(0,1fr);
+  gap: 3px;
+  align-items: start;
+  min-width: 0;
+  font-size: 7.2pt;
+  line-height: 1.25;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-patient-info span {
+  color: #232d47;
+  font-weight: 400;
+  white-space: nowrap;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-patient-info b {
+  min-width: 0;
+  color: #17203b;
+  font-size: 7.2pt;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-patient-info .web-ref-doctor {
+  grid-column: 1 / -1;
+  grid-template-columns: max-content minmax(0,1fr);
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-patient-payment-stamp {
+  position: absolute;
+  z-index: 3;
+  top: 1.28in;
+  right: .22in;
+  min-width: .82in;
+  padding: 4px 8px;
+  border: 2px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 3px;
+  color: #139d7c;
+  background: rgba(255,255,255,.82);
+  font-size: 16pt;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 1.4px;
+  text-align: center;
+  transform: rotate(-11deg);
+  pointer-events: none;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-patient-payment-stamp.is-due {
+  color: #c62828;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-amount-summary {
+  flex: 0 0 auto;
+  margin: 0 0 .12in;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-total-label {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) max-content;
+  gap: 12px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  font-weight: 700;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-total-label > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-total-label strong {
+  color: #17203b;
+  font-size: 8.5pt;
+  font-weight: 800;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-total-label small {
+  color: #424d65;
+  font-size: 7.2pt;
+  font-weight: 400;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-total-label > span {
+  color: #182a5a;
+  font-size: 14pt;
+  font-weight: 900;
+  white-space: nowrap;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-total-row {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+  margin-top: .08in;
+  text-align: center;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-total-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-total-row span {
+  color: #182a5a;
+  font-size: 7.1pt;
+  font-weight: 800;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-total-row b {
+  color: #182a5a;
+  font-size: 9pt;
+  font-weight: 800;
+  white-space: nowrap;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-total-row > div:nth-child(2) b {
+  color: #087b60;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-total-row > div:nth-child(3) b {
+  color: #c62828;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-discount {
+  margin-top: 3px;
+  color: #3e4b65;
+  font-size: 7.2pt;
+  font-weight: 500;
+  text-align: left;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-section-title {
+  flex: 0 0 auto;
+  margin: .08in 0 .04in;
+  padding: 0 0 2px 7px;
+  border: 0;
+  border-left: 3px solid #df7a38;
+  color: #1b2c63;
+  font-size: 8.5pt;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: .2px;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .print-items {
+  width: 100%;
+  border: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #18213b;
+  font-size: 7.5pt;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .print-items colgroup { display: table-column-group; }
+#invoice-preview-dialog .print-invoice.print-theme-web .print-items thead tr {
+  border: 0;
+  background: #1b2c63;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .print-items th {
+  padding: 4px 5px;
+  border: 0;
+  background: #1b2c63;
+  color: #fff;
+  font-size: 7.2pt;
+  font-weight: 800;
+  text-align: left;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .print-items td {
+  padding: 4px 5px;
+  border: 0;
+  border-bottom: 1px solid #cbd5e4;
+  color: #1b294a;
+  vertical-align: top;
+  font-size: 7.3pt;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .print-items .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-investigation th:first-child,
+#invoice-preview-dialog .print-invoice.print-theme-web .web-investigation td:first-child {
+  width: 5%;
+  text-align: left;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-investigation th:nth-child(2),
+#invoice-preview-dialog .print-invoice.print-theme-web .web-investigation td:nth-child(2) {
+  width: 75%;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-investigation th:last-child,
+#invoice-preview-dialog .print-invoice.print-theme-web .web-investigation td:last-child {
+  width: 20%;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-investigation tfoot tr {
+  border-top: 2px solid #15966d;
+  background: #e9faf3;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-investigation tfoot td {
+  padding: 5px;
+  border: 0;
+  color: #087b60;
+  font-weight: 800;
+  font-size: 7.6pt;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-section {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  margin-top: auto;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-breakdown {
+  font-size: 6.7pt;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-breakdown th {
+  padding: 4px 3px;
+  font-size: 6.6pt;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-breakdown td {
+  padding: 4px 3px;
+  font-size: 6.6pt;
+  overflow-wrap: anywhere;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-breakdown th:first-child,
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-breakdown td:first-child { width: 5%; }
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-breakdown th:nth-child(2),
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-breakdown td:nth-child(2) { width: 22%; }
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-breakdown th:nth-child(3),
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-breakdown td:nth-child(3) { width: 18%; }
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-breakdown th:nth-child(4),
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-breakdown td:nth-child(4) { width: 25%; }
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-breakdown th:nth-child(5),
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-breakdown td:nth-child(5) { width: 12%; }
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-breakdown th:last-child,
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-breakdown td:last-child { width: 18%; }
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-breakdown tfoot tr {
+  border-top: 2px solid #15966d;
+  background: #e9faf3;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-payment-breakdown tfoot td {
+  padding: 5px 3px;
+  border: 0;
+  color: #087b60;
+  font-weight: 800;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-delivery {
+  margin-top: .08in;
+  color: #18213b;
+  font-size: 7.2pt;
+  font-weight: 600;
+  text-align: center;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-signatures {
+  display: flex;
+  justify-content: space-between;
+  gap: .3in;
+  margin-top: .32in;
+  padding: 0 .1in;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-signatures > div {
+  width: 42%;
+  border-top: 1px solid #7a8495;
+  padding-top: 4px;
+  color: #30394e;
+  font-size: 7.3pt;
+  font-weight: 400;
+  text-align: center;
+}
+#invoice-preview-dialog .print-invoice.print-theme-web .web-generated-note {
+  margin-top: auto;
+  padding-top: .08in;
+  border-top: 1px dashed #c0cbe0;
+  color: #4d5871;
+  font-size: 6.7pt;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Letter-size printing applies only when the selected invoice is the Web/Cash Memo theme. */
+@media print {
+  @page invoice-web { size: letter portrait; margin: 0; }
+  body.print-invoice-mode.print-invoice-web-mode,
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root {
+    page: invoice-web !important;
+  }
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 8.5in !important;
+    min-width: 8.5in !important;
+    max-width: 8.5in !important;
+    min-height: 11in !important;
+    height: 11in !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web {
+    box-sizing: border-box !important;
+    width: 7.2in !important;
+    min-width: 7.2in !important;
+    max-width: 7.2in !important;
+    height: 8.4in !important;
+    min-height: 8.4in !important;
+    max-height: 8.4in !important;
+    margin: .25in auto 0 !important;
+    padding: .15in .23in .12in !important;
+    overflow: hidden !important;
+    border: 1.5px solid #203f9b !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    font-size: 8pt !important;
+  }
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web .web-watermark {
+    display: block !important;
+    left: -.2in !important;
+    top: 4.05in !important;
+    font-size: 54pt !important;
+    opacity: .055 !important;
+  }
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web .web-patient-payment-stamp {
+    top: 1.28in !important;
+    right: .22in !important;
+    font-size: 16pt !important;
+  }
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web .web-payment-section {
+    flex: 1 0 auto !important;
+    margin-top: auto !important;
+  }
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web table,
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web tr,
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web th,
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web td,
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web .web-payment-section {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
