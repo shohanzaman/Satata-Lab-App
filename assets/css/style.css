@@ -3412,3 +3412,63 @@ body.print-report-mode #lab-report-print-root {
   body.print-invoice-mode #lab-invoice-print-root .print-items th:nth-child(6),
   body.print-invoice-mode #lab-invoice-print-root .print-items td:nth-child(6) { white-space: nowrap !important; }
 }
+
+
+/* Invoice-only A5 column and heading correction v3. Scope intentionally excludes all report templates. */
+#invoice-preview-dialog .print-invoice-title,
+body.print-invoice-mode #lab-invoice-print-root .print-invoice-title {
+  display: block !important; width: 100% !important; min-width: 0 !important;
+  box-sizing: border-box !important; text-align: center !important;
+  margin-left: 0 !important; margin-right: 0 !important;
+}
+#invoice-preview-dialog .print-theme-web .web-cash-title,
+body.print-invoice-mode #lab-invoice-print-root .print-theme-web .web-cash-title {
+  display: block !important; width: 100% !important; box-sizing: border-box !important;
+  text-align: center !important; margin-left: auto !important; margin-right: auto !important;
+}
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown),
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) {
+  width: 100% !important; max-width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important;
+}
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) th:first-child,
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) td:first-child,
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) th:first-child,
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) td:first-child {
+  width: 5% !important; padding-left: 1px !important; padding-right: 1px !important; text-align: center !important;
+}
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) th:nth-child(2),
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) td:nth-child(2),
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) th:nth-child(2),
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) td:nth-child(2) { width: 43% !important; }
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) th:nth-child(3),
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) td:nth-child(3),
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) th:nth-child(3),
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) td:nth-child(3) { width: 13% !important; }
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) th:nth-child(4),
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) td:nth-child(4),
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) th:nth-child(4),
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) td:nth-child(4) { width: 7% !important; }
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) th:nth-child(5),
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) td:nth-child(5),
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) th:nth-child(5),
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) td:nth-child(5) { width: 15% !important; }
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) th:nth-child(6),
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) td:nth-child(6),
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) th:nth-child(6),
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) td:nth-child(6) { width: 17% !important; }
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) th,
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) td,
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) th,
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) td {
+  box-sizing: border-box !important; min-width: 0 !important; overflow-wrap: anywhere !important;
+}
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) th:nth-child(n+4),
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) td:nth-child(n+4),
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) th:nth-child(n+4),
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) td:nth-child(n+4) {
+  white-space: nowrap !important; overflow-wrap: normal !important; text-align: right !important;
+}
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) th:first-child,
+#invoice-preview-dialog .print-items:not(.web-investigation):not(.web-payment-breakdown) td:first-child,
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) th:first-child,
+body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigation):not(.web-payment-breakdown) td:first-child { text-align: center !important; }
