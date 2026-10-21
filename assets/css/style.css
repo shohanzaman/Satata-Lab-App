@@ -4228,3 +4228,36 @@ body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigat
     font-size: 12pt !important;
   }
 }
+
+
+/* Compact two-column patient details for invoice print only. */
+#invoice-preview-dialog .print-invoice:not(.print-theme-web) .print-patient-grid,
+body.print-invoice-mode #lab-invoice-print-root .print-invoice:not(.print-theme-web) .print-patient-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 4px 12px !important;
+  align-items: start !important;
+}
+#invoice-preview-dialog .print-invoice:not(.print-theme-web) .print-patient-grid > div,
+body.print-invoice-mode #lab-invoice-print-root .print-invoice:not(.print-theme-web) .print-patient-grid > div {
+  display: grid !important;
+  grid-template-columns: minmax(74px, 34%) minmax(0, 1fr) !important;
+  gap: 5px !important;
+  align-items: start !important;
+  min-width: 0 !important;
+}
+#invoice-preview-dialog .print-invoice:not(.print-theme-web) .print-patient-grid span,
+body.print-invoice-mode #lab-invoice-print-root .print-invoice:not(.print-theme-web) .print-patient-grid span {
+  min-width: 0 !important;
+  font-size: 7pt !important;
+  line-height: 1.2 !important;
+  overflow-wrap: normal !important;
+}
+#invoice-preview-dialog .print-invoice:not(.print-theme-web) .print-patient-grid b,
+body.print-invoice-mode #lab-invoice-print-root .print-invoice:not(.print-theme-web) .print-patient-grid b {
+  min-width: 0 !important;
+  margin-top: 0 !important;
+  font-size: 7.5pt !important;
+  line-height: 1.2 !important;
+  overflow-wrap: anywhere !important;
+}
