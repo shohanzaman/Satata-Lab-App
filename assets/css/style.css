@@ -2629,20 +2629,7 @@ body.print-report-mode .lab-report-patient-box .lab-report-code-qr canvas {
   max-height: 100% !important;
 }
 
-/* QR-only refinement: keep the QR image 0.25px from its frame in report preview/print. */
-.lab-report-patient-box .lab-report-code-qr,
-body.print-report-mode .lab-report-patient-box .lab-report-code-qr {
-  padding: 0.25px !important;
-}
-.lab-report-patient-box .lab-report-code-qr img,
-.lab-report-patient-box .lab-report-code-qr canvas,
-body.print-report-mode .lab-report-patient-box .lab-report-code-qr img,
-body.print-report-mode .lab-report-patient-box .lab-report-code-qr canvas {
-  width: calc(100% - 0.5px) !important;
-  height: calc(100% - 0.5px) !important;
-  max-width: calc(100% - 0.5px) !important;
-  max-height: calc(100% - 0.5px) !important;
-}
+/* Restored QR image sizing to the previous full-size setting. */
 /* Report layout refinement: 0.25px QR padding and white vertical column borders. */
 .lab-report-patient-box .lab-report-code-qr,
 body.print-report-mode .lab-report-patient-box .lab-report-code-qr {
@@ -2673,7 +2660,7 @@ body.print-report-mode #lab-report-print-root .lab-report-values tbody td {
   min-width:0!important;
   min-height:0!important;
   flex:1 1 auto!important;
-  padding:0!important;
+  padding:0.25px!important;
   box-sizing:border-box!important;
 }
 .lab-report-patient-box>.lab-report-code>.lab-report-code-qr img,
