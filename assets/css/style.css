@@ -3341,3 +3341,74 @@ body.print-report-mode #lab-report-print-root {
   #invoice-preview-dialog .print-patient-grid { gap: 7px 9px; }
   #invoice-preview-dialog .print-payment-status { font-size: 13px; }
 }
+
+
+/* Invoice preview alignment refinement v2 — invoice scope only. */
+#invoice-preview-dialog .print-invoice-title {
+  width: max-content;
+  min-width: 176px;
+  box-sizing: border-box;
+  text-align: center;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+#invoice-preview-dialog .print-items {
+  table-layout: fixed !important;
+  width: 100% !important;
+}
+#invoice-preview-dialog .print-items th:first-child,
+#invoice-preview-dialog .print-items td:first-child { width: 4% !important; }
+#invoice-preview-dialog .print-items th:nth-child(2),
+#invoice-preview-dialog .print-items td:nth-child(2) { width: 38% !important; }
+#invoice-preview-dialog .print-items th:nth-child(3),
+#invoice-preview-dialog .print-items td:nth-child(3) { width: 18% !important; }
+#invoice-preview-dialog .print-items th:nth-child(4),
+#invoice-preview-dialog .print-items td:nth-child(4) { width: 8% !important; }
+#invoice-preview-dialog .print-items th:nth-child(5),
+#invoice-preview-dialog .print-items td:nth-child(5) { width: 16% !important; }
+#invoice-preview-dialog .print-items th:nth-child(6),
+#invoice-preview-dialog .print-items td:nth-child(6) { width: 16% !important; }
+#invoice-preview-dialog .print-items th:first-child,
+#invoice-preview-dialog .print-items td:first-child { padding-left: 2px !important; padding-right: 2px !important; }
+#invoice-preview-dialog .print-items th:nth-child(2),
+#invoice-preview-dialog .print-items td:nth-child(2),
+#invoice-preview-dialog .print-items th:nth-child(3),
+#invoice-preview-dialog .print-items td:nth-child(3) { overflow-wrap: anywhere; word-break: normal; }
+#invoice-preview-dialog .print-items th:nth-child(4),
+#invoice-preview-dialog .print-items td:nth-child(4),
+#invoice-preview-dialog .print-items th:nth-child(5),
+#invoice-preview-dialog .print-items td:nth-child(5),
+#invoice-preview-dialog .print-items th:nth-child(6),
+#invoice-preview-dialog .print-items td:nth-child(6) { white-space: nowrap; }
+#invoice-preview-dialog .print-theme-web .web-investigation th:first-child,
+#invoice-preview-dialog .print-theme-web .web-investigation td:first-child { width: 8% !important; }
+#invoice-preview-dialog .print-theme-web .web-investigation th:nth-child(2),
+#invoice-preview-dialog .print-theme-web .web-investigation td:nth-child(2) { width: 72% !important; }
+#invoice-preview-dialog .print-theme-web .web-investigation th:nth-child(3),
+#invoice-preview-dialog .print-theme-web .web-investigation td:nth-child(3) { width: 20% !important; }
+@media print {
+  body.print-invoice-mode #lab-invoice-print-root .print-invoice-title {
+    min-width: 36mm !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  body.print-invoice-mode #lab-invoice-print-root .print-items th:first-child,
+  body.print-invoice-mode #lab-invoice-print-root .print-items td:first-child { width: 4% !important; padding-left: 1px !important; padding-right: 1px !important; }
+  body.print-invoice-mode #lab-invoice-print-root .print-items th:nth-child(2),
+  body.print-invoice-mode #lab-invoice-print-root .print-items td:nth-child(2) { width: 38% !important; }
+  body.print-invoice-mode #lab-invoice-print-root .print-items th:nth-child(3),
+  body.print-invoice-mode #lab-invoice-print-root .print-items td:nth-child(3) { width: 18% !important; }
+  body.print-invoice-mode #lab-invoice-print-root .print-items th:nth-child(4),
+  body.print-invoice-mode #lab-invoice-print-root .print-items td:nth-child(4) { width: 8% !important; }
+  body.print-invoice-mode #lab-invoice-print-root .print-items th:nth-child(5),
+  body.print-invoice-mode #lab-invoice-print-root .print-items td:nth-child(5) { width: 16% !important; }
+  body.print-invoice-mode #lab-invoice-print-root .print-items th:nth-child(6),
+  body.print-invoice-mode #lab-invoice-print-root .print-items td:nth-child(6) { width: 16% !important; }
+  body.print-invoice-mode #lab-invoice-print-root .print-items th:nth-child(4),
+  body.print-invoice-mode #lab-invoice-print-root .print-items td:nth-child(4),
+  body.print-invoice-mode #lab-invoice-print-root .print-items th:nth-child(5),
+  body.print-invoice-mode #lab-invoice-print-root .print-items td:nth-child(5),
+  body.print-invoice-mode #lab-invoice-print-root .print-items th:nth-child(6),
+  body.print-invoice-mode #lab-invoice-print-root .print-items td:nth-child(6) { white-space: nowrap !important; }
+}
