@@ -2725,88 +2725,109 @@ body.print-report-mode #lab-report-print-root .lab-report-values tbody tr:not(.r
 }
 
 /* Consolidated final QR/referrer layout override.
-   Earlier stylesheet contains repeated QR sizing/padding rules; this block wins consistently. */
+   Keep the QR frame compact and the referrer row in the first grid column. */
 .lab-report-patient-box {
   position: relative !important;
   grid-template-columns: minmax(0, 1fr) 80px !important;
   column-gap: 8px !important;
-  padding: 5px 7px 5px !important;
+  padding: 5px 7px !important;
   align-items: start !important;
 }
-.lab-report-patient-box > .lab-report-info-grid {
-  min-width: 0 !important;
-}
+.lab-report-patient-box > .lab-report-info-grid { min-width: 0 !important; }
 .lab-report-patient-box > .lab-report-code {
-  width: 80px !important;
-  height: 80px !important;
-  min-width: 80px !important;
-  min-height: 80px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  box-sizing: border-box !important;
-  align-self: start !important;
-  justify-self: end !important;
+  width: 80px !important; height: 80px !important;
+  min-width: 80px !important; min-height: 80px !important;
+  margin: 0 !important; padding: 0 !important; border: 0 !important;
+  box-sizing: border-box !important; align-self: start !important; justify-self: end !important;
 }
 .lab-report-patient-box > .lab-report-code > .lab-report-code-qr {
-  width: 76px !important;
-  height: 76px !important;
-  min-width: 76px !important;
-  min-height: 76px !important;
-  flex: 0 0 76px !important;
-  box-sizing: border-box !important;
-  margin: 0 !important;
-  padding: 1px !important;
-  border: 0.5px solid #555 !important;
-  background: #fff !important;
-  overflow: hidden !important;
+  width: 76px !important; height: 76px !important;
+  min-width: 76px !important; min-height: 76px !important;
+  flex: 0 0 76px !important; box-sizing: border-box !important;
+  margin: 0 !important; padding: 1px !important;
+  border: 0.5px solid #555 !important; background: #fff !important; overflow: hidden !important;
 }
 .lab-report-patient-box > .lab-report-code > .lab-report-code-qr img,
 .lab-report-patient-box > .lab-report-code > .lab-report-code-qr canvas {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
-  object-fit: contain !important;
+  display: block !important; width: 100% !important; height: 100% !important;
+  max-width: 100% !important; max-height: 100% !important; object-fit: contain !important;
 }
 .lab-report-patient-box > .lab-report-referrer {
-  grid-column: 1 / 2 !important;
-  align-self: end !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
+  grid-column: 1 / 2 !important; align-self: end !important;
+  min-width: 0 !important; margin: 0 !important; padding: 0 !important;
 }
 .lab-report-patient-box .lab-report-referrer-details {
-  min-width: 0 !important;
-  overflow-wrap: anywhere !important;
+  min-width: 0 !important; overflow-wrap: anywhere !important;
 }
+
+/* Single source of truth for report pagination.
+   Earlier print rules applied both break-before and break-after to cloned sheets,
+   which can create blank pages or duplicate-looking page output. */
 @media print {
+  body.print-report-mode #lab-report-print-root {
+    display: block !important; visibility: visible !important;
+    position: static !important; float: none !important;
+    width: 100% !important; height: auto !important; min-height: 0 !important;
+    max-height: none !important; overflow: visible !important;
+    margin: 0 !important; padding: 0 !important; border: 0 !important;
+  }
+  body.print-report-mode #lab-report-print-root > #report-preview-content {
+    display: block !important; visibility: visible !important;
+    width: 100% !important; height: auto !important; min-height: 0 !important;
+    max-height: none !important; overflow: visible !important;
+    margin: 0 !important; padding: 0 !important; border: 0 !important;
+    break-before: auto !important; page-break-before: auto !important;
+    break-after: auto !important; page-break-after: auto !important;
+  }
+  body.print-report-mode #lab-report-print-root #report-preview-content .lab-report-sheet {
+    display: block !important; position: relative !important;
+    box-sizing: border-box !important; width: 100% !important;
+    height: auto !important; min-height: 0 !important; max-height: none !important;
+    margin: 0 !important;
+    padding-top: var(--report-top-space, 1.5in) !important;
+    padding-right: var(--report-right-space, .5in) !important;
+    padding-bottom: var(--report-bottom-space, .5in) !important;
+    padding-left: var(--report-left-space, .5in) !important;
+    overflow: visible !important;
+    break-before: auto !important; page-break-before: auto !important;
+    break-after: auto !important; page-break-after: auto !important;
+    break-inside: auto !important; page-break-inside: auto !important;
+  }
+  body.print-report-mode #lab-report-print-root #report-preview-content .lab-report-sheet ~ .lab-report-sheet {
+    break-before: page !important; page-break-before: always !important;
+  }
+  body.print-report-mode #lab-report-print-root #report-preview-content .lab-report-sheet:first-child {
+    break-before: auto !important; page-break-before: auto !important;
+  }
+  body.print-report-mode #lab-report-print-root #report-preview-content .lab-report-sheet:last-child {
+    break-after: auto !important; page-break-after: auto !important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-top-spacer {
+    height: 0 !important; min-height: 0 !important;
+  }
+  body.print-report-mode #lab-report-print-root .lab-report-signatures {
+    display: flex !important; position: absolute !important;
+    left: var(--report-left-space, .5in) !important;
+    right: var(--report-right-space, .5in) !important;
+    bottom: calc(var(--report-bottom-space, .5in) + 1in) !important;
+    margin: 0 !important; padding-top: 0 !important;
+    break-inside: avoid !important; page-break-inside: avoid !important;
+  }
   body.print-report-mode #lab-report-print-root .lab-report-patient-box {
     grid-template-columns: minmax(0, 1fr) 80px !important;
-    column-gap: 8px !important;
-    padding: 5px 7px 5px !important;
+    column-gap: 8px !important; padding: 5px 7px !important;
   }
   body.print-report-mode #lab-report-print-root .lab-report-patient-box > .lab-report-code {
-    width: 80px !important;
-    height: 80px !important;
-    min-width: 80px !important;
-    min-height: 80px !important;
-    padding: 0 !important;
+    width: 80px !important; height: 80px !important;
+    min-width: 80px !important; min-height: 80px !important; padding: 0 !important;
   }
   body.print-report-mode #lab-report-print-root .lab-report-patient-box > .lab-report-code > .lab-report-code-qr {
-    width: 76px !important;
-    height: 76px !important;
-    min-width: 76px !important;
-    min-height: 76px !important;
-    padding: 1px !important;
-    border: 0.5px solid #555 !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
+    width: 76px !important; height: 76px !important;
+    min-width: 76px !important; min-height: 76px !important;
+    padding: 1px !important; border: .5px solid #555 !important;
+    -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
   }
   body.print-report-mode #lab-report-print-root .lab-report-patient-box > .lab-report-referrer {
-    grid-column: 1 / 2 !important;
-    margin: 0 !important;
-    padding: 0 !important;
+    grid-column: 1 / 2 !important; margin: 0 !important; padding: 0 !important;
   }
 }
