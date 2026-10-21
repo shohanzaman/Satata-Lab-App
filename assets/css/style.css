@@ -4114,3 +4114,117 @@ body.print-invoice-mode #lab-invoice-print-root .print-items:not(.web-investigat
     padding: 3px 6px !important;
   }
 }
+
+
+/* Web Cash Memo final correction: remove watermark and stabilize page/header geometry. */
+/* This block affects only the Web/Cash Memo invoice template. */
+:is(#invoice-preview-dialog, body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root) .print-invoice.print-theme-web .web-watermark {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+:is(#invoice-preview-dialog, body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root) .print-invoice.print-theme-web .web-bill-brand-row {
+  grid-template-columns: .62in minmax(0, 1fr) 1.48in !important;
+  gap: .09in !important;
+  align-items: center !important;
+}
+:is(#invoice-preview-dialog, body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root) .print-invoice.print-theme-web .print-invoice-logo {
+  width: .56in !important;
+  height: .56in !important;
+}
+:is(#invoice-preview-dialog, body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root) .print-invoice.print-theme-web .web-center-copy {
+  left: -.12in !important;
+  text-align: center !important;
+}
+:is(#invoice-preview-dialog, body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root) .print-invoice.print-theme-web .web-center-copy h1 {
+  font-size: 13.4pt !important;
+  line-height: 1.12 !important;
+}
+:is(#invoice-preview-dialog, body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root) .print-invoice.print-theme-web .web-invoice-number {
+  min-height: .78in !important;
+  padding: .045in .06in !important;
+  border: 1px solid #c7d3e4 !important;
+  box-sizing: border-box !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+:is(#invoice-preview-dialog, body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root) .print-invoice.print-theme-web .web-invoice-number strong {
+  font-size: 13pt !important;
+  line-height: 1.08 !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+:is(#invoice-preview-dialog, body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root) .print-invoice.print-theme-web .web-patient-payment-stamp {
+  right: .16in !important;
+  top: 1.22in !important;
+  max-width: .9in !important;
+  padding: 2px 5px !important;
+  font-size: 12pt !important;
+  transform: rotate(-6deg) !important;
+}
+@media print {
+  @page invoice-web { size: A4 portrait; margin: 7mm; }
+  body.print-invoice-mode.print-invoice-web-mode,
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root {
+    page: invoice-web !important;
+  }
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root {
+    box-sizing: border-box !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    background: #fff !important;
+  }
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 8.4in !important;
+    min-height: 8.4in !important;
+    max-height: 8.4in !important;
+    margin: 0 auto !important;
+    padding: .15in .23in .12in !important;
+    overflow: hidden !important;
+    border: 1px solid #9aa9bd !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    aspect-ratio: auto !important;
+  }
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web .web-watermark {
+    display: none !important;
+    content: none !important;
+  }
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web .web-bill-brand-row {
+    grid-template-columns: .62in minmax(0, 1fr) 1.48in !important;
+    gap: .09in !important;
+  }
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web .print-invoice-logo {
+    width: .56in !important;
+    height: .56in !important;
+  }
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web .web-center-copy {
+    left: -.12in !important;
+  }
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web .web-center-copy h1 {
+    font-size: 13.4pt !important;
+  }
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web .web-invoice-number {
+    min-height: .78in !important;
+    padding: .045in .06in !important;
+  }
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web .web-invoice-number strong {
+    font-size: 13pt !important;
+  }
+  body.print-invoice-mode.print-invoice-web-mode #lab-invoice-print-root .print-theme-web .web-patient-payment-stamp {
+    right: .16in !important;
+    top: 1.22in !important;
+    font-size: 12pt !important;
+  }
+}
