@@ -2610,13 +2610,15 @@ body.print-report-mode #lab-report-print-root .lab-report-patient-box {
   }
 }
 
-/* QR frame visibility and inset: use a reliably visible 1px border and 0.25px inner gap. */
-.lab-report-patient-box .lab-report-code-qr,
-body.print-report-mode .lab-report-patient-box .lab-report-code-qr {
-  box-sizing: border-box !important;
-  border: 1px solid #777 !important;
-  padding: 0.25px !important;
-  background: #fff !important;
+/* Print QR frame: explicit print styling for a visible border and 1px inner padding. */
+@media print {
+    body.print-report-mode #lab-report-print-root .lab-report-code-qr {
+        border: 0.5px solid #555 !important;
+        padding: 1px !important;
+        background: #fff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
 }
 .lab-report-patient-box .lab-report-code-qr img,
 .lab-report-patient-box .lab-report-code-qr canvas,
