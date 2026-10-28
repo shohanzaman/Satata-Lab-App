@@ -4261,3 +4261,29 @@ body.print-invoice-mode #lab-invoice-print-root .print-invoice:not(.print-theme-
   line-height: 1.2 !important;
   overflow-wrap: anywhere !important;
 }
+
+
+/* Urine report print-preview: remove only vertical edges flanking Result cells. */
+#report-preview-content .urine-compact-table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+#report-preview-content .urine-compact-table td.report-result-cell {
+  border-left: 0 !important;
+  border-right: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+#report-preview-content .urine-compact-table td.report-result-cell + td {
+  border-left: 0 !important;
+}
+#report-preview-content .urine-compact-table td:has(+ td.report-result-cell) {
+  border-right: 0 !important;
+}
+.urine-examination-report-title {
+  margin: 8px 0 6px !important;
+  text-align: center !important;
+  font-weight: 700 !important;
+  font-size: 10pt !important;
+  letter-spacing: .35px !important;
+}
